@@ -1,0 +1,235 @@
+{
+ "gw": 13,
+ "fetched": 1795976895.1237912,
+ "signals": {
+  "Timber": {
+   "start_prob": 0.9,
+   "reason": "Late goal vs MCI stood; nailed RB post-injury return",
+   "source": "grok/x"
+  },
+  "Saka": {
+   "start_prob": 1.0,
+   "reason": "Fully fit and started Arsenal vs MCI",
+   "source": "grok/x"
+  },
+  "Salah": {
+   "start_prob": 1.0,
+   "reason": "Nailed Liverpool starter, no recent concerns",
+   "source": "grok/x"
+  },
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "Started and scored in MCI draw vs Arsenal",
+   "source": "grok/x"
+  },
+  "Palmer": {
+   "start_prob": 0.9,
+   "reason": "Chelsea main creator; started recent fixtures",
+   "source": "grok/x"
+  },
+  "Son": {
+   "start_prob": 0.8,
+   "reason": "Spurs talisman, likely to start despite rotation talk",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.9,
+   "reason": "Newcastle main striker, available and expected",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.7,
+   "reason": "West Ham (assumed relevant) rotation risk post-Europa",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 1.0,
+   "reason": "Brentford penalty taker and nailed attacker",
+   "source": "grok/x"
+  },
+  "Solanke": {
+   "start_prob": 0.8,
+   "reason": "Tottenham striker, back in contention post-injury doubt",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nott'm Forest leading scorer, likely starter",
+   "source": "grok/x"
+  },
+  "Watkins": {
+   "start_prob": 0.85,
+   "reason": "Aston Villa main No.9, fit for upcoming GW",
+   "source": "grok/x"
+  },
+  "Jo\u00e3o Pedro": {
+   "start_prob": 0.7,
+   "reason": "Brighton rotation risk in busy schedule",
+   "source": "grok/x"
+  },
+  "Cunha": {
+   "start_prob": 0.9,
+   "reason": "Wolves (if relevant) or similar; high involvement",
+   "source": "grok/x"
+  },
+  "Gordon": {
+   "start_prob": 0.8,
+   "reason": "Newcastle winger, started recent PL games",
+   "source": "grok/x"
+  },
+  "Foden": {
+   "start_prob": 0.6,
+   "reason": "Man City rotation risk after heavy fixture load",
+   "source": "grok/x"
+  },
+  "Martinelli": {
+   "start_prob": 0.7,
+   "reason": "Arsenal rotation risk on left flank vs MCI aftermath",
+   "source": "grok/x"
+  },
+  "Nkunku": {
+   "start_prob": 0.5,
+   "reason": "Chelsea bench option, 50/50 for start",
+   "source": "grok/x"
+  },
+  "Calvert-Lewin": {
+   "start_prob": 0.8,
+   "reason": "Everton focal point, available post-minor doubt",
+   "source": "grok/x"
+  },
+  "Iwobi": {
+   "start_prob": 1.0,
+   "reason": "Fulham nailed midfielder in recent lineups",
+   "source": "grok/x"
+  },
+  "Mitoma": {
+   "start_prob": 0.75,
+   "reason": "Brighton creator, likely but travel/rotation noted",
+   "source": "grok/x"
+  },
+  "Rashford": {
+   "start_prob": 0.6,
+   "reason": "Man Utd rotation risk under new management",
+   "source": "grok/x"
+  },
+  "Nketiah": {
+   "start_prob": 0.4,
+   "reason": "Crystal Palace backup, major doubt for start",
+   "source": "grok/x"
+  },
+  "H\u00f8jbjerg": {
+   "start_prob": 0.7,
+   "reason": "Spurs/Fulham-linked; rotation in midfield",
+   "source": "grok/x"
+  },
+  "Akanji": {
+   "start_prob": 0.8,
+   "reason": "Man City defender, back from minor knock",
+   "source": "grok/x"
+  },
+  "Gvardiol": {
+   "start_prob": 0.9,
+   "reason": "Nailed in City backline post-recent starts",
+   "source": "grok/x"
+  },
+  "Alexander-Arnold": {
+   "start_prob": 0.85,
+   "reason": "Liverpool set-piece king, expected to start",
+   "source": "grok/x"
+  },
+  "Gabriel": {
+   "start_prob": 1.0,
+   "reason": "Arsenal CB nailed in recent confirmed lineups",
+   "source": "grok/x"
+  },
+  "Kudus": {
+   "start_prob": 0.65,
+   "reason": "West Ham rotation risk after European travel",
+   "source": "grok/x"
+  },
+  "Maddison": {
+   "start_prob": 0.8,
+   "reason": "Spurs creator, available and likely",
+   "source": "grok/x"
+  },
+  "Barnes": {
+   "start_prob": 0.7,
+   "reason": "Newcastle winger, 50/50 with Gordon",
+   "source": "grok/x"
+  },
+  "McNeil": {
+   "start_prob": 0.8,
+   "reason": "Everton set-piece taker, nailed in recent XI",
+   "source": "grok/x"
+  },
+  "Andersen": {
+   "start_prob": 0.9,
+   "reason": "Fulham defender, consistent starter",
+   "source": "grok/x"
+  },
+  "Aina": {
+   "start_prob": 0.9,
+   "reason": "Nott'm Forest fullback, defensive solidity",
+   "source": "grok/x"
+  },
+  "Estupi\u00f1\u00e1n": {
+   "start_prob": 0.6,
+   "reason": "Brighton fullback, rotation risk post-injury return",
+   "source": "grok/x"
+  },
+  "Disasi": {
+   "start_prob": 0.7,
+   "reason": "Chelsea defender, likely in rotated backline",
+   "source": "grok/x"
+  },
+  "Konat\u00e9": {
+   "start_prob": 0.9,
+   "reason": "Liverpool CB, nailed alongside Virgil",
+   "source": "grok/x"
+  },
+  "Digne": {
+   "start_prob": 0.5,
+   "reason": "Aston Villa LB, rotation risk with Maatsen",
+   "source": "grok/x"
+  },
+  "Kerkez": {
+   "start_prob": 0.8,
+   "reason": "Bournemouth LB, emerging nailed starter",
+   "source": "grok/x"
+  }
+ },
+ "headlines": [
+  {
+   "title": "Arsenal 2-2 Man City: Timber goal stands",
+   "detail": "VAR confirms late equaliser; no handball. Saka & \u00d8degaard key."
+  },
+  {
+   "title": "Chelsea striker shortage persists",
+   "detail": "No recognised No.9 fully fit; Nkunku & Jackson rotation likely."
+  },
+  {
+   "title": "Liverpool dominate vs promoted sides",
+   "detail": "Salah, Alexander-Arnold nailed for GW13; clean sheet expected."
+  },
+  {
+   "title": "Man City rotation after Arsenal draw",
+   "detail": "Foden & Bernardo at risk of bench; Haaland & Gvardiol nailed."
+  },
+  {
+   "title": "Newcastle & Spurs attackers available",
+   "detail": "Isak, Gordon, Son, Solanke all set for starts post-international break."
+  },
+  {
+   "title": "Brighton & Brentford rotation risks",
+   "detail": "Jo\u00e3o Pedro, Mitoma, Mbeumo likely but travel/cups may force changes."
+  },
+  {
+   "title": "Everton & Palace defensive stability",
+   "detail": "Calvert-Lewin & McNeil expected; Palace missing key attackers."
+  },
+  {
+   "title": "Nott'm Forest & Fulham nailed options",
+   "detail": "Wood, Iwobi, Andersen high start probs amid consistent form."
+  }
+ ]
+}

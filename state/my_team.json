@@ -1,11 +1,11 @@
 {
  "team_id": 8799067,
- "current_gw": 11,
- "fetched_at": "2026-11-27T10:39:03+00:00",
+ "current_gw": 12,
+ "fetched_at": "2026-11-29T18:28:20+00:00",
  "picks": [
   {
-   "element": 1,
-   "selling_price": 61
+   "element": 109,
+   "selling_price": 46
   },
   {
    "element": 4,
@@ -21,7 +21,7 @@
   },
   {
    "element": 154,
-   "selling_price": 97
+   "selling_price": 96
   },
   {
    "element": 45,
@@ -33,7 +33,7 @@
   },
   {
    "element": 124,
-   "selling_price": 61
+   "selling_price": 62
   },
   {
    "element": 138,
@@ -48,8 +48,8 @@
    "selling_price": 57
   },
   {
-   "element": 109,
-   "selling_price": 46
+   "element": 1,
+   "selling_price": 61
   },
   {
    "element": 259,
@@ -67,10 +67,10 @@
  "transfers": {
   "cost": 4,
   "status": "cost",
-  "limit": 1,
+  "limit": 2,
   "made": 0,
   "bank": 12,
-  "value": 987
+  "value": 988
  },
  "chips": [
   {
