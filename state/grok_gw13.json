@@ -1,62 +1,63 @@
 {
  "gw": 13,
- "fetched": 1796030883.5756621,
+ "fetched": 1796064446.1156669,
  "signals": {
-  "Rice": {
-   "start_prob": 0.7,
-   "reason": "Hopeful return vs Brentford (Arsenal beat reporter, last 4 days)",
-   "source": "grok/x"
-  },
-  "Ruggeri": {
+  "Cal": {
    "start_prob": 0.6,
-   "reason": "Expected back from hamstring (Villa injury update, recent)",
+   "reason": "Bournemouth academy GK returns to squad after long-term injury (official AFC Bournemouth)",
    "source": "grok/x"
   },
-  "Tavernier": {
-   "start_prob": 0.5,
-   "reason": "Likely rotation/rest vs Brighton to avoid suspension (FPL tactician post)",
+  "Udogie": {
+   "start_prob": 0.7,
+   "reason": "Spurs rotation risk vs Fulham, Robertson alternative for overlaps (fan analysis latest)",
    "source": "grok/x"
   },
-  "Fernandez-Pardo": {
-   "start_prob": 0.3,
-   "reason": "Concern over potential lengthy injury (Newcastle latest)",
+  "Porro": {
+   "start_prob": 0.9,
+   "reason": "Spurs nailed with overlaps expected vs compact Fulham (latest previews)",
    "source": "grok/x"
   },
-  "Richarlison": {
+  "Odegaard": {
+   "start_prob": 1.0,
+   "reason": "Arsenal nailed midfielder, fans back despite recent draws (recent fan posts)",
+   "source": "grok/x"
+  },
+  "Salah": {
+   "start_prob": 0.0,
+   "reason": "Liverpool - past injury mentioned in historical context, monitor latest",
+   "source": "grok/x"
+  },
+  "Stach": {
    "start_prob": 0.8,
-   "reason": "Linked as new signing for depth, likely immediate starter (recent transfer talk)",
+   "reason": "Leeds predicted in XI vs Man City, 1 change from last (Oracle via Starting11)",
    "source": "grok/x"
   },
-  "Sesko": {
+  "Bogle": {
    "start_prob": 0.4,
-   "reason": "Still recovering from injury (Man Utd fan discussion)",
+   "reason": "Leeds drops from predicted XI vs Man City (Oracle latest)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arteta suspended for Brentford",
-   "detail": "Arsenal boss misses touchline after 3rd yellow vs Man City (breaking today)."
+   "title": "Bournemouth - Cal returns",
+   "detail": "GK back in squad after long-term injury. Potential rotation or bench role."
   },
   {
-   "title": "Villa injury update",
-   "detail": "Matteo Ruggeri expected back from hamstring soon."
+   "title": "Spurs rotation risk",
+   "detail": "Udogie 50/50 vs Fulham; Robertson could start for overlaps."
   },
   {
-   "title": "Newcastle concern",
-   "detail": "Mat\u00edas Fern\u00e1ndez-Pardo faces possible lengthy spell out."
+   "title": "Leeds predicted XI",
+   "detail": "Stach in, Bogle out for Man City clash (pre-presser)."
   },
   {
-   "title": "United rotation risk",
-   "detail": "Tavernier likely rested midweek to manage suspension ahead of tough run."
+   "title": "Arsenal Odegaard backed",
+   "detail": "Midfielder remains vital despite fan criticism after draws."
   },
   {
-   "title": "Richarlison to Man Utd?",
-   "detail": "Ex-Everton man linked as short-term fix amid injury woes."
-  },
-  {
-   "title": "Brentford defensive boost",
-   "detail": "Ajer tipped as new starter in upcoming good run of fixtures."
+   "title": "Chelsea manager pressure",
+   "detail": "Xabi Alonso under scrutiny with CB errors; board support urged."
   }
  ]
 }
