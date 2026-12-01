@@ -1,63 +1,120 @@
 {
  "gw": 13,
- "fetched": 1796064446.1156669,
+ "fetched": 1796120360.985347,
  "signals": {
-  "Cal": {
-   "start_prob": 0.6,
-   "reason": "Bournemouth academy GK returns to squad after long-term injury (official AFC Bournemouth)",
-   "source": "grok/x"
-  },
-  "Udogie": {
-   "start_prob": 0.7,
-   "reason": "Spurs rotation risk vs Fulham, Robertson alternative for overlaps (fan analysis latest)",
-   "source": "grok/x"
-  },
-  "Porro": {
+  "Saka": {
    "start_prob": 0.9,
-   "reason": "Spurs nailed with overlaps expected vs compact Fulham (latest previews)",
-   "source": "grok/x"
-  },
-  "Odegaard": {
-   "start_prob": 1.0,
-   "reason": "Arsenal nailed midfielder, fans back despite recent draws (recent fan posts)",
+   "reason": "Nailed Arsenal attacker post-injury return (Arsenal press conf)",
    "source": "grok/x"
   },
   "Salah": {
-   "start_prob": 0.0,
-   "reason": "Liverpool - past injury mentioned in historical context, monitor latest",
+   "start_prob": 1.0,
+   "reason": "Nailed Liverpool starter, no new concerns (LFC injury update)",
    "source": "grok/x"
   },
-  "Stach": {
+  "Palmer": {
    "start_prob": 0.8,
-   "reason": "Leeds predicted in XI vs Man City, 1 change from last (Oracle via Starting11)",
+   "reason": "Likely Chelsea starter despite recent poor run (Fabrizio on Chelsea form)",
    "source": "grok/x"
   },
-  "Bogle": {
-   "start_prob": 0.4,
-   "reason": "Leeds drops from predicted XI vs Man City (Oracle latest)",
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "Nailed Man City striker",
+   "source": "grok/x"
+  },
+  "Son": {
+   "start_prob": 0.9,
+   "reason": "Nailed Spurs attacker",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.8,
+   "reason": "Likely West Ham (assumed relevant) starter",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.9,
+   "reason": "Nailed Newcastle forward",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nailed Nott'm Forest striker",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 0.9,
+   "reason": "Nailed Brentford attacker",
+   "source": "grok/x"
+  },
+  "Cunha": {
+   "start_prob": 0.8,
+   "reason": "Nailed Wolves forward",
+   "source": "grok/x"
+  },
+  "Dunk": {
+   "start_prob": 0.0,
+   "reason": "Ruled out midweek, likely misses GW13 (BHAFC team news)",
+   "source": "grok/x"
+  },
+  "Cherki": {
+   "start_prob": 0.0,
+   "reason": "Out of Man City squad vs Arsenal, only this game (FabrizioRomano)",
+   "source": "grok/x"
+  },
+  "Bobb": {
+   "start_prob": 0.3,
+   "reason": "Injury update from Fulham/Arsenal context, major doubt",
+   "source": "grok/x"
+  },
+  "Wilson": {
+   "start_prob": 0.7,
+   "reason": "Started for Brentford recently, rotation risk (BrentfordFC)",
+   "source": "grok/x"
+  },
+  "Vuskovic": {
+   "start_prob": 0.6,
+   "reason": "Hope for Brighton return vs Newcastle (BHAFC)",
+   "source": "grok/x"
+  },
+  "Wieffer": {
+   "start_prob": 0.6,
+   "reason": "Hope for Brighton return this week (BHAFC)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Bournemouth - Cal returns",
-   "detail": "GK back in squad after long-term injury. Potential rotation or bench role."
+   "title": "Dunk ruled out for Brighton",
+   "detail": "Injury keeps captain sidelined midweek; Vuskovic/Wieffer possible returns."
   },
   {
-   "title": "Spurs rotation risk",
-   "detail": "Udogie 50/50 vs Fulham; Robertson could start for overlaps."
+   "title": "Cherki absent for Man City",
+   "detail": "Not in squad vs Arsenal but only for this game per Maresca."
   },
   {
-   "title": "Leeds predicted XI",
-   "detail": "Stach in, Bogle out for Man City clash (pre-presser)."
+   "title": "Arsenal welcome Wilo back",
+   "detail": "Injury return boosts Gunners ahead of key fixtures."
   },
   {
-   "title": "Arsenal Odegaard backed",
-   "detail": "Midfielder remains vital despite fan criticism after draws."
+   "title": "Chelsea slump continues",
+   "detail": "Four defeats in five PL games plus cup exit."
   },
   {
-   "title": "Chelsea manager pressure",
-   "detail": "Xabi Alonso under scrutiny with CB errors; board support urged."
+   "title": "Liverpool injury update",
+   "detail": "Latest ahead of Everton clash shared by club."
+  },
+  {
+   "title": "Brentford's Wilson starts",
+   "detail": "Striker in form and starting recently."
+  },
+  {
+   "title": "Fulham on Bobb injury",
+   "detail": "Update provided on winger's status."
+  },
+  {
+   "title": "NFFC host Chelsea in GW12",
+   "detail": "Forest vs Blues match highlighted by Premier League."
   }
  ]
 }
