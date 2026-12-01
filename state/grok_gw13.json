@@ -1,120 +1,72 @@
 {
  "gw": 13,
- "fetched": 1796120360.985347,
+ "fetched": 1796134855.6670668,
  "signals": {
-  "Saka": {
-   "start_prob": 0.9,
-   "reason": "Nailed Arsenal attacker post-injury return (Arsenal press conf)",
+  "Rice": {
+   "start_prob": 0.3,
+   "reason": "Expected to miss Brentford; rested for Madrid (Arteta presser)",
    "source": "grok/x"
   },
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "Nailed Liverpool starter, no new concerns (LFC injury update)",
+  "Gravenberch": {
+   "start_prob": 0.0,
+   "reason": "Heel injury, missed last 3 games (LFC updates)",
    "source": "grok/x"
   },
-  "Palmer": {
-   "start_prob": 0.8,
-   "reason": "Likely Chelsea starter despite recent poor run (Fabrizio on Chelsea form)",
+  "Gittens": {
+   "start_prob": 0.2,
+   "reason": "Back in Chelsea training but not ready for action",
    "source": "grok/x"
   },
-  "Haaland": {
-   "start_prob": 1.0,
-   "reason": "Nailed Man City striker",
+  "Anselmino": {
+   "start_prob": 0.2,
+   "reason": "Back in Chelsea training but not ready for action",
    "source": "grok/x"
   },
-  "Son": {
-   "start_prob": 0.9,
-   "reason": "Nailed Spurs attacker",
+  "Fofana": {
+   "start_prob": 0.5,
+   "reason": "Injury status discussed by Xabi Alonso pre-Palace",
    "source": "grok/x"
   },
-  "Bowen": {
-   "start_prob": 0.8,
-   "reason": "Likely West Ham (assumed relevant) starter",
+  "Joao Pedro": {
+   "start_prob": 0.4,
+   "reason": "Injury latest from Alonso presser",
+   "source": "grok/x"
+  },
+  "Danso": {
+   "start_prob": 0.6,
+   "reason": "Limited starts for Sunderland post-red card",
    "source": "grok/x"
   },
   "Isak": {
-   "start_prob": 0.9,
-   "reason": "Nailed Newcastle forward",
-   "source": "grok/x"
-  },
-  "Wood": {
-   "start_prob": 0.8,
-   "reason": "Nailed Nott'm Forest striker",
-   "source": "grok/x"
-  },
-  "Mbeumo": {
-   "start_prob": 0.9,
-   "reason": "Nailed Brentford attacker",
-   "source": "grok/x"
-  },
-  "Cunha": {
-   "start_prob": 0.8,
-   "reason": "Nailed Wolves forward",
-   "source": "grok/x"
-  },
-  "Dunk": {
-   "start_prob": 0.0,
-   "reason": "Ruled out midweek, likely misses GW13 (BHAFC team news)",
-   "source": "grok/x"
-  },
-  "Cherki": {
-   "start_prob": 0.0,
-   "reason": "Out of Man City squad vs Arsenal, only this game (FabrizioRomano)",
-   "source": "grok/x"
-  },
-  "Bobb": {
-   "start_prob": 0.3,
-   "reason": "Injury update from Fulham/Arsenal context, major doubt",
-   "source": "grok/x"
-  },
-  "Wilson": {
    "start_prob": 0.7,
-   "reason": "Started for Brentford recently, rotation risk (BrentfordFC)",
-   "source": "grok/x"
-  },
-  "Vuskovic": {
-   "start_prob": 0.6,
-   "reason": "Hope for Brighton return vs Newcastle (BHAFC)",
-   "source": "grok/x"
-  },
-  "Wieffer": {
-   "start_prob": 0.6,
-   "reason": "Hope for Brighton return this week (BHAFC)",
+   "reason": "Not starting every game for Liverpool",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Dunk ruled out for Brighton",
-   "detail": "Injury keeps captain sidelined midweek; Vuskovic/Wieffer possible returns."
+   "title": "Arsenal without Rice vs Brentford",
+   "detail": "Arteta confirms expected miss; rested for Real Madrid clash."
   },
   {
-   "title": "Cherki absent for Man City",
-   "detail": "Not in squad vs Arsenal but only for this game per Maresca."
+   "title": "Gravenberch sidelined for Liverpool",
+   "detail": "Heel injury keeps him out of last three matches."
   },
   {
-   "title": "Arsenal welcome Wilo back",
-   "detail": "Injury return boosts Gunners ahead of key fixtures."
+   "title": "Chelsea duo Gittens & Anselmino return to training",
+   "detail": "Not ready for competitive action yet per club update."
   },
   {
-   "title": "Chelsea slump continues",
-   "detail": "Four defeats in five PL games plus cup exit."
+   "title": "Xabi Alonso addresses Chelsea injuries & form",
+   "detail": "Fofana, Joao Pedro status and Palmer form discussed pre-Palace."
   },
   {
-   "title": "Liverpool injury update",
-   "detail": "Latest ahead of Everton clash shared by club."
+   "title": "Hull vs Nott'm Forest team news out",
+   "detail": "Preview focuses on Wednesday's Premier League clash."
   },
   {
-   "title": "Brentford's Wilson starts",
-   "detail": "Striker in form and starting recently."
-  },
-  {
-   "title": "Fulham on Bobb injury",
-   "detail": "Update provided on winger's status."
-  },
-  {
-   "title": "NFFC host Chelsea in GW12",
-   "detail": "Forest vs Blues match highlighted by Premier League."
+   "title": "Sunderland risk losing Danso fee",
+   "detail": "\u00a322.5m add-on in doubt if they are relegated."
   }
  ]
 }
