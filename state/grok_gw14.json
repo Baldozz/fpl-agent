@@ -1,0 +1,67 @@
+{
+ "gw": 14,
+ "fetched": 1796210212.104629,
+ "signals": {
+  "Smith Rowe": {
+   "start_prob": 0.0,
+   "reason": "Confirmed OUT vs Spurs (Fulham clash)",
+   "source": "grok/x"
+  },
+  "Bobb": {
+   "start_prob": 0.0,
+   "reason": "Surgery after injury; OUT for Fulham",
+   "source": "grok/x"
+  },
+  "Andersen": {
+   "start_prob": 0.0,
+   "reason": "Confirmed OUT vs Spurs (Fulham)",
+   "source": "grok/x"
+  },
+  "Mount": {
+   "start_prob": 0.3,
+   "reason": "Recurrent injury/knock issues (11 since 2023)",
+   "source": "grok/x"
+  },
+  "Ekitke": {
+   "start_prob": 0.3,
+   "reason": "Setback in recovery; injury update pending (Liverpool)",
+   "source": "grok/x"
+  },
+  "Tzimas": {
+   "start_prob": 0.2,
+   "reason": "Just returned from 1yr ACL in U21s; not ready for senior",
+   "source": "grok/x"
+  },
+  "Gruev": {
+   "start_prob": 0.5,
+   "reason": "Back from injury but injured again; may miss next (Everton link)",
+   "source": "grok/x"
+  }
+ },
+ "headlines": [
+  {
+   "title": "Sunderland missing 7 players vs Liverpool",
+   "detail": "Both top scorers absent for clash with LFC"
+  },
+  {
+   "title": "Fulham trio OUT for Spurs clash",
+   "detail": "Smith Rowe, Bobb (surgery) and Andersen confirmed absent"
+  },
+  {
+   "title": "Brighton striker Tzimas returns from ACL",
+   "detail": "37 mins in U21s with no issues; senior return soon"
+  },
+  {
+   "title": "Man Utd rotation/fit concerns vs Newcastle",
+   "detail": "Low confidence, multiple injury doubts persist"
+  },
+  {
+   "title": "Chelsea line-up debate for Palace",
+   "detail": "Fans pushing for changes amid poor run"
+  },
+  {
+   "title": "Liverpool to face depleted Sunderland",
+   "detail": "7 missing including key scorers"
+  }
+ ]
+}
