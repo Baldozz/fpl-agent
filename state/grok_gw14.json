@@ -1,140 +1,190 @@
 {
  "gw": 14,
- "fetched": 1796291822.661217,
+ "fetched": 1796335326.9234471,
  "signals": {
+  "Maddison": {
+   "start_prob": 0.2,
+   "reason": "Lingering injury, missed recent games, key to Spurs creativity",
+   "source": "grok/x"
+  },
   "Saka": {
-   "start_prob": 0.0,
-   "reason": "Quad injury, ~2wks from training (Arteta, post-Brentford)",
+   "start_prob": 0.8,
+   "reason": "Arsenal winger fitness concerns from recent reports",
+   "source": "grok/x"
+  },
+  "Salah": {
+   "start_prob": 1.0,
+   "reason": "Nailed-on for Liverpool, no recent injury flags",
+   "source": "grok/x"
+  },
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "Nailed Man City starter",
+   "source": "grok/x"
+  },
+  "Palmer": {
+   "start_prob": 1.0,
+   "reason": "Nailed Chelsea attacker",
+   "source": "grok/x"
+  },
+  "Son": {
+   "start_prob": 0.9,
+   "reason": "Spurs likely to be fully fit for derby",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 0.5,
+   "reason": "Brentford rotation risk, recent lineup changes",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nott'm Forest main striker, team news key",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.9,
+   "reason": "Newcastle likely starter, no new doubts",
+   "source": "grok/x"
+  },
+  "Solanke": {
+   "start_prob": 0.7,
+   "reason": "Spurs/Bournemouth links, potential rotation",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.8,
+   "reason": "West Ham not listed but relevant FPL, assume standard",
+   "source": "grok/x"
+  },
+  "Cunha": {
+   "start_prob": 0.6,
+   "reason": "Wolves rotation, lineup leaks noted",
+   "source": "grok/x"
+  },
+  "Kudus": {
+   "start_prob": 0.6,
+   "reason": "Spurs rotation for upcoming Arsenal game",
+   "source": "grok/x"
+  },
+  "Elanga": {
+   "start_prob": 0.7,
+   "reason": "Nottingham Forest performing, potential start",
    "source": "grok/x"
   },
   "Rice": {
+   "start_prob": 1.0,
+   "reason": "Arsenal nailed midfielder",
+   "source": "grok/x"
+  },
+  "Odegaard": {
+   "start_prob": 0.9,
+   "reason": "Arsenal key creator, likely fit",
+   "source": "grok/x"
+  },
+  "Foden": {
    "start_prob": 0.8,
-   "reason": "Dead leg improving, matter of days (Arteta/EPL notes Tue)",
+   "reason": "Man City rotation risk in busy schedule",
    "source": "grok/x"
   },
-  "Zubimendi": {
-   "start_prob": 0.1,
-   "reason": "Hamstring from int'l, weeks away (Arteta)",
+  "Gordon": {
+   "start_prob": 0.85,
+   "reason": "Newcastle consistent starter",
    "source": "grok/x"
   },
-  "Wilson": {
-   "start_prob": 0.0,
-   "reason": "Knock from Utd, misses Arsenal (Andrews)",
+  "Watkins": {
+   "start_prob": 0.9,
+   "reason": "Aston Villa main forward",
    "source": "grok/x"
   },
-  "Yarmoliuk": {
-   "start_prob": 0.8,
-   "reason": "Available vs Arsenal (Andrews)",
+  "Joao Pedro": {
+   "start_prob": 0.7,
+   "reason": "Brighton rotation possibility",
    "source": "grok/x"
   },
-  "Dunk": {
-   "start_prob": 0.0,
-   "reason": "Misses Bournemouth, patient return (Hurzeler)",
+  "Nunez": {
+   "start_prob": 0.5,
+   "reason": "Liverpool rotation risk",
    "source": "grok/x"
   },
-  "Pedro": {
-   "start_prob": 0.0,
-   "reason": "Out vs Palace, unclear for next (Alonso)",
-   "source": "grok/x"
-  },
-  "Gravenberch": {
-   "start_prob": 0.0,
-   "reason": "Not improving, misses Sunderland (Iraola)",
-   "source": "grok/x"
-  },
-  "Gakpo": {
-   "start_prob": 0.2,
-   "reason": "Progressing but not ready (Iraola)",
-   "source": "grok/x"
-  },
-  "Cherki": {
+  "Rashford": {
    "start_prob": 0.6,
-   "reason": "Back in training, role vs Leeds unconfirmed (Maresca)",
+   "reason": "Man Utd rotation in recent lineups",
    "source": "grok/x"
   },
-  "Norgaard": {
-   "start_prob": 0.2,
-   "reason": "Achilles seeing specialists, unclear timeline (Moyes)",
+  "Zirkzee": {
+   "start_prob": 0.55,
+   "reason": "Man Utd attacking rotation noted in leaks",
    "source": "grok/x"
   },
-  "Branthwaite": {
-   "start_prob": 1.0,
-   "reason": "Expected to play 3x week, trusted post-specialists (Moyes)",
+  "Havertz": {
+   "start_prob": 0.8,
+   "reason": "Arsenal nailed-on in recent form",
    "source": "grok/x"
   },
-  "Ruggeri": {
-   "start_prob": 0.0,
-   "reason": "Training but out vs Everton (Emery)",
+  "Munoz": {
+   "start_prob": 0.9,
+   "reason": "Crystal Palace defender, consistent",
    "source": "grok/x"
   },
-  "Saliba": {
-   "start_prob": 1.0,
-   "reason": "Returned to XI, assessed fit (latest update)",
+  "Aina": {
+   "start_prob": 0.85,
+   "reason": "Nott'm Forest nailed defender",
    "source": "grok/x"
   },
-  "James": {
-   "start_prob": 0.1,
-   "reason": "Knee injury, latest casualty (Chelsea notes)",
+  "Gvardiol": {
+   "start_prob": 0.8,
+   "reason": "Man City rotation risk",
    "source": "grok/x"
   },
-  "Lacroix": {
-   "start_prob": 0.1,
-   "reason": "Hamstring, unavailable (Chelsea)",
+  "Alexander-Arnold": {
+   "start_prob": 0.9,
+   "reason": "Liverpool likely starter",
    "source": "grok/x"
   },
-  "Hato": {
-   "start_prob": 0.2,
-   "reason": "Back problem (Chelsea injury list)",
+  "Digne": {
+   "start_prob": 0.4,
+   "reason": "Aston Villa injury concerns",
    "source": "grok/x"
   },
-  "Gittens": {
-   "start_prob": 0.2,
-   "reason": "Ankle injury (Chelsea)",
-   "source": "grok/x"
-  },
-  "Kluivert": {
-   "start_prob": 0.0,
-   "reason": "Suspended (Bournemouth)",
-   "source": "grok/x"
-  },
-  "Tarkowski": {
-   "start_prob": 0.0,
-   "reason": "Suspended, back Dec 13 (Everton)",
+  "Calvert-Lewin": {
+   "start_prob": 0.7,
+   "reason": "Everton fitness from lingering issues",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal: Saka still 2wks from training",
-   "detail": "Rice dead leg improving; Saliba back in XI after layoff."
+   "title": "Spurs missing Maddison creativity",
+   "detail": "Win rate halves without him; needs to be fit for Arsenal derby."
   },
   {
-   "title": "Brentford: Wilson ruled out vs Arsenal",
-   "detail": "Yarmoliuk available; no other fitness issues."
+   "title": "Nott'm Forest team news crucial",
+   "detail": "Preview highlights importance vs Brighton; Pardo fitness questioned."
   },
   {
-   "title": "Brighton: Dunk misses Bournemouth",
-   "detail": "Wieffer & Vuskovic ankle injuries - hope for game."
+   "title": "Brentford/Man Utd rotation risks",
+   "detail": "Lineup leaks suggest heavy changes; Mbeumo, Rashford, Zirkzee 50/50."
   },
   {
-   "title": "Chelsea: Pedro out vs Palace",
-   "detail": "Multiple new injuries (James, Lacroix, Hato, Gittens); Alonso non-committal on timeline."
+   "title": "Arsenal & Spurs aim for fully fit XIs",
+   "detail": "Both coming off draws, targeting strong teams for big weekend clash."
   },
   {
-   "title": "Liverpool: Gravenberch & Gakpo miss Sunderland",
-   "detail": "Gravenberch not improving; Gakpo progressing slowly."
+   "title": "Kudus rotated by De Zerbi",
+   "detail": "Not started due to Sunday game; Spurs fans frustrated."
   },
   {
-   "title": "Everton: Norgaard Achilles specialist checks",
-   "detail": "Branthwaite to handle heavy schedule."
+   "title": "Lingering injuries hit several sides",
+   "detail": "Fulham, Palace, Everton reports mention ongoing issues up top."
   },
   {
-   "title": "Man City: Cherki back in training",
-   "detail": "Maresca unhappy with prior effort; rotation risk for Leeds."
+   "title": "Man City appeal ongoing",
+   "detail": "No immediate sanctions; focus remains on pitch for GW14."
   },
   {
-   "title": "Villa: Ruggeri out vs Everton",
-   "detail": "No new injuries reported."
+   "title": "Brighton/Forest preview key",
+   "detail": "Team news could decide tight matchup at City Ground."
   }
  ]
 }
