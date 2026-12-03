@@ -1,67 +1,140 @@
 {
  "gw": 14,
- "fetched": 1796210212.104629,
+ "fetched": 1796291822.661217,
  "signals": {
-  "Smith Rowe": {
+  "Saka": {
    "start_prob": 0.0,
-   "reason": "Confirmed OUT vs Spurs (Fulham clash)",
+   "reason": "Quad injury, ~2wks from training (Arteta, post-Brentford)",
    "source": "grok/x"
   },
-  "Bobb": {
+  "Rice": {
+   "start_prob": 0.8,
+   "reason": "Dead leg improving, matter of days (Arteta/EPL notes Tue)",
+   "source": "grok/x"
+  },
+  "Zubimendi": {
+   "start_prob": 0.1,
+   "reason": "Hamstring from int'l, weeks away (Arteta)",
+   "source": "grok/x"
+  },
+  "Wilson": {
    "start_prob": 0.0,
-   "reason": "Surgery after injury; OUT for Fulham",
+   "reason": "Knock from Utd, misses Arsenal (Andrews)",
    "source": "grok/x"
   },
-  "Andersen": {
+  "Yarmoliuk": {
+   "start_prob": 0.8,
+   "reason": "Available vs Arsenal (Andrews)",
+   "source": "grok/x"
+  },
+  "Dunk": {
    "start_prob": 0.0,
-   "reason": "Confirmed OUT vs Spurs (Fulham)",
+   "reason": "Misses Bournemouth, patient return (Hurzeler)",
    "source": "grok/x"
   },
-  "Mount": {
-   "start_prob": 0.3,
-   "reason": "Recurrent injury/knock issues (11 since 2023)",
+  "Pedro": {
+   "start_prob": 0.0,
+   "reason": "Out vs Palace, unclear for next (Alonso)",
    "source": "grok/x"
   },
-  "Ekitke": {
-   "start_prob": 0.3,
-   "reason": "Setback in recovery; injury update pending (Liverpool)",
+  "Gravenberch": {
+   "start_prob": 0.0,
+   "reason": "Not improving, misses Sunderland (Iraola)",
    "source": "grok/x"
   },
-  "Tzimas": {
+  "Gakpo": {
    "start_prob": 0.2,
-   "reason": "Just returned from 1yr ACL in U21s; not ready for senior",
+   "reason": "Progressing but not ready (Iraola)",
    "source": "grok/x"
   },
-  "Gruev": {
-   "start_prob": 0.5,
-   "reason": "Back from injury but injured again; may miss next (Everton link)",
+  "Cherki": {
+   "start_prob": 0.6,
+   "reason": "Back in training, role vs Leeds unconfirmed (Maresca)",
+   "source": "grok/x"
+  },
+  "Norgaard": {
+   "start_prob": 0.2,
+   "reason": "Achilles seeing specialists, unclear timeline (Moyes)",
+   "source": "grok/x"
+  },
+  "Branthwaite": {
+   "start_prob": 1.0,
+   "reason": "Expected to play 3x week, trusted post-specialists (Moyes)",
+   "source": "grok/x"
+  },
+  "Ruggeri": {
+   "start_prob": 0.0,
+   "reason": "Training but out vs Everton (Emery)",
+   "source": "grok/x"
+  },
+  "Saliba": {
+   "start_prob": 1.0,
+   "reason": "Returned to XI, assessed fit (latest update)",
+   "source": "grok/x"
+  },
+  "James": {
+   "start_prob": 0.1,
+   "reason": "Knee injury, latest casualty (Chelsea notes)",
+   "source": "grok/x"
+  },
+  "Lacroix": {
+   "start_prob": 0.1,
+   "reason": "Hamstring, unavailable (Chelsea)",
+   "source": "grok/x"
+  },
+  "Hato": {
+   "start_prob": 0.2,
+   "reason": "Back problem (Chelsea injury list)",
+   "source": "grok/x"
+  },
+  "Gittens": {
+   "start_prob": 0.2,
+   "reason": "Ankle injury (Chelsea)",
+   "source": "grok/x"
+  },
+  "Kluivert": {
+   "start_prob": 0.0,
+   "reason": "Suspended (Bournemouth)",
+   "source": "grok/x"
+  },
+  "Tarkowski": {
+   "start_prob": 0.0,
+   "reason": "Suspended, back Dec 13 (Everton)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Sunderland missing 7 players vs Liverpool",
-   "detail": "Both top scorers absent for clash with LFC"
+   "title": "Arsenal: Saka still 2wks from training",
+   "detail": "Rice dead leg improving; Saliba back in XI after layoff."
   },
   {
-   "title": "Fulham trio OUT for Spurs clash",
-   "detail": "Smith Rowe, Bobb (surgery) and Andersen confirmed absent"
+   "title": "Brentford: Wilson ruled out vs Arsenal",
+   "detail": "Yarmoliuk available; no other fitness issues."
   },
   {
-   "title": "Brighton striker Tzimas returns from ACL",
-   "detail": "37 mins in U21s with no issues; senior return soon"
+   "title": "Brighton: Dunk misses Bournemouth",
+   "detail": "Wieffer & Vuskovic ankle injuries - hope for game."
   },
   {
-   "title": "Man Utd rotation/fit concerns vs Newcastle",
-   "detail": "Low confidence, multiple injury doubts persist"
+   "title": "Chelsea: Pedro out vs Palace",
+   "detail": "Multiple new injuries (James, Lacroix, Hato, Gittens); Alonso non-committal on timeline."
   },
   {
-   "title": "Chelsea line-up debate for Palace",
-   "detail": "Fans pushing for changes amid poor run"
+   "title": "Liverpool: Gravenberch & Gakpo miss Sunderland",
+   "detail": "Gravenberch not improving; Gakpo progressing slowly."
   },
   {
-   "title": "Liverpool to face depleted Sunderland",
-   "detail": "7 missing including key scorers"
+   "title": "Everton: Norgaard Achilles specialist checks",
+   "detail": "Branthwaite to handle heavy schedule."
+  },
+  {
+   "title": "Man City: Cherki back in training",
+   "detail": "Maresca unhappy with prior effort; rotation risk for Leeds."
+  },
+  {
+   "title": "Villa: Ruggeri out vs Everton",
+   "detail": "No new injuries reported."
   }
  ]
 }
