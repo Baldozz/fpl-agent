@@ -1,54 +1,103 @@
 {
  "gw": 14,
- "fetched": 1796378794.1793249,
+ "fetched": 1796393296.9401789,
  "signals": {
-  "Semenyo": {
-   "start_prob": 0.6,
-   "reason": "Now fit, chance as striker vs City - Maresca",
+  "Rashford": {
+   "start_prob": 0.0,
+   "reason": "Unavailable, evolving injury (Poch presser)",
    "source": "grok/x"
   },
-  "Cherki": {
-   "start_prob": 0.4,
-   "reason": "Dropped for work ethic, not injury - Maresca",
+  "Sesko": {
+   "start_prob": 0.0,
+   "reason": "Still unavailable vs Coventry (Poch)",
    "source": "grok/x"
   },
-  "Nunes": {
-   "start_prob": 0.9,
-   "reason": "Included in fully fit Man City squad - Maresca",
+  "Baleba": {
+   "start_prob": 0.0,
+   "reason": "Remains sidelined (Poch update)",
    "source": "grok/x"
   },
-  "Kerkez": {
+  "Anselmino": {
+   "start_prob": 0.0,
+   "reason": "Long-term injury setback (Alonso)",
+   "source": "grok/x"
+  },
+  "Joao Pedro": {
+   "start_prob": 0.0,
+   "reason": "Yet to return, sidelined vs LIV (Alonso/Standard)",
+   "source": "grok/x"
+  },
+  "Hato": {
+   "start_prob": 0.0,
+   "reason": "Out for Chelsea vs Liverpool",
+   "source": "grok/x"
+  },
+  "James": {
+   "start_prob": 0.0,
+   "reason": "Out (Chelsea injury list)",
+   "source": "grok/x"
+  },
+  "Lacroix": {
+   "start_prob": 0.0,
+   "reason": "Out for upcoming fixtures",
+   "source": "grok/x"
+  },
+  "Gittens": {
    "start_prob": 1.0,
-   "reason": "No fitness concerns, available vs Chelsea - LFC update",
+   "reason": "Back and available vs Liverpool (Alonso)",
    "source": "grok/x"
   },
-  "Caicedo": {
+  "Maguire": {
+   "start_prob": 1.0,
+   "reason": "Returns from ban (Poch)",
+   "source": "grok/x"
+  },
+  "Joelinton": {
+   "start_prob": 0.7,
+   "reason": "Touch and go but trained (NUFC update)",
+   "source": "grok/x"
+  },
+  "Rogers": {
+   "start_prob": 0.5,
+   "reason": "Struggling form, rotation risk vs LIV",
+   "source": "grok/x"
+  },
+  "Palmer": {
    "start_prob": 0.8,
-   "reason": "Key midfielder expected back in XI vs Liverpool",
+   "reason": "Limited returns but keep for now (FPL AI)",
    "source": "grok/x"
   },
-  "Haaland": {
-   "start_prob": 1.0,
-   "reason": "Experienced leader in fully fit City squad",
+  "Konsa": {
+   "start_prob": 0.6,
+   "reason": "Spurs away, potential rotation",
+   "source": "grok/x"
+  },
+  "Calvert-Lewin": {
+   "start_prob": 0.9,
+   "reason": "Nailed-on vs Ipswich (FPL note)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Man City fully fit for Brentford",
-   "detail": "Maresca confirms full squad available, Nunes included, Semenyo now fit for striker role."
+   "title": "Chelsea injury crisis deepens",
+   "detail": "Anselmino long-term setback; Joao Pedro, Hato, James out vs Liverpool. Gittens returns."
   },
   {
-   "title": "Liverpool no concerns over Kerkez",
-   "detail": "Full fitness for Chelsea clash confirmed in latest update."
+   "title": "Man Utd trio remain unavailable",
+   "detail": "Rashford, Sesko, Baleba not ready per Pochettino. Maguire back from ban."
   },
   {
-   "title": "Arsenal pre-Spurs press today",
-   "detail": "Arteta to provide team news at 1:30pm from training centre."
+   "title": "Newcastle injury-free",
+   "detail": "Zero outfield injuries for first time this season. Joelinton touch-and-go but trained."
   },
   {
-   "title": "Chelsea Caicedo return eyed",
-   "detail": "Midfield balance needs him vs Liverpool after recent absence."
+   "title": "FPL rotation risks in GW14",
+   "detail": "Rogers form dip vs Liverpool; Palmer limited returns but fixtures improve soon."
+  },
+  {
+   "title": "Barnes recommended transfer",
+   "detail": "Swap Rogers for Barnes ahead of Sunderland clash (FPL AI update)."
   }
  ]
 }
