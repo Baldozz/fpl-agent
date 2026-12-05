@@ -1,215 +1,81 @@
 {
  "gw": 14,
- "fetched": 1796411315.0280519,
+ "fetched": 1796453117.703949,
  "signals": {
-  "Saka": {
-   "start_prob": 0.0,
-   "reason": "Still out, Arsenal draws without him (X posts last 4d)",
+  "Gakpo": {
+   "start_prob": 0.2,
+   "reason": "Doubtful vs Chelsea (heel/knock per latest reports)",
    "source": "grok/x"
   },
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "Nailed-on, no rotation signals Liverpool vs Chelsea",
+  "Gravenberch": {
+   "start_prob": 0.5,
+   "reason": "Doubtful with heel problem for Liverpool vs Chelsea",
    "source": "grok/x"
   },
-  "Palmer": {
+  "Jo\u00e3o Pedro": {
+   "start_prob": 0.3,
+   "reason": "Still out (thigh), nearing return but not for this GW",
+   "source": "grok/x"
+  },
+  "Gittens": {
    "start_prob": 1.0,
-   "reason": "Nailed starter for Chelsea, key in Alonso setup",
+   "reason": "Back and available for Chelsea per Alonso presser",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.8,
+   "reason": "Likely starter despite tough Chelsea fixture; nailed long-term",
+   "source": "grok/x"
+  },
+  "Calvert-Lewin": {
+   "start_prob": 1.0,
+   "reason": "Nailed-on starter vs Ipswich per FPL analysis",
    "source": "grok/x"
   },
   "Haaland": {
    "start_prob": 1.0,
-   "reason": "Fully nailed Man City attacker",
+   "reason": "Nailed starter for Man City",
    "source": "grok/x"
   },
-  "Son": {
-   "start_prob": 0.8,
-   "reason": "Likely Spurs starter, no fresh injury flags",
-   "source": "grok/x"
-  },
-  "Isak": {
-   "start_prob": 0.9,
-   "reason": "Nailed Newcastle forward, recent form",
-   "source": "grok/x"
-  },
-  "Mbeumo": {
-   "start_prob": 0.8,
-   "reason": "Brentford key man, expected to start",
-   "source": "grok/x"
-  },
-  "Bowen": {
-   "start_prob": 0.7,
-   "reason": "50/50 rotation risk West Ham (if in scope), travel",
-   "source": "grok/x"
-  },
-  "Foden": {
-   "start_prob": 0.6,
-   "reason": "Rotation risk Man City, heavy fixtures",
-   "source": "grok/x"
-  },
-  "Odegaard": {
-   "start_prob": 0.9,
-   "reason": "Nailed Arsenal mid, projected in lineups",
-   "source": "grok/x"
-  },
-  "Wood": {
-   "start_prob": 0.8,
-   "reason": "Nott'm Forest nailed striker",
-   "source": "grok/x"
-  },
-  "Cunha": {
-   "start_prob": 0.7,
-   "reason": "Wolves forward (if applicable), form holds",
-   "source": "grok/x"
-  },
-  "Solanke": {
-   "start_prob": 0.9,
-   "reason": "Spurs nailed, no doubts reported",
-   "source": "grok/x"
-  },
-  "Watkins": {
-   "start_prob": 0.85,
-   "reason": "Aston Villa main man, likely starts",
-   "source": "grok/x"
-  },
-  "Calvert-Lewin": {
-   "start_prob": 0.6,
-   "reason": "Everton rotation/fitness doubt",
-   "source": "grok/x"
-  },
-  "Jo\u00e3o Pedro": {
-   "start_prob": 0.8,
-   "reason": "Brighton nailed forward",
-   "source": "grok/x"
-  },
-  "Mitoma": {
-   "start_prob": 0.75,
-   "reason": "Brighton rotation risk midweek",
-   "source": "grok/x"
-  },
-  "Gordon": {
-   "start_prob": 0.8,
-   "reason": "Newcastle winger, expected to feature",
-   "source": "grok/x"
-  },
-  "Rashford": {
+  "Calafiori": {
    "start_prob": 0.5,
-   "reason": "Man Utd rotation risk, poor season",
+   "reason": "Rotation risk/tough Spurs trip; bench candidate",
    "source": "grok/x"
   },
-  "Nkunku": {
-   "start_prob": 0.6,
-   "reason": "Chelsea rotation risk under Alonso",
-   "source": "grok/x"
-  },
-  "Havertz": {
-   "start_prob": 0.7,
-   "reason": "Arsenal projected starter but rotation possible",
-   "source": "grok/x"
-  },
-  "Rice": {
-   "start_prob": 1.0,
-   "reason": "Nailed Arsenal defensive mid",
-   "source": "grok/x"
-  },
-  "Alexander-Arnold": {
-   "start_prob": 0.9,
-   "reason": "Liverpool nailed, key vs Chelsea",
-   "source": "grok/x"
-  },
-  "Gabriel": {
-   "start_prob": 0.9,
-   "reason": "Arsenal defender projected to start",
-   "source": "grok/x"
-  },
-  "Akanji": {
-   "start_prob": 0.7,
-   "reason": "Man City rotation risk",
-   "source": "grok/x"
-  },
-  "Kerkez": {
+  "Tavernier": {
    "start_prob": 0.8,
-   "reason": "Bournemouth nailed fullback",
-   "source": "grok/x"
-  },
-  "Ait-Nouri": {
-   "start_prob": 0.6,
-   "reason": "Wolves defender rotation",
-   "source": "grok/x"
-  },
-  "Mazraoui": {
-   "start_prob": 0.7,
-   "reason": "Man Utd fullback, potential rotation",
-   "source": "grok/x"
-  },
-  "Fofana": {
-   "start_prob": 0.9,
-   "reason": "Chelsea defender key, pleas to start vs Liverpool",
-   "source": "grok/x"
-  },
-  "Konate": {
-   "start_prob": 0.85,
-   "reason": "Liverpool defender, likely starts",
-   "source": "grok/x"
-  },
-  "Muniz": {
-   "start_prob": 0.65,
-   "reason": "Fulham striker, 50/50 with rotation",
-   "source": "grok/x"
-  },
-  "Welbeck": {
-   "start_prob": 0.5,
-   "reason": "Brighton veteran, rotation risk",
-   "source": "grok/x"
-  },
-  "Iwobi": {
-   "start_prob": 0.8,
-   "reason": "Fulham nailed midfielder",
-   "source": "grok/x"
-  },
-  "McNeil": {
-   "start_prob": 0.7,
-   "reason": "Everton mid, potential doubt",
-   "source": "grok/x"
-  },
-  "Szoboszlai": {
-   "start_prob": 0.8,
-   "reason": "Liverpool mid, expected in XI",
+   "reason": "Likely starter for Bournemouth vs Hull",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal without Saka again",
-   "detail": "Ongoing absence impacting results, multiple draws noted in recent X discussion"
+   "title": "Liverpool missing attackers vs Chelsea",
+   "detail": "Gakpo, Ekitike, Bradley ruled out; Gravenberch doubtful (heel)."
   },
   {
-   "title": "Chelsea vs Liverpool: Fofana key",
-   "detail": "Alonso press conf highlights importance; no new injuries reported"
+   "title": "Chelsea's Jo\u00e3o Pedro still sidelined",
+   "detail": "Thigh injury; return targeted for next week or later."
   },
   {
-   "title": "Man Utd rotation likely",
-   "detail": "Poor form and fixtures prompt changes; only 1 league win all season"
+   "title": "Jamie Gittens returns for Chelsea",
+   "detail": "Available and in contention per Alonso pre-match update."
   },
   {
-   "title": "Liverpool expected strong XI",
-   "detail": "Lineup debates focus on full strength vs Chelsea, Salah/Alexander-Arnold nailed"
+   "title": "Isak worth holding despite tough run",
+   "detail": "Newcastle striker likely starts vs Chelsea; good fixtures follow."
   },
   {
-   "title": "City rotation risks amid fixtures",
-   "detail": "Foden & defenders likely rotated for GW14"
+   "title": "Calvert-Lewin captaincy shout",
+   "detail": "Everton nailed starter vs Ipswich in strong home fixture."
   },
   {
-   "title": "Spurs Son & Solanke nailed",
-   "detail": "No fresh team news concerns for key attackers"
+   "title": "Jo\u00e3o Pedro nearing return",
+   "detail": "Targeted for Man City clash or Dec 21 vs Villa."
   },
   {
-   "title": "Brentford & Brighton mids monitored",
-   "detail": "Mbeumo/Mitoma face potential rotation after recent matches"
-  },
-  {
-   "title": "Newcastle & Villa forwards set",
-   "detail": "Isak & Watkins expected to start with no reported doubts"
+   "title": "Aston Villa favourites vs Palace",
+   "detail": "Palace on 5-game losing streak; Villa in better form at home."
   }
  ]
 }
