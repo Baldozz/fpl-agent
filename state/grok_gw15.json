@@ -1,215 +1,40 @@
 {
  "gw": 15,
- "fetched": 1796824192.256416,
+ "fetched": 1796884303.5634649,
  "signals": {
   "Saka": {
    "start_prob": 0.0,
-   "reason": "Still out (recent UCL team news)",
-   "source": "grok/x"
-  },
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "Nailed-on starter (no recent rotation flags)",
-   "source": "grok/x"
-  },
-  "Haaland": {
-   "start_prob": 1.0,
-   "reason": "Nailed-on starter (no recent doubt)",
-   "source": "grok/x"
-  },
-  "Palmer": {
-   "start_prob": 0.9,
-   "reason": "Nailed-on starter (consistent recent XI)",
-   "source": "grok/x"
-  },
-  "Son": {
-   "start_prob": 0.8,
-   "reason": "Likely starter (recent form, no injury flags)",
-   "source": "grok/x"
-  },
-  "Watkins": {
-   "start_prob": 0.7,
-   "reason": "Rotation risk (recent UCL travel/fatigue)",
-   "source": "grok/x"
-  },
-  "Isak": {
-   "start_prob": 0.85,
-   "reason": "Likely nailed (recent team news positive)",
-   "source": "grok/x"
-  },
-  "Bowen": {
-   "start_prob": 0.8,
-   "reason": "Nailed-on starter (no recent issues)",
-   "source": "grok/x"
-  },
-  "Mbeumo": {
-   "start_prob": 0.9,
-   "reason": "Nailed-on starter (recent reports)",
-   "source": "grok/x"
-  },
-  "Wood": {
-   "start_prob": 0.75,
-   "reason": "Likely starter (Forest nailed forward)",
-   "source": "grok/x"
-  },
-  "Solanke": {
-   "start_prob": 0.8,
-   "reason": "Nailed-on starter (Spurs recent XI)",
-   "source": "grok/x"
-  },
-  "Cunha": {
-   "start_prob": 0.6,
-   "reason": "50/50 rotation risk (Wolves travel)",
-   "source": "grok/x"
-  },
-  "Nketiah": {
-   "start_prob": 0.5,
-   "reason": "Rotation risk (Arsenal bench option)",
-   "source": "grok/x"
-  },
-  "Trossard": {
-   "start_prob": 0.65,
-   "reason": "Rotation risk (Arsenal cup/travel)",
-   "source": "grok/x"
-  },
-  "Gordon": {
-   "start_prob": 0.8,
-   "reason": "Likely starter (Newcastle no doubt)",
-   "source": "grok/x"
-  },
-  "Foden": {
-   "start_prob": 0.7,
-   "reason": "Rotation risk (City heavy schedule)",
-   "source": "grok/x"
-  },
-  "KDB": {
-   "start_prob": 0.85,
-   "reason": "Likely nailed (recent City news)",
-   "source": "grok/x"
-  },
-  "Rashford": {
-   "start_prob": 0.5,
-   "reason": "50/50 rotation (United recent bench)",
-   "source": "grok/x"
-  },
-  "Maddison": {
-   "start_prob": 0.75,
-   "reason": "Likely starter (Spurs no flags)",
-   "source": "grok/x"
-  },
-  "Eze": {
-   "start_prob": 0.8,
-   "reason": "Nailed-on starter (Palace recent)",
-   "source": "grok/x"
-  },
-  "Iwobi": {
-   "start_prob": 0.9,
-   "reason": "Nailed-on starter (Fulham consistent)",
-   "source": "grok/x"
-  },
-  "McNeil": {
-   "start_prob": 0.7,
-   "reason": "Rotation risk (Everton cup)",
-   "source": "grok/x"
-  },
-  "Semir": {
-   "start_prob": 0.4,
-   "reason": "Major doubt (recent injury update)",
+   "reason": "Latest return date still weeks away (Arsenal update)",
    "source": "grok/x"
   },
   "Zubimendi": {
    "start_prob": 0.0,
-   "reason": "Out (Arsenal UCL team news)",
+   "reason": "Injured, latest return date pending (Arsenal)",
    "source": "grok/x"
   },
-  "Rice": {
-   "start_prob": 1.0,
-   "reason": "Nailed (fine after recent 90 mins)",
+  "Osorio": {
+   "start_prob": 0.8,
+   "reason": "Set for permanent deal if hits 5 starts soon (Palace loan)",
    "source": "grok/x"
   },
-  "Odegaard": {
-   "start_prob": 0.9,
-   "reason": "Nailed (played through illness)",
-   "source": "grok/x"
-  },
-  "Havertz": {
-   "start_prob": 0.6,
-   "reason": "50/50 up front rotation",
-   "source": "grok/x"
-  },
-  "Gyokeres": {
-   "start_prob": 0.7,
-   "reason": "Likely starter (recent UCL starts)",
-   "source": "grok/x"
-  },
-  "Martinez": {
-   "start_prob": 1.0,
-   "reason": "Nailed GK (no recent issues)",
-   "source": "grok/x"
-  },
-  "Mainoo": {
-   "start_prob": 0.0,
-   "reason": "Out (United injury list)",
-   "source": "grok/x"
-  },
-  "Ugarte": {
-   "start_prob": 0.0,
-   "reason": "Out (United recent injury)",
-   "source": "grok/x"
-  },
-  "Tielemans": {
-   "start_prob": 0.0,
-   "reason": "Out (United injury)",
-   "source": "grok/x"
-  },
-  "Baleba": {
-   "start_prob": 0.0,
-   "reason": "Out (injury)",
-   "source": "grok/x"
-  },
-  "Seesko": {
-   "start_prob": 0.0,
-   "reason": "Out (injury)",
-   "source": "grok/x"
-  },
-  "Martinez (Emi)": {
-   "start_prob": 1.0,
-   "reason": "Nailed (Villa/ recent comments)",
+  "Madueke": {
+   "start_prob": 0.5,
+   "reason": "Frequent fitness issues noted post-Chelsea exit",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal missing Saka & Zubimendi",
-   "detail": "Rice fit post-Spurs, Odegaard played through illness; front line rotation likely (BetBuilderAI)"
+   "title": "Arsenal injury blow",
+   "detail": "Saka and Zubimendi return dates updated - both out for near term"
   },
   {
-   "title": "Man Utd hit by multiple injuries",
-   "detail": "Mainoo, Ugarte, Tielemans, Seesko, Baleba all out ahead of GW15"
+   "title": "Palace trigger clause",
+   "detail": "Osorio to join permanently for \u00a325m upon reaching 5 starts"
   },
   {
-   "title": "City rotation risk for Foden",
-   "detail": "Heavy schedule sees potential bench for key attackers"
-  },
-  {
-   "title": "Watkins faces fatigue risk",
-   "detail": "Recent UCL travel may lead to rotation at Villa"
-  },
-  {
-   "title": "Newcastle attackers look nailed",
-   "detail": "Isak and Gordon expected to start with no reported doubts"
-  },
-  {
-   "title": "Forest's Wood remains key",
-   "detail": "Likely nailed starter in recent team setups"
-  },
-  {
-   "title": "Chelsea's Palmer fully fit",
-   "detail": "No injury or rotation concerns reported recently"
-  },
-  {
-   "title": "Spurs Son expected to start",
-   "detail": "No new flags; consistent in recent lineups"
+   "title": "Chelsea fitness concern",
+   "detail": "Former player Madueke highlighted for recurring injury problems"
   }
  ]
 }
