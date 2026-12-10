@@ -1,40 +1,240 @@
 {
  "gw": 15,
- "fetched": 1796884303.5634649,
+ "fetched": 1796943052.602668,
  "signals": {
-  "Saka": {
+  "Mac Allister": {
    "start_prob": 0.0,
-   "reason": "Latest return date still weeks away (Arsenal update)",
+   "reason": "5th yellow ban vs Leeds",
    "source": "grok/x"
   },
-  "Zubimendi": {
-   "start_prob": 0.0,
-   "reason": "Injured, latest return date pending (Arsenal)",
+  "Van Dijk": {
+   "start_prob": 0.7,
+   "reason": "swollen knee from Chelsea, hope for Leeds",
    "source": "grok/x"
   },
-  "Osorio": {
+  "Mateta": {
    "start_prob": 0.8,
-   "reason": "Set for permanent deal if hits 5 starts soon (Palace loan)",
+   "reason": "only 32 mins midweek + assist, rested for Palace",
    "source": "grok/x"
   },
-  "Madueke": {
+  "Gibbs-White": {
+   "start_prob": 0.6,
+   "reason": "Sunderland fatigue after 3-0 Milan loss, short recovery",
+   "source": "grok/x"
+  },
+  "Isak": {
    "start_prob": 0.5,
-   "reason": "Frequent fitness issues noted post-Chelsea exit",
+   "reason": "Newcastle rotation risk post-Europe",
+   "source": "grok/x"
+  },
+  "Saka": {
+   "start_prob": 1.0,
+   "reason": "nailed Arsenal starter, Bournemouth target",
+   "source": "grok/x"
+  },
+  "Salah": {
+   "start_prob": 1.0,
+   "reason": "nailed Liverpool starter vs Leeds",
+   "source": "grok/x"
+  },
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "nailed Man City starter",
+   "source": "grok/x"
+  },
+  "Palmer": {
+   "start_prob": 1.0,
+   "reason": "nailed Chelsea starter",
+   "source": "grok/x"
+  },
+  "Son": {
+   "start_prob": 0.8,
+   "reason": "Spurs nailed despite injury issues elsewhere",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.9,
+   "reason": "nailed West Ham (if relevant)",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nott'm Forest nailed starter",
+   "source": "grok/x"
+  },
+  "Solanke": {
+   "start_prob": 0.9,
+   "reason": "nailed Spurs/Tottenham",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 1.0,
+   "reason": "Brentford nailed",
+   "source": "grok/x"
+  },
+  "Cunha": {
+   "start_prob": 0.8,
+   "reason": "Wolves (if in list) nailed",
+   "source": "grok/x"
+  },
+  "Watkins": {
+   "start_prob": 0.7,
+   "reason": "Aston Villa rotation risk post-Europe",
+   "source": "grok/x"
+  },
+  "Foden": {
+   "start_prob": 0.8,
+   "reason": "Man City rotation risk",
+   "source": "grok/x"
+  },
+  "Martinelli": {
+   "start_prob": 0.8,
+   "reason": "Arsenal nailed-on recently",
+   "source": "grok/x"
+  },
+  "Garnacho": {
+   "start_prob": 0.6,
+   "reason": "Man Utd rotation risk",
+   "source": "grok/x"
+  },
+  "Rashford": {
+   "start_prob": 0.7,
+   "reason": "Man Utd potential return to starting",
+   "source": "grok/x"
+  },
+  "Gordon": {
+   "start_prob": 0.8,
+   "reason": "Newcastle nailed",
+   "source": "grok/x"
+  },
+  "Barnes": {
+   "start_prob": 0.5,
+   "reason": "Newcastle rotation post midweek",
+   "source": "grok/x"
+  },
+  "Jo\u00e3o Pedro": {
+   "start_prob": 0.8,
+   "reason": "Brighton nailed",
+   "source": "grok/x"
+  },
+  "Welbeck": {
+   "start_prob": 0.6,
+   "reason": "Brighton rotation risk",
+   "source": "grok/x"
+  },
+  "Calvert-Lewin": {
+   "start_prob": 0.8,
+   "reason": "Everton nailed",
+   "source": "grok/x"
+  },
+  "Nketiah": {
+   "start_prob": 0.5,
+   "reason": "rotation risk at Palace/Fulham",
+   "source": "grok/x"
+  },
+  "Muniz": {
+   "start_prob": 0.7,
+   "reason": "Fulham nailed starter",
+   "source": "grok/x"
+  },
+  "Iwobi": {
+   "start_prob": 0.9,
+   "reason": "Fulham nailed",
+   "source": "grok/x"
+  },
+  "McNeil": {
+   "start_prob": 0.7,
+   "reason": "Everton potential doubt",
+   "source": "grok/x"
+  },
+  "Kudus": {
+   "start_prob": 0.6,
+   "reason": "West Ham rotation",
+   "source": "grok/x"
+  },
+  "Trossard": {
+   "start_prob": 0.6,
+   "reason": "Arsenal rotation risk",
+   "source": "grok/x"
+  },
+  "Havertz": {
+   "start_prob": 0.8,
+   "reason": "Arsenal nailed-on",
+   "source": "grok/x"
+  },
+  "Odegaard": {
+   "start_prob": 1.0,
+   "reason": "Arsenal nailed",
+   "source": "grok/x"
+  },
+  "De Bruyne": {
+   "start_prob": 0.7,
+   "reason": "Man City rotation risk",
+   "source": "grok/x"
+  },
+  "Rodri": {
+   "start_prob": 1.0,
+   "reason": "Man City nailed",
+   "source": "grok/x"
+  },
+  "Alexander-Arnold": {
+   "start_prob": 1.0,
+   "reason": "Liverpool nailed",
+   "source": "grok/x"
+  },
+  "Trent": {
+   "start_prob": 1.0,
+   "reason": "Liverpool nailed (same as above)",
+   "source": "grok/x"
+  },
+  "Udogie": {
+   "start_prob": 0.8,
+   "reason": "Spurs nailed despite club injuries",
+   "source": "grok/x"
+  },
+  "Porro": {
+   "start_prob": 0.8,
+   "reason": "Spurs nailed",
+   "source": "grok/x"
+  },
+  "Aina": {
+   "start_prob": 0.9,
+   "reason": "Nott'm Forest nailed",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal injury blow",
-   "detail": "Saka and Zubimendi return dates updated - both out for near term"
+   "title": "Mac Allister suspended for Liverpool",
+   "detail": "5th yellow rules him out vs Leeds (BanterLeagueFPL)"
   },
   {
-   "title": "Palace trigger clause",
-   "detail": "Osorio to join permanently for \u00a325m upon reaching 5 starts"
+   "title": "Van Dijk a doubt for Liverpool",
+   "detail": "Swollen knee from Chelsea; Iraola hopes he'll be fit (BanterLeagueFPL)"
   },
   {
-   "title": "Chelsea fitness concern",
-   "detail": "Former player Madueke highlighted for recurring injury problems"
+   "title": "Bournemouth heavy rotation backfires",
+   "detail": "Lost 3-2 to Plzen; fatigue risk for Arsenal clash (multiple)"
+  },
+  {
+   "title": "Sunderland tired after Milan loss",
+   "detail": "3-0 defeat + short recovery impacts Gibbs-White & defenders (FPLNextMove)"
+  },
+  {
+   "title": "Mateta likely rested for Palace",
+   "detail": "Only 32 mins midweek; differential captain option (FPLNextMove)"
+  },
+  {
+   "title": "Multiple clubs with Euro fatigue",
+   "detail": "Brighton, Villa, Newcastle face rotation risks post-midweek (various)"
+  },
+  {
+   "title": "Spurs injury crisis continues",
+   "detail": "Several players out; impacts squad depth (fan reports)"
+  },
+  {
+   "title": "Arsenal target tired Bournemouth",
+   "detail": "Cherries conceded 3 in Europe; Saka/Odegaard primed (FPLNextMove)"
   }
  ]
 }
