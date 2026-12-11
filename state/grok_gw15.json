@@ -1,185 +1,82 @@
 {
  "gw": 15,
- "fetched": 1796986947.795866,
+ "fetched": 1797001471.827286,
  "signals": {
   "Saka": {
+   "start_prob": 0.0,
+   "reason": "Out 7-10 days per Arteta presser (Metro, Arsenal conf)",
+   "source": "grok/x"
+  },
+  "Zubimendi": {
    "start_prob": 0.8,
-   "reason": "Likely to start vs Bournemouth after minor issue, per recent Arsenal updates",
+   "reason": "Back from injury, chance vs Bournemouth (Arsenal ITK post)",
    "source": "grok/x"
   },
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "Nailed-on for Liverpool, no rotation signals in last 4 days",
-   "source": "grok/x"
-  },
-  "Haaland": {
-   "start_prob": 1.0,
-   "reason": "Nailed starter for Man City, no new concerns",
-   "source": "grok/x"
-  },
-  "Palmer": {
-   "start_prob": 0.9,
-   "reason": "Expected to start for Chelsea despite Club World Cup fatigue mentions",
-   "source": "grok/x"
-  },
-  "Son": {
-   "start_prob": 0.7,
-   "reason": "Rotation risk for Spurs after heavy recent schedule",
-   "source": "grok/x"
-  },
-  "Isak": {
-   "start_prob": 0.85,
-   "reason": "Likely starter for Newcastle, minor knock reports cleared",
-   "source": "grok/x"
-  },
-  "Bowen": {
-   "start_prob": 0.6,
-   "reason": "50/50 rotation risk for West Ham (not listed but inferred from similar)",
-   "source": "grok/x"
-  },
-  "Mbeumo": {
-   "start_prob": 0.9,
-   "reason": "Nailed for Brentford, key attacker",
-   "source": "grok/x"
-  },
-  "Wood": {
-   "start_prob": 0.8,
-   "reason": "Newly nailed-on starter for Nott'm Forest in recent XI",
-   "source": "grok/x"
-  },
-  "Solanke": {
+  "Jesus": {
    "start_prob": 0.75,
-   "reason": "Likely for Spurs but cup rotation possible",
+   "reason": "Illness, 75% chance (FPL Alerts)",
    "source": "grok/x"
   },
-  "Watkins": {
-   "start_prob": 0.5,
-   "reason": "Rotation risk for Aston Villa after Europa travel",
+  "Furo": {
+   "start_prob": 0.25,
+   "reason": "Unspecified injury, 25% (FPL Alerts)",
    "source": "grok/x"
   },
-  "Trossard": {
-   "start_prob": 0.6,
-   "reason": "Rotation risk for Arsenal in busy period",
+  "Schuster": {
+   "start_prob": 0.0,
+   "reason": "Knock, unknown return (FPL Alerts)",
    "source": "grok/x"
   },
-  "Nkunku": {
-   "start_prob": 0.4,
-   "reason": "Major doubt for Chelsea post Club World Cup exertions",
-   "source": "grok/x"
-  },
-  "Gordon": {
-   "start_prob": 0.8,
-   "reason": "Expected to start for Newcastle",
-   "source": "grok/x"
-  },
-  "Foden": {
-   "start_prob": 0.7,
-   "reason": "Rotation risk for Man City in congested fixtures",
-   "source": "grok/x"
-  },
-  "Rashford": {
-   "start_prob": 0.55,
-   "reason": "50/50 for Man Utd after recent bench spells",
-   "source": "grok/x"
-  },
-  "Mitoma": {
-   "start_prob": 0.85,
-   "reason": "Nailed for Brighton",
-   "source": "grok/x"
-  },
-  "Cunha": {
-   "start_prob": 0.9,
-   "reason": "Key man for Wolves (adjacent to listed)",
-   "source": "grok/x"
-  },
-  "Iwobi": {
+  "Lacroix": {
    "start_prob": 1.0,
-   "reason": "Nailed-on starter for Fulham",
+   "reason": "Fit & in squad after injury (Xabi Alonso conf)",
    "source": "grok/x"
   },
-  "McNeil": {
-   "start_prob": 0.8,
-   "reason": "Likely for Everton",
+  "James": {
+   "start_prob": 0.0,
+   "reason": "Still few weeks away (Chelsea conf)",
    "source": "grok/x"
   },
-  "Eze": {
-   "start_prob": 0.75,
-   "reason": "Expected start for Crystal Palace",
+  "Hato": {
+   "start_prob": 0.2,
+   "reason": "Progressing but weeks away (Chelsea update)",
    "source": "grok/x"
   },
-  "Semir": {
-   "start_prob": 0.3,
-   "reason": "Major doubt for Brighton with injury update",
+  "Sessegnon": {
+   "start_prob": 0.0,
+   "reason": "Injured (Fulham team news)",
    "source": "grok/x"
   },
-  "Calvert-Lewin": {
-   "start_prob": 0.65,
-   "reason": "Slight doubt for Everton return",
-   "source": "grok/x"
-  },
-  "Garnacho": {
-   "start_prob": 0.6,
-   "reason": "Rotation risk for Man Utd",
-   "source": "grok/x"
-  },
-  "Bailey": {
-   "start_prob": 0.5,
-   "reason": "50/50 rotation for Aston Villa",
-   "source": "grok/x"
-  },
-  "Havertz": {
-   "start_prob": 0.8,
-   "reason": "Likely nailed for Arsenal",
-   "source": "grok/x"
-  },
-  "Nunez": {
-   "start_prob": 0.55,
-   "reason": "Rotation risk for Liverpool",
-   "source": "grok/x"
-  },
-  "Delap": {
-   "start_prob": 0.7,
-   "reason": "Likely starter for Ipswich",
-   "source": "grok/x"
-  },
-  "Muniz": {
-   "start_prob": 0.8,
-   "reason": "Nailed for Fulham attack",
+  "Bassey": {
+   "start_prob": 0.0,
+   "reason": "Suspended for Brentford (Fulham)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal vs Bournemouth key news",
-   "detail": "Saka expected back in XI, no major injuries reported in last 4 days"
+   "title": "Saka ruled out for Arsenal vs Bournemouth",
+   "detail": "Expected back in training in 7-10 days per Arteta."
   },
   {
-   "title": "Chelsea fatigue from Club World Cup",
-   "detail": "Nkunku & others at risk of rotation after long final vs Benfica"
+   "title": "Zubimendi returns for Arsenal",
+   "detail": "Has chance to feature immediately vs Bournemouth."
   },
   {
-   "title": "Man City rotation likely",
-   "detail": "Foden & others could be rested in busy festive period"
+   "title": "Chelsea injury updates from Xabi Alonso",
+   "detail": "Lacroix fit; James & Hato still weeks away."
   },
   {
-   "title": "Spurs cup considerations",
-   "detail": "Son & Solanke face potential rotation ahead of Europa matches"
+   "title": "Fulham missing key players vs Brentford",
+   "detail": "Sessegnon & Larsson injured, Bassey suspended."
   },
   {
-   "title": "Aston Villa travel impact",
-   "detail": "Watkins & Bailey at rotation risk post-European game"
+   "title": "Igor Jesus illness doubt for Nott'm Forest",
+   "detail": "75% chance to play per latest FPL status."
   },
   {
-   "title": "Newcastle full strength",
-   "detail": "Isak & Gordon set to start with no new doubts"
-  },
-  {
-   "title": "Nott'm Forest nailed options",
-   "detail": "Wood emerging as consistent starter in recent lineups"
-  },
-  {
-   "title": "Man Utd squad rotation",
-   "detail": "Rashford & Garnacho face 50/50 starts amid form debates"
+   "title": "Brentford's Furo only 25% chance",
+   "detail": "Unspecified injury clouds availability."
   }
  ]
 }
