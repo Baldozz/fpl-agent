@@ -1,82 +1,41 @@
 {
  "gw": 15,
- "fetched": 1797001471.827286,
+ "fetched": 1797015998.3633091,
  "signals": {
-  "Saka": {
-   "start_prob": 0.0,
-   "reason": "Out 7-10 days per Arteta presser (Metro, Arsenal conf)",
-   "source": "grok/x"
-  },
-  "Zubimendi": {
-   "start_prob": 0.8,
-   "reason": "Back from injury, chance vs Bournemouth (Arsenal ITK post)",
-   "source": "grok/x"
-  },
-  "Jesus": {
-   "start_prob": 0.75,
-   "reason": "Illness, 75% chance (FPL Alerts)",
-   "source": "grok/x"
-  },
-  "Furo": {
-   "start_prob": 0.25,
-   "reason": "Unspecified injury, 25% (FPL Alerts)",
-   "source": "grok/x"
-  },
-  "Schuster": {
-   "start_prob": 0.0,
-   "reason": "Knock, unknown return (FPL Alerts)",
+  "Salah": {
+   "start_prob": 0.9,
+   "reason": "Nailed-on despite quotes debate, recent form strong",
    "source": "grok/x"
   },
   "Lacroix": {
-   "start_prob": 1.0,
-   "reason": "Fit & in squad after injury (Xabi Alonso conf)",
+   "start_prob": 0.4,
+   "reason": "Edging return from hamstring, unclear for City",
+   "source": "grok/x"
+  },
+  "Okafor": {
+   "start_prob": 0.0,
+   "reason": "Ruled out for Leeds GW15",
+   "source": "grok/x"
+  },
+  "Aaronson": {
+   "start_prob": 0.0,
+   "reason": "Injury rules him out for Leeds",
    "source": "grok/x"
   },
   "James": {
-   "start_prob": 0.0,
-   "reason": "Still few weeks away (Chelsea conf)",
-   "source": "grok/x"
-  },
-  "Hato": {
-   "start_prob": 0.2,
-   "reason": "Progressing but weeks away (Chelsea update)",
-   "source": "grok/x"
-  },
-  "Sessegnon": {
-   "start_prob": 0.0,
-   "reason": "Injured (Fulham team news)",
-   "source": "grok/x"
-  },
-  "Bassey": {
-   "start_prob": 0.0,
-   "reason": "Suspended for Brentford (Fulham)",
+   "start_prob": 0.6,
+   "reason": "Could make Leeds squad post-injuries",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Saka ruled out for Arsenal vs Bournemouth",
-   "detail": "Expected back in training in 7-10 days per Arteta."
+   "title": "Chelsea boost with Lacroix return",
+   "detail": "Maxence Lacroix back in training post-hamstring, fitness vs Man City unclear"
   },
   {
-   "title": "Zubimendi returns for Arsenal",
-   "detail": "Has chance to feature immediately vs Bournemouth."
-  },
-  {
-   "title": "Chelsea injury updates from Xabi Alonso",
-   "detail": "Lacroix fit; James & Hato still weeks away."
-  },
-  {
-   "title": "Fulham missing key players vs Brentford",
-   "detail": "Sessegnon & Larsson injured, Bassey suspended."
-  },
-  {
-   "title": "Igor Jesus illness doubt for Nott'm Forest",
-   "detail": "75% chance to play per latest FPL status."
-  },
-  {
-   "title": "Brentford's Furo only 25% chance",
-   "detail": "Unspecified injury clouds availability."
+   "title": "Leeds hit by double injury blow",
+   "detail": "Okafor and Aaronson ruled out for GW15; Daniel James in contention"
   }
  ]
 }
