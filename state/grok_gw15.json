@@ -1,41 +1,150 @@
 {
  "gw": 15,
- "fetched": 1797015998.3633091,
+ "fetched": 1797056764.777853,
  "signals": {
-  "Salah": {
-   "start_prob": 0.9,
-   "reason": "Nailed-on despite quotes debate, recent form strong",
-   "source": "grok/x"
-  },
-  "Lacroix": {
-   "start_prob": 0.4,
-   "reason": "Edging return from hamstring, unclear for City",
-   "source": "grok/x"
-  },
-  "Okafor": {
+  "Saka": {
    "start_prob": 0.0,
-   "reason": "Ruled out for Leeds GW15",
+   "reason": "Still 7-10 days from training, misses Bournemouth (Arteta)",
+   "source": "grok/x"
+  },
+  "Van Dijk": {
+   "start_prob": 0.3,
+   "reason": "Knee discomfort, day-to-day, missed training (Iraola)",
+   "source": "grok/x"
+  },
+  "Gravenberch": {
+   "start_prob": 0.0,
+   "reason": "Ruled out vs Leeds (Iraola)",
    "source": "grok/x"
   },
   "Aaronson": {
    "start_prob": 0.0,
-   "reason": "Injury rules him out for Leeds",
+   "reason": "Midfoot fracture, surgery, ~3 months out (Farke)",
+   "source": "grok/x"
+  },
+  "Okafor": {
+   "start_prob": 0.0,
+   "reason": "Adductor strain, out 3 weeks (Farke)",
+   "source": "grok/x"
+  },
+  "Martinez": {
+   "start_prob": 0.0,
+   "reason": "Out vs Palace with Yoro (Pochettino)",
+   "source": "grok/x"
+  },
+  "Yoro": {
+   "start_prob": 0.0,
+   "reason": "Out vs Palace (Pochettino)",
+   "source": "grok/x"
+  },
+  "Rashford": {
+   "start_prob": 0.7,
+   "reason": "Fitness check before Palace, to be assessed (Pochettino)",
+   "source": "grok/x"
+  },
+  "Dunk": {
+   "start_prob": 0.2,
+   "reason": "Getting closer but not ready vs Everton (Hurzeler)",
    "source": "grok/x"
   },
   "James": {
+   "start_prob": 0.0,
+   "reason": "Back training but needs few weeks (Alonso)",
+   "source": "grok/x"
+  },
+  "King": {
+   "start_prob": 0.0,
+   "reason": "Out 4-6 weeks after Everton challenge (Arbeloa)",
+   "source": "grok/x"
+  },
+  "Sessegnon": {
+   "start_prob": 0.0,
+   "reason": "Out ~8 weeks, Fulham injury crisis",
+   "source": "grok/x"
+  },
+  "Onana": {
+   "start_prob": 0.0,
+   "reason": "Only absentee for Villa at Coventry (Emery)",
+   "source": "grok/x"
+  },
+  "Igor Jesus": {
    "start_prob": 0.6,
-   "reason": "Could make Leeds squad post-injuries",
+   "reason": "Fever, missed training, assessed for Sunderland (Glasner)",
+   "source": "grok/x"
+  },
+  "Palacios": {
+   "start_prob": 0.0,
+   "reason": "Misses Newcastle (O'Neil)",
+   "source": "grok/x"
+  },
+  "Amenda": {
+   "start_prob": 1.0,
+   "reason": "Back in full training, available vs Villa",
+   "source": "grok/x"
+  },
+  "Lacroix": {
+   "start_prob": 1.0,
+   "reason": "Back in squad after hamstring for Man City (Alonso)",
+   "source": "grok/x"
+  },
+  "Zubimendi": {
+   "start_prob": 0.8,
+   "reason": "Expected back for Arsenal",
+   "source": "grok/x"
+  },
+  "Rice": {
+   "start_prob": 1.0,
+   "reason": "Expected to return vs Bournemouth",
+   "source": "grok/x"
+  },
+  "Saliba": {
+   "start_prob": 1.0,
+   "reason": "Nailed-on return to replace Konsa vs Bournemouth",
+   "source": "grok/x"
+  },
+  "Schuster": {
+   "start_prob": 0.5,
+   "reason": "Knock from midweek, rotation risk (Andrews)",
+   "source": "grok/x"
+  },
+  "Sadiki": {
+   "start_prob": 0.5,
+   "reason": "Calf assessed tomorrow for Forest game (Le Bris)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Chelsea boost with Lacroix return",
-   "detail": "Maxence Lacroix back in training post-hamstring, fitness vs Man City unclear"
+   "title": "Saka ruled out for Arsenal vs Bournemouth",
+   "detail": "Still 7-10 days from training per Arteta; Rice & Saliba return expected."
   },
   {
-   "title": "Leeds hit by double injury blow",
-   "detail": "Okafor and Aaronson ruled out for GW15; Daniel James in contention"
+   "title": "Van Dijk major doubt for Liverpool vs Leeds",
+   "detail": "Missed training with knee issue; Gravenberch out, Mac Allister & Barcola suspended."
+  },
+  {
+   "title": "Martinez & Yoro absent for Man Utd at Palace",
+   "detail": "Pochettino confirms both out; Rashford faces fitness test."
+  },
+  {
+   "title": "Fulham injury crisis deepens",
+   "detail": "King out 4-6 weeks, Sessegnon ~8 weeks after recent challenges."
+  },
+  {
+   "title": "Onana only absentee for Villa at Coventry",
+   "detail": "Emery says everyone else available; Amenda back for Coventry."
+  },
+  {
+   "title": "Dunk not ready for Brighton vs Everton",
+   "detail": "Getting closer but misses this game per Hurzeler."
+  },
+  {
+   "title": "Igor Jesus fever doubt for Forest at Sunderland",
+   "detail": "Missed recent training; assessed before trip (Glasner)."
+  },
+  {
+   "title": "Lacroix returns for Chelsea at Man City",
+   "detail": "Available after hamstring; James & Joao Pedro still out."
   }
  ]
 }
