@@ -1,7 +1,7 @@
 {
  "team_id": 8799067,
  "current_gw": 15,
- "fetched_at": "2026-12-14T22:54:29+00:00",
+ "fetched_at": "2026-12-15T04:24:24+00:00",
  "picks": [
   {
    "element": 109,
@@ -70,7 +70,7 @@
   "limit": 3,
   "made": 0,
   "bank": 15,
-  "value": 980
+  "value": 981
  },
  "chips": [
   {
