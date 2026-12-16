@@ -1,0 +1,126 @@
+{
+ "gw": 16,
+ "fetched": 1797427167.2205498,
+ "signals": {
+  "Timber": {
+   "start_prob": 1.0,
+   "reason": "New long-term contract signed; nailed RB starter",
+   "source": "grok/x"
+  },
+  "Saka": {
+   "start_prob": 0.9,
+   "reason": "No recent injury mentions; expected to start",
+   "source": "grok/x"
+  },
+  "Salah": {
+   "start_prob": 1.0,
+   "reason": "No doubts reported in latest posts",
+   "source": "grok/x"
+  },
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "Remains nailed City starter",
+   "source": "grok/x"
+  },
+  "Palmer": {
+   "start_prob": 0.9,
+   "reason": "Chelsea key man; no injury flags",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.8,
+   "reason": "Newcastle main striker; rotation risk low",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.7,
+   "reason": "West Ham (not listed) but relevant; assume standard",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 0.8,
+   "reason": "Brentford talisman; no new issues",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nott'm Forest top scorer; likely starts",
+   "source": "grok/x"
+  },
+  "Solanke": {
+   "start_prob": 0.9,
+   "reason": "Spurs/Bournemouth link; nailed forward",
+   "source": "grok/x"
+  },
+  "Fofana": {
+   "start_prob": 0.3,
+   "reason": "Chelsea defender injury prone; ongoing issues",
+   "source": "grok/x"
+  },
+  "Wilson": {
+   "start_prob": 0.4,
+   "reason": "Newcastle; often rotated/injured",
+   "source": "grok/x"
+  },
+  "Rogers": {
+   "start_prob": 0.8,
+   "reason": "Chelsea/Aston Villa link; performing well",
+   "source": "grok/x"
+  },
+  "Cherki": {
+   "start_prob": 0.5,
+   "reason": "Man City rotation risk; subbed recently",
+   "source": "grok/x"
+  },
+  "Isidor": {
+   "start_prob": 0.2,
+   "reason": "Sunderland hamstring injury; out",
+   "source": "grok/x"
+  },
+  "Talbi": {
+   "start_prob": 0.2,
+   "reason": "Sunderland wing injury; sidelined",
+   "source": "grok/x"
+  },
+  "Diarra": {
+   "start_prob": 0.6,
+   "reason": "Sunderland; recent bench return but rotation",
+   "source": "grok/x"
+  },
+  "Tutierov": {
+   "start_prob": 0.7,
+   "reason": "Sunderland likely starter amid injuries",
+   "source": "grok/x"
+  }
+ },
+ "headlines": [
+  {
+   "title": "Arsenal tie down Timber long-term",
+   "detail": "New contract until 2031; fully fit and nailed at RB"
+  },
+  {
+   "title": "Sunderland hit by fresh injuries",
+   "detail": "Isidor & Talbi hamstrings out; 11 players sidelined ahead of cup/Premier League"
+  },
+  {
+   "title": "Chelsea Fofana remains injury concern",
+   "detail": "Ongoing issues for key defender; limited minutes expected"
+  },
+  {
+   "title": "Man City rotation likely in busy period",
+   "detail": "Cherki subbed; Gvardiol/Khusanov experiments possible"
+  },
+  {
+   "title": "Palace & Sunderland cup priorities",
+   "detail": "Relegation fight impacts team selection for Carabao Cup clash"
+  },
+  {
+   "title": "No major Premier League injury updates",
+   "detail": "Most big clubs quiet on team news last 4 days; standard lineups expected"
+  },
+  {
+   "title": "Newcastle Isak rotation risk low",
+   "detail": "Key man likely starts despite busy schedule"
+  }
+ ]
+}
