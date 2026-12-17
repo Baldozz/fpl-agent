@@ -1,126 +1,130 @@
 {
  "gw": 16,
- "fetched": 1797427167.2205498,
+ "fetched": 1797501287.289453,
  "signals": {
-  "Timber": {
-   "start_prob": 1.0,
-   "reason": "New long-term contract signed; nailed RB starter",
-   "source": "grok/x"
-  },
   "Saka": {
-   "start_prob": 0.9,
-   "reason": "No recent injury mentions; expected to start",
+   "start_prob": 0.3,
+   "reason": "Injury doubt (recent Arsenal team news)",
    "source": "grok/x"
   },
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "No doubts reported in latest posts",
+  "Gyokeres": {
+   "start_prob": 0.8,
+   "reason": "Newly nailed-on starter (ARS v MU, high xG fixture)",
+   "source": "grok/x"
+  },
+  "Odegaard": {
+   "start_prob": 0.9,
+   "reason": "Nailed starter (ARS home v Man Utd)",
    "source": "grok/x"
   },
   "Haaland": {
+   "start_prob": 0.97,
+   "reason": "Nailed (MCI v Hull, 97% start per model)",
+   "source": "grok/x"
+  },
+  "Jackson": {
+   "start_prob": 0.85,
+   "reason": "Rising form, likely starter (AVL attack)",
+   "source": "grok/x"
+  },
+  "Evanilson": {
    "start_prob": 1.0,
-   "reason": "Remains nailed City starter",
+   "reason": "Nailed starter (BOU v Coventry)",
    "source": "grok/x"
   },
-  "Palmer": {
+  "Gross": {
    "start_prob": 0.9,
-   "reason": "Chelsea key man; no injury flags",
+   "reason": "Nailed but 4 yellows risk (BHA v Ipswich)",
    "source": "grok/x"
   },
-  "Isak": {
-   "start_prob": 0.8,
-   "reason": "Newcastle main striker; rotation risk low",
+  "Verbruggen": {
+   "start_prob": 0.99,
+   "reason": "Nailed (BHA best keeper projection)",
    "source": "grok/x"
   },
-  "Bowen": {
-   "start_prob": 0.7,
-   "reason": "West Ham (not listed) but relevant; assume standard",
-   "source": "grok/x"
-  },
-  "Mbeumo": {
-   "start_prob": 0.8,
-   "reason": "Brentford talisman; no new issues",
-   "source": "grok/x"
-  },
-  "Wood": {
-   "start_prob": 0.8,
-   "reason": "Nott'm Forest top scorer; likely starts",
-   "source": "grok/x"
-  },
-  "Solanke": {
+  "De Cuyper": {
    "start_prob": 0.9,
-   "reason": "Spurs/Bournemouth link; nailed forward",
+   "reason": "Nailed high xPts (BHA def)",
    "source": "grok/x"
   },
-  "Fofana": {
-   "start_prob": 0.3,
-   "reason": "Chelsea defender injury prone; ongoing issues",
+  "Silva": {
+   "start_prob": 0.986,
+   "reason": "Nailed (BOU def, 98.6% start)",
    "source": "grok/x"
   },
-  "Wilson": {
-   "start_prob": 0.4,
-   "reason": "Newcastle; often rotated/injured",
+  "Muniz": {
+   "start_prob": 0.91,
+   "reason": "Nailed value (FUL v Leeds)",
    "source": "grok/x"
   },
-  "Rogers": {
+  "Calvert-Lewin": {
+   "start_prob": 0.95,
+   "reason": "Likely starter (LEE v Fulham)",
+   "source": "grok/x"
+  },
+  "Lewis-Potter": {
    "start_prob": 0.8,
-   "reason": "Chelsea/Aston Villa link; performing well",
+   "reason": "Rotation risk but high rating (BRE)",
    "source": "grok/x"
   },
-  "Cherki": {
-   "start_prob": 0.5,
-   "reason": "Man City rotation risk; subbed recently",
+  "Wirtz": {
+   "start_prob": 0.85,
+   "reason": "Likely starter (LIV v Spurs)",
    "source": "grok/x"
   },
-  "Isidor": {
-   "start_prob": 0.2,
-   "reason": "Sunderland hamstring injury; out",
+  "Szoboszlai": {
+   "start_prob": 0.9,
+   "reason": "Talisman, nailed (LIV)",
    "source": "grok/x"
   },
-  "Talbi": {
-   "start_prob": 0.2,
-   "reason": "Sunderland wing injury; sidelined",
+  "McBurnie": {
+   "start_prob": 0.0,
+   "reason": "Out 5 weeks (leg injury vs Spurs, Hull)",
    "source": "grok/x"
   },
-  "Diarra": {
-   "start_prob": 0.6,
-   "reason": "Sunderland; recent bench return but rotation",
+  "Gabriel": {
+   "start_prob": 0.9,
+   "reason": "Nailed defender (ARS)",
    "source": "grok/x"
   },
-  "Tutierov": {
-   "start_prob": 0.7,
-   "reason": "Sunderland likely starter amid injuries",
+  "Van Hecke": {
+   "start_prob": 0.82,
+   "reason": "High start prob but check Friday (BHA)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Arsenal tie down Timber long-term",
-   "detail": "New contract until 2031; fully fit and nailed at RB"
+   "title": "Haaland 97% to start vs Hull",
+   "detail": "Top captain with City projected 2.71 goals."
   },
   {
-   "title": "Sunderland hit by fresh injuries",
-   "detail": "Isidor & Talbi hamstrings out; 11 players sidelined ahead of cup/Premier League"
+   "title": "McBurnie out 5 weeks (Hull)",
+   "detail": "Leg injury vs Spurs rules him out for 8 games."
   },
   {
-   "title": "Chelsea Fofana remains injury concern",
-   "detail": "Ongoing issues for key defender; limited minutes expected"
+   "title": "Gross on 4 yellows (Brighton)",
+   "detail": "Risks ban for GW17 if booked vs Ipswich."
   },
   {
-   "title": "Man City rotation likely in busy period",
-   "detail": "Cherki subbed; Gvardiol/Khusanov experiments possible"
+   "title": "Gyokeres to start for Arsenal?",
+   "detail": "Check latest team news vs Man Utd."
   },
   {
-   "title": "Palace & Sunderland cup priorities",
-   "detail": "Relegation fight impacts team selection for Carabao Cup clash"
+   "title": "Evanilson nailed for Bournemouth",
+   "detail": "Faces weak Coventry side at home."
   },
   {
-   "title": "No major Premier League injury updates",
-   "detail": "Most big clubs quiet on team news last 4 days; standard lineups expected"
+   "title": "Jackson rising in Villa attack",
+   "detail": "Up 17 places in season ratings."
   },
   {
-   "title": "Newcastle Isak rotation risk low",
-   "detail": "Key man likely starts despite busy schedule"
+   "title": "Verbruggen best keeper pick",
+   "detail": "99% start, strong CS odds vs Ipswich."
+  },
+  {
+   "title": "Muniz value at Fulham",
+   "detail": "91% start, projects well over next 5 GWs."
   }
  ]
 }
