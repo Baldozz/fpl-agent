@@ -872,6 +872,11 @@ def render_transfer_options(d) -> str:
             f'{more}</div>')
 
 
+# With the Wildcard active and a squad entered, mention the draft again only
+# if it still beats that squad's XI by this many look-ahead points.
+WILDCARD_STILL_GAIN = 1.5
+
+
 def render_wildcard(d) -> str:
     """Full-squad wildcard draft vs your current team."""
     wc = getattr(d, "wildcard", None)
@@ -885,6 +890,23 @@ def render_wildcard(d) -> str:
                 f'until GW20.</p>' if half == "1st" else
                 f'<p class="lanote" style="margin-top:24px">🃏 Both wildcards '
                 f'played — no draft.</p>')
+    if d.wildcard_active:
+        # Played: the full draft has done its job. Keep only what is still
+        # worth changing while transfers are free, if anything is.
+        if wc is None or not wc.ins or wc.gain < WILDCARD_STILL_GAIN:
+            return ""
+        pills = lambda ps, cls: "".join(  # noqa: E731
+            f'<span class="pill {cls}">{_esc(p.name)}</span>' for p in ps)
+        return (f'<h2 class="sec">🃏 Wildcard active · GW{d.upcoming_gw}</h2>'
+                f'<div class="card"><p class="lanote">Your Wildcard is active, '
+                f'so transfers are free until the deadline. Against the squad '
+                f'you have entered the model would still make {len(wc.ins)} '
+                f'change(s), worth <b>{wc.gain:+.1f}</b> projected points over '
+                f'{_esc(d.lookahead_label)}:</p>'
+                f'<div class="muted" style="font-size:12px">OUT</div>'
+                f'<div class="wcchg">{pills(wc.outs, "out")}</div>'
+                f'<div class="muted" style="font-size:12px">IN</div>'
+                f'<div class="wcchg">{pills(wc.ins, "in")}</div></div>')
     if wc is None:
         return (f'{head}<div class="card"><p class="muted">Wildcard draft '
                 f'unavailable in this build (the optimiser could not solve).</p></div>')
@@ -954,12 +976,14 @@ def render_wildcard(d) -> str:
 
 
 def render_freehit(d) -> str:
-    """The Free Hit squad, shown when the Free Hit is this gameweek's chip."""
+    """The Free Hit section: the one-week squad for the gameweek the Free Hit
+    is planned for (a preview until that week), or active in."""
     fh = next((c for c in (getattr(d, "chip_plan", None) or [])
                if c.chip == "freehit" and c.draft), None)
     if fh is None:
         return ""
     dr, gw = fh.draft, fh.draft.gw
+    now = gw == d.upcoming_gw
     xi_ids = {p.id for p in dr.xi}
     cur_ids = {p.id for p in d.current}
     rows = []
@@ -973,38 +997,59 @@ def render_freehit(d) -> str:
             badges += ' <span class="tag free">new</span>'
         if p.id not in xi_ids:
             badges += ' <span class="muted">· bench</span>'
-        fx = [f for f in (getattr(p, "fixture_run", None) or []) if f[0] == gw]
-        opp = ", ".join(_esc(lbl) for _, lbl, _ in fx) or "—"
+        opp = ", ".join(_esc(o) for o in p.gw_opp.get(gw, [])) or "—"
         rows.append(
             f'<tr class="{"" if p.id in xi_ids else "bench"}"><td>{_POS3[p.pos]}</td>'
             f'<td>{_esc(p.name)}{badges}</td><td>{_esc(p.team_name)}</td>'
-            f'<td class="n">£{p.cost_m:.1f}</td>'
+            f'<td class="n">£{p.cost_m:.1f}</td><td class="n">{p.total_points}</td>'
             f'<td class="n">{p.gw_proj.get(gw, 0.0):.1f}</td>'
             f'<td>{opp}</td><td class="n">{_own(d, p.id)}</td></tr>')
     new = sum(1 for p in dr.squad if p.id not in cur_ids)
     gcls = "pos-v" if dr.gain >= 0 else "neg-v"
     est = "" if d.prices_exact else " (est.)"
-    state = (f"Active for GW{gw}" if gw in fh.used else
-             "This week" if fh.action == "play" else "This week or later")
+    if fh.action == "active":
+        title, state = f"active for GW{gw}", "Active"
+        lead = (f"Your Free Hit is active for GW{gw}: this is the squad to "
+                f"pick before the deadline.")
+    elif now:
+        title, state = f"GW{gw} (this week)", "Play this week"
+        lead = (f"If you play the Free Hit this gameweek, this is the squad "
+                f"to pick.")
+    else:
+        title, state = f"planned for GW{gw}", f"Planned GW{gw}"
+        lead = (f"<b>Preview.</b> The Free Hit is pencilled in for GW{gw}; "
+                f"this is the squad for that week as things stand today. It "
+                f"is rebuilt every time the page updates, so pick it from "
+                f"here in the days before the GW{gw} deadline, not now.")
+    weeks = " · ".join(
+        f'{"<b>" if g == gw else ""}GW{g} {v:+.1f}{"</b>" if g == gw else ""}'
+        for g, v in sorted(fh.values.items()))
+    weeks = (f'<p class="lanote">Gain over your own best XI, by week: {weeks}. '
+             f'It expires after GW{fh.expires_gw}, so a small gain still beats '
+             f'not playing it.</p>') if fh.values else ""
     return (
-        f'<h2 class="sec">🃏 Free Hit squad · GW{gw}</h2><div class="card">'
-        f'<p class="lanote">A Free Hit gives you unlimited free transfers for '
-        f'<b>one gameweek</b>; after it your current 15 come back exactly as '
-        f'they are now, so only GW{gw} matters. This is the best legal 15 for '
-        f'GW{gw} alone within your squad\'s sale value plus bank: {new} of the '
-        f'15 are players you don\'t own. {_price_note(d)} <b>Advisory only:</b> '
+        f'<h2 class="sec">🃏 Free Hit · {title}</h2><div class="card">'
+        f'<p class="lanote">{lead} A Free Hit gives you unlimited free '
+        f'transfers for <b>one gameweek</b>; afterwards your current 15 come '
+        f'back exactly as they are now, so only GW{gw} matters. This is the '
+        f'best legal 15 for GW{gw} alone within your squad\'s sale value plus '
+        f'bank, with nobody carrying an injury flag: {new} of the 15 are '
+        f'players you don\'t own. {_price_note(d)} <b>Advisory only:</b> '
         f'nothing is submitted and no chip is played.</p>'
         f'<div class="wcstats">'
         f'<div><div class="k">XI xPts · GW{gw}</div><div class="v">{dr.xi_points:.1f}</div></div>'
-        f'<div><div class="k">vs your XI</div><div class="v {gcls}">{dr.gain:+.1f}</div></div>'
+        f'<div><div class="k">vs your XI</div><div class="v {gcls}">'
+        f'{fh.values.get(gw, dr.gain):+.1f}</div></div>'
         f'<div><div class="k">Spend / budget{est}</div><div class="v">£{dr.cost/10:.1f}m'
         f'<span class="muted" style="font-size:12px"> / £{dr.budget/10:.1f}m</span></div></div>'
         f'<div><div class="k">Free Hit chip</div><div class="v" style="font-size:14px">'
-        f'{_esc(state)}</div></div></div>'
+        f'{_esc(state)}</div></div></div>{weeks}'
         f'<div class="tblwrap"><table><tr><th>Pos</th><th>Player</th><th>Team</th>'
-        f'<th class="n">£m</th><th class="n">xPts</th><th>GW{gw}</th>'
+        f'<th class="n">£m</th><th class="n" title="Points scored so far this '
+        f'season">Pts</th><th class="n">xPts</th><th>GW{gw}</th>'
         f'<th class="n">Varsical</th></tr>{"".join(rows)}</table></div>'
-        f'<p class="lanote" style="margin-top:10px">XI xPts include the captain '
+        f'<p class="lanote" style="margin-top:10px">Pts = points scored so far '
+        f'this season; xPts = projected for GW{gw}. XI xPts include the captain '
         f'doubled, for both squads. The bench is cheap on purpose: it only '
         f'plays if a starter doesn\'t.</p></div>')
 
@@ -1041,8 +1086,8 @@ _CHIP_HOW = {
     "wildcard": "On the FPL Transfers page press Play Wildcard, then make the "
                 "swaps in the Wildcard draft further down this page.",
     "freehit": "On the FPL Transfers page press Play Free Hit, then pick the "
-               "Free Hit squad listed further down this page. It lasts this "
-               "gameweek only: your current 15 come back afterwards.",
+               "squad in the Free Hit section further down this page. It lasts "
+               "this gameweek only: your current 15 come back afterwards.",
     "3xc": "On the FPL Pick Team page press Triple Captain; the captain shown "
            "above then scores three times instead of twice.",
     "bboost": "On the FPL Pick Team page press Bench Boost; your four bench "
@@ -1054,8 +1099,8 @@ def _chip_verdict(c, upcoming_gw: int, plans=()) -> str:
     txt = _chip_advice(c, upcoming_gw, plans)
     if c.action in ("play", "either"):
         txt += f'<br><span class="how">How: {_CHIP_HOW[c.chip]}</span>'
-    elif c.action == "wait" and c.chip == "freehit":
-        txt += " The squad to pick will be listed on this page that week."
+    elif c.action == "wait" and c.chip == "freehit" and c.draft:
+        txt += " The squad for it is in the Free Hit section below."
     return txt
 
 
@@ -1067,11 +1112,9 @@ def _chip_advice(c, upcoming_gw: int, plans=()) -> str:
         back = " — a new one from GW20" if upcoming_gw <= 19 else ""
         return f"Played (GW{when}){back}."
     if c.action == "active":
-        more = {"wildcard": " Transfers are free until the deadline; the "
-                            "Wildcard draft below lists any change still "
-                            "worth making.",
-                "freehit": " Pick the Free Hit squad listed below; your own "
-                           "15 come back next gameweek."}.get(c.chip, "")
+        more = {"wildcard": " Transfers are free until the deadline.",
+                "freehit": " Pick the squad in the Free Hit section below; "
+                           "your own 15 come back next gameweek."}.get(c.chip, "")
         return (f"<b>Active for GW{upcoming_gw}</b> — no other chip can be "
                 f"played this gameweek.{more}")
     if c.used and upcoming_gw in c.used:
@@ -1243,8 +1286,10 @@ def render_dashboard_html(d, headlines: list[Headline] | None = None,
             for m in d.moves)
         transfers = (note + done + rows
                      + f'<p class="lanote" style="margin:8px 0 0">Gain = projected '
-                       f'points over {_esc(d.lookahead_label)}. Alternatives and a '
-                       f'wildcard draft further down.</p>')
+                       f'points over {_esc(d.lookahead_label)}. Alternatives '
+                       + ('and a wildcard draft '
+                          if d.wildcard_available and not d.wildcard_active else '')
+                       + 'further down.</p>')
     elif done:
         transfers = note + done + ('<p class="hold">✓ Transfer made — hold. Any further '
                             'move costs a −4 hit; options are listed below if you '

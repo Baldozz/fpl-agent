@@ -71,6 +71,8 @@ class Player:
     # Projected points per gameweek (0 in a blank, two fixtures in a double),
     # possibly further out than the look-ahead — feeds chip timing.
     gw_proj: dict[int, float] = field(default_factory=dict)
+    # Fixtures per gameweek over the same span as ``gw_proj``: {gw: ["ARS (H)"]}.
+    gw_opp: dict[int, list[str]] = field(default_factory=dict)
 
     @property
     def cost_m(self) -> float:
@@ -577,13 +579,16 @@ def attach_lookahead(players: dict[int, Player], fixtures: list[dict],
     for p in players.values():
         per_gw = {g: 0.0 for g in all_gws}
         run = []
+        opps: dict[int, list[str]] = {}
         for ev, opp, fdr, home in by_team.get(p.team, []):
             mult = (_fdr_multiplier(fdr)
                     * _mismatch_multiplier(p.team_strength, strength.get(opp, 3.0)))
             per_gw[ev] += p.base_pm * mult * _lookahead_play(p, ev - start_event)
+            label = f"{team_short.get(opp, '?')} ({'H' if home else 'A'})"
+            opps.setdefault(ev, []).append(label)
             if ev in gws:
-                run.append((ev, f"{team_short.get(opp, '?')} ({'H' if home else 'A'})",
-                            int(fdr)))
+                run.append((ev, label, int(fdr)))
+        p.gw_opp = opps
         p.gw_proj = {g: round(v, 2) for g, v in per_gw.items()}
         p.horizon_proj = round(sum(per_gw[g] for g in gws), 2)
         p.fixture_run = run

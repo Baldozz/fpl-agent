@@ -193,33 +193,50 @@ def _pts(players: list[Player], gw: int) -> dict[int, float]:
     return {p.id: p.gw_proj.get(gw, 0.0) for p in players}
 
 
-def _value_freehit(current, players, gw, budget, costs=None) -> float | None:
-    pts = _pts(players, gw)
+def _freehit_squad(players, pts, budget, costs) -> list[Player] | None:
+    """Best legal 15 for one gameweek's points, then the same "spend what is
+    left" second pass as the wildcard draft (the user's rule: no cash left
+    idle; it buys pricier starters at ~no projected cost and a playing bench)."""
+    from .transfers import _spend_up
     res = optimize_ilp(players, None, None, points=pts, budget=budget,
                        costs=costs)
     if res is None:
         return None
-    return best_xi(res[0], pts)[1] - best_xi(current, pts)[1]
+    return _spend_up(players, None, None, pts, budget, costs or {}, *res)[0]
+
+
+def _value_freehit(current, players, gw, budget, costs=None) -> float | None:
+    pts = _pts(players, gw)
+    squad = _freehit_squad(players, pts, budget, costs)
+    if squad is None:
+        return None
+    return best_xi(squad, pts)[1] - best_xi(current, pts)[1]
 
 
 def freehit_draft(current: list[Player], players: list[Player], gw: int,
-                  budget: int, costs: dict[int, int] | None = None
-                  ) -> FreeHitDraft | None:
+                  budget: int, costs: dict[int, int] | None = None,
+                  upcoming_gw: int | None = None) -> FreeHitDraft | None:
     """The squad ``_value_freehit`` scores: the best legal 15 for ``gw`` alone,
-    with its best XI, bench order and armband. None if the optimiser fails."""
+    with its best XI, bench order and armband. For the upcoming gameweek the
+    armband follows ``pick_captain`` like the rest of the page; for a later
+    one it goes to the best MID/FWD on that week's points. None if the
+    optimiser fails."""
     pts = _pts(players, gw)
-    res = optimize_ilp(players, None, None, points=pts, budget=budget,
-                       costs=costs)
-    if res is None:
+    squad = _freehit_squad(players, pts, budget, costs)
+    if squad is None:
         return None
-    squad = res[0]
     xi, total = best_xi(squad, pts)
     ids = {p.id for p in xi}
     rest = [p for p in squad if p.id not in ids]
     bench = ([p for p in rest if p.pos == 1]
              + sorted((p for p in rest if p.pos != 1),
                       key=lambda p: pts.get(p.id, 0.0), reverse=True))
-    captain, vice = pick_captain(xi)
+    if gw == upcoming_gw:
+        captain, vice = pick_captain(xi)
+    else:
+        elig = sorted((p for p in xi if p.pos in CAPTAIN_POSITIONS),
+                      key=lambda p: pts.get(p.id, 0.0), reverse=True)
+        captain, vice = (elig + [None, None])[:2]
     order = {1: 0, 2: 1, 3: 2, 4: 3}
     return FreeHitDraft(
         gw=gw, squad=squad,
@@ -340,11 +357,15 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     if last == half_end:
         for p in live:
             p.spare_weeks = len(scan) - len(live)
-    # The Free Hit squad itself, when this is (or may be) its gameweek: a chip
-    # recommendation is no use without the team to enter.
+    # The Free Hit squad itself, for the week it is planned (or active): a
+    # chip recommendation is no use without the team to enter. Before its week
+    # this is a preview that is rebuilt on every run.
     fh = next((p for p in live if p.chip == "freehit"), None)
-    if fh and (fh.planned_gw == upcoming_gw or upcoming_gw in fh.used):
-        fh.draft = freehit_draft(current, players, upcoming_gw, budget, costs)
+    week = fh and (upcoming_gw if fh.chip == active
+                   else fh.planned_gw or fh.best_gw)
+    if week:
+        fh.draft = freehit_draft(current, players, week, budget, costs,
+                                 upcoming_gw)
     return plans
 
 
