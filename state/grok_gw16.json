@@ -1,140 +1,137 @@
 {
  "gw": 16,
- "fetched": 1797593010.3557289,
+ "fetched": 1797597050.650862,
  "signals": {
-  "Salah": {
-   "start_prob": 1.0,
-   "reason": "Nailed-on starter, no injury concerns (Liverpool beat reporters latest)",
-   "source": "grok/x"
-  },
-  "Saka": {
-   "start_prob": 0.9,
-   "reason": "Expected to start, minor rotation risk post-Europe (Arsenal official & Ornstein)",
-   "source": "grok/x"
-  },
-  "Haaland": {
-   "start_prob": 1.0,
-   "reason": "Fully fit and nailed, no doubts (Man City club updates)",
-   "source": "grok/x"
-  },
-  "Palmer": {
-   "start_prob": 0.95,
-   "reason": "Nailed starter, no recent concerns (Chelsea presser)",
-   "source": "grok/x"
-  },
-  "Son": {
-   "start_prob": 0.85,
-   "reason": "Likely to start despite rotation talk (Spurs ITK latest)",
-   "source": "grok/x"
-  },
-  "Bowen": {
+  "Jo\u00e3o Pedro": {
+   "name": "Jo\u00e3o Pedro",
    "start_prob": 0.8,
-   "reason": "Newly nailed-on amid West Ham absences (recent form & news)",
-   "source": "grok/x"
+   "reason": "Completed 3 training sessions recovering from thigh injury; could be available vs Aston Villa on 21 Dec (Live Score, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
   },
-  "Mbeumo": {
-   "start_prob": 0.9,
-   "reason": "Nailed penalty taker, fit (Brentford updates)",
-   "source": "grok/x"
+  "Caicedo": {
+   "name": "Caicedo",
+   "start_prob": 1.0,
+   "reason": "Declared fit despite ongoing hip issue ahead of Aston Villa clash (Live Score, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "Emegha": {
+   "name": "Emegha",
+   "start_prob": 0.0,
+   "reason": "Remains sidelined with hamstring injury, not expected back until mid-January (Live Score, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "Hato": {
+   "name": "Hato",
+   "start_prob": 0.0,
+   "reason": "Facing extended absence (Live Score, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "James": {
+   "name": "James",
+   "start_prob": 0.0,
+   "reason": "Facing extended absence (Live Score, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
   },
   "Isak": {
-   "start_prob": 0.7,
-   "reason": "50/50 rotation risk after travel (Newcastle reporter)",
-   "source": "grok/x"
+   "name": "Isak",
+   "start_prob": 1.0,
+   "reason": "Set to return as central striker vs Tottenham (Anfield Wire, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
   },
-  "Wood": {
-   "start_prob": 0.8,
-   "reason": "Nailed starter in Forest XI (Nott'm Forest latest)",
-   "source": "grok/x"
+  "Wirtz": {
+   "name": "Wirtz",
+   "start_prob": 1.0,
+   "reason": "Well rested after sitting out Bournemouth match, expected to start vs Tottenham (Anfield Wire, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Szoboszlai": {
+   "name": "Szoboszlai",
+   "start_prob": 1.0,
+   "reason": "Expected back in starting XI vs Tottenham after late sub in midweek (Anfield Wire, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Gravenberch": {
+   "name": "Gravenberch",
+   "start_prob": 0.5,
+   "reason": "Fitness doubt ahead of Tottenham match (Anfield Wire, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Virgil": {
+   "name": "Virgil",
+   "start_prob": 0.5,
+   "reason": "Fitness doubt ahead of Tottenham match (Anfield Wire, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
   },
   "Cunha": {
-   "start_prob": 0.4,
-   "reason": "Major doubt, injury flagged (Man Utd vs Arsenal preview)",
-   "source": "grok/x"
-  },
-  "Martinez": {
+   "name": "Cunha",
    "start_prob": 0.3,
-   "reason": "Doubtful for Arsenal clash (Pochettino update)",
-   "source": "grok/x"
+   "reason": "Missed defeat to Crystal Palace and remains doubtful for Arsenal clash (FullTime90/UtdDistrict, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "MUN"
   },
-  "De Ligt": {
-   "start_prob": 0.5,
-   "reason": "Rotation/fitness doubt (Man Utd injury latest)",
-   "source": "grok/x"
-  },
-  "Rashford": {
-   "start_prob": 0.6,
-   "reason": "Heavily rotated risk under Pochettino (press conference)",
-   "source": "grok/x"
-  },
-  "Aaronson": {
+  "Kova\u010di\u0107": {
+   "name": "Kova\u010di\u0107",
    "start_prob": 0.0,
-   "reason": "OUT until March, mid-foot fracture (Leeds/Farke update)",
-   "source": "grok/x"
+   "reason": "Ruled out, no fresh injury concerns otherwise for Hull (Fpl Bangla, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "MCI"
   },
-  "Pickford": {
-   "start_prob": 1.0,
-   "reason": "Nailed, no issues (Everton team news)",
-   "source": "grok/x"
+  "McBurnie": {
+   "name": "McBurnie",
+   "start_prob": 0.0,
+   "reason": "Ruled out for 3-4 weeks (Fpl Bangla, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "HUL"
   },
-  "Solanke": {
-   "start_prob": 0.85,
-   "reason": "Likely starter, minor doubt (Spurs latest)",
-   "source": "grok/x"
-  },
-  "Watkins": {
+  "Andr\u00e9s": {
+   "name": "Andr\u00e9s",
    "start_prob": 0.8,
-   "reason": "Rotation risk post-Villa Europe (Villa reporter)",
-   "source": "grok/x"
+   "reason": "Returns from suspension and can come straight back into XI vs Ipswich, though Wieffer may continue (Fpl Bangla, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "BHA"
   },
-  "Jo\u00e3o Pedro": {
-   "start_prob": 0.7,
-   "reason": "50/50 after Brighton travel (club updates)",
-   "source": "grok/x"
-  },
-  "Maddison": {
-   "start_prob": 0.75,
-   "reason": "Likely but rotation mentioned (Spurs)",
-   "source": "grok/x"
-  },
-  "Gordon": {
-   "start_prob": 0.9,
-   "reason": "Nailed-on, fit (Newcastle latest)",
-   "source": "grok/x"
+  "Palacios": {
+   "name": "Palacios",
+   "start_prob": 0.0,
+   "reason": "Continues to remain out vs Brighton (Fpl Bangla, 18 Dec 2026)",
+   "source": "grok/x",
+   "club": "IPS"
   }
  },
  "headlines": [
   {
-   "title": "Man Utd injury crisis deepens",
-   "detail": "De Ligt, Martinez, Cunha all doubtful for Arsenal trip - Pochettino presser"
+   "title": "Chelsea fitness boost ahead of Villa",
+   "detail": "Jo\u00e3o Pedro could return after 3 training sessions (thigh); Caicedo fit despite hip. Emegha (hamstring), Hato & James out long-term (Live Score, 18 Dec)"
   },
   {
-   "title": "Leeds 7 out for Fulham",
-   "detail": "Triple update from Farke: Aaronson (Mar return), plus 3 doubts"
+   "title": "Liverpool changes vs Tottenham",
+   "detail": "Isak to start up front, Wirtz rested and back, Szoboszlai expected in XI. Gravenberch, Virgil & van Dijk fitness doubts (Anfield Wire, 18 Dec)"
   },
   {
-   "title": "Salah & Haaland fully fit",
-   "detail": "No concerns for Liverpool & City stars ahead of GW16"
+   "title": "Man Utd injury concerns for Arsenal",
+   "detail": "Cunha and de Ligt doubtful after missing Palace loss; Heaven available. Pochettino presser highlights crisis (FullTime90/UtdDistrict, 18 Dec)"
   },
   {
-   "title": "Isak 50/50 for Newcastle",
-   "detail": "Travel fatigue raises rotation risk this week"
+   "title": "Man City vs Hull: Kova\u010di\u0107 ruled out",
+   "detail": "Core stars to return after rest; possible Dias rotation with Ndiaye in. No other fresh concerns (Fpl Bangla, 18 Dec)"
   },
   {
-   "title": "Arsenal expect Saka start",
-   "detail": "No fresh issues reported from training"
+   "title": "Hull missing McBurnie for weeks",
+   "detail": "Striker out 3-4 weeks; shootout for striker spot between Ansah/Cho. Iroegbunam & Stroud also sidelined (Fpl Bangla, 18 Dec)"
   },
   {
-   "title": "Villa rotation risk for Watkins",
-   "detail": "Europe travel could see changes in lineup"
-  },
-  {
-   "title": "Rashford faces heavy rotation",
-   "detail": "Pochettino hints at squad overhaul at United"
-  },
-  {
-   "title": "Forest's Wood nailed starter",
-   "detail": "Consistent XI selection in recent games"
+   "title": "Brighton vs Ipswich: suspension return",
+   "detail": "Andr\u00e9s back from ban but Wieffer likely to partner Gro\u00df after rest. Palacios remains out for Ipswich (Fpl Bangla, 18 Dec)"
   }
  ]
 }

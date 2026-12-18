@@ -90,7 +90,9 @@ def render(squad: Squad, gw: int, deadline: str, season_started: bool,
                  "attacking shape (more forwards in the XI = more goal-scorers) "
                  "with a bench of cheap *playing* defenders/mids. Money is "
                  "concentrated in the XI (`Pts/£m` shows each pick's value).")
-    lines.append("- Captain = highest projected starter; vice = second highest.")
+    lines.append("- Captain and vice are a midfielder/forward pair chosen together: "
+                 "projection plus attacking ceiling, with the vice as cover if the "
+                 "captain might not play.")
     lines.append("")
 
     if headlines:

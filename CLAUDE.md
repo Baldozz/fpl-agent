@@ -12,6 +12,119 @@ submits teams or makes transfers. Its only authenticated call is a read-only
 entered manually by the human. Keep it that way unless the user explicitly asks
 for account automation (which needs their credentials and carries account risk).
 
+## Where we stand: the approach has not paid off
+
+Read this before proposing or judging any change. Numbers are after GW15
+(2026-12-18); `python3 scripts/season_review.py` reprints them — re-run it and
+update this section when the picture moves.
+
+| | Us | Benchmark |
+|---|---|---|
+| Season points | 766 | 790 = the average FPL manager, summed weekly (−24) |
+| Overall rank | 6.04m of 11.44m | bottom half (53% of managers are ahead) |
+| Varsical league | 16th of 17 | leader 931 (−165); rivals' mean 860 (−94); 15th is 55 ahead |
+| Weeks above the global average | 8 of 15 | |
+| Chips played | 1 (Bench Boost GW11: 8 bench pts) | rivals average 2.8 each |
+| The agent's own from-scratch XI (`reports/`), scored in hindsight | 779 | 790 — an XI re-picked freely every week still lost to the average |
+
+**This is the agent's result, not an execution gap.** The GW1 team was the
+report's XI verbatim, and since then the user has made roughly the one free
+transfer a week the plan card shows, taken no hits, played the 3-4-3 and
+captained Haaland in 14 weeks of 15. So the design described in the rest of
+this file is what produced these numbers. Its rationale reads convincingly,
+but every paragraph of it was written before there was any outcome to check
+it against. Treat it as a set of hypotheses that have so far failed to beat an
+average manager, not as a baseline to protect.
+
+This file also does not make the picks: the code does. Recording here that the
+approach failed changes nothing on the pitch until the work below is built.
+
+**Where the 94 points to the rivals' mean went** (us vs their mean): defenders
+191 vs 219, midfielders 228 vs 257, forwards 181 vs 218, armband bonus 97 vs
+103, keepers level (69 vs 68). The gap is spread across the ten non-captain
+outfield slots, i.e. which mid-priced players were owned and for how long.
+
+**What is not the problem**, so don't spend effort there: captaincy (Haaland
+in 14 weeks of 15, like most rivals — the `pick_captain` machinery has made
+no measurable difference); points hits (none taken); how the money is split (GK
+£11.1m / DEF 26.8 / MID 33.4 / FWD 26.9 vs rivals' 9.7 / 26.3 / 35.2 / 30.4,
+bench value £20.8m vs £20.6m); the formation (3-4-3 is the rivals' most-used
+shape too, 46% of their line-ups).
+
+**What the evidence points at, in the order to work on it:**
+
+1. **Chips are being left to expire.** One chip per half-season, and the
+   first-half set dies after GW19. With Free Hit, Wildcard and Triple Captain
+   all unplayed and four gameweeks left, the chip calendar showed "No clear
+   week yet — Hold" for all three: `chips.chip_calendar` only calls a week
+   when it beats the runner-up by `CLEAR_MARGIN`/`CLEAR_FRACTION`, and has no
+   notion that an unplayed chip is worth zero. With N chips and W gameweeks
+   left (one chip per gameweek) only W − N weeks can pass without playing
+   one, so near the deadline the calendar has to schedule every chip rather
+   than say "hold" on each. The same trap returns at GW38. The Wildcard is
+   scored over the five weeks after it is played, separately for each
+   candidate week, so a later week never pays for the weeks spent with the
+   weaker squad — it was pencilled in for GW19, the last week possible, when
+   a permanent squad upgrade is worth most played earliest. Bench Boost is
+   valued as the projected points of a bench the squad design deliberately
+   fills with non-playing fodder, so it was played for 8 points; it needs a
+   week planned around a playing bench.
+2. **Repair is too slow.** GW1 scored 32 against an average of 50 and the
+   squad never caught up: `transfers.best_plan` recommends only the single top
+   one-for-one swap, even with three free transfers banked (GW16), and
+   one-for-one swaps cannot express "sell A down to fund B up". At GW16 the
+   wildcard draft stood 37 projected points (over 5 GWs) above the owned
+   squad and the advice was still to hold it; 13 of 16 rivals had wildcarded
+   by GW10. The individual transfers were fine (bought players outscored sold
+   ones by 93 over the following five weeks, across 12 moves) — there were
+   too few of them.
+3. **The projections have no demonstrated edge, and nothing measures them.**
+   No projection is logged, so no model change can be shown to help. Before
+   tuning anything, save every player's projection at each deadline and score
+   it against what happened (rank correlation and calibration by position and
+   price), alongside naive baselines such as season points per 90 and
+   `ep_next` alone. Leads from this season, to test rather than assume:
+   - with two playing keepers, the one started was the lower scorer 6 weeks
+     of 10 and the higher once (37 pts started, 62 benched) — Raya was
+     preferred to Verbruggen, which suggests the team-strength and mismatch
+     multipliers over-rate big-club defensive assets;
+   - Palmer was held 11 gameweeks for 37 points at £9.5m (3.4 a start): the
+     underlying-stats regression and `ep_next` keep faith with a premium long
+     after his returns have gone;
+   - the pinned 3-4-3 forces a third forward, who has been a sub-£6m player
+     returning 1–2 points (Kostoulas 10 pts in 7 starts, Igor Jesus 12 in 5);
+   - De Cuyper (15 of 16 rivals own him, 91 pts, the top-scoring defender)
+     was in the report's XI most weeks from GW2 and never reached the squad —
+     a transfer-pace failure (point 2) more than a projection one.
+4. **Start-probability inputs were corrupted** (fixed 2026-12-18, keep
+   watching). Grok, the highest-precedence signal, was filling its answer from
+   training memory ("Son — Spurs", "Isak — Newcastle", "Bowen — West Ham"),
+   and the name matcher's substring test applied "Son" to 32 players. The
+   prompt now carries the current squads and items are applied by name + club
+   (see the `grok.py` row). `overrides.json` entries have no expiry: two from
+   August (Mukiele 0.0, Guéhi 0.5 "for GW1") stayed applied for 15 gameweeks
+   while both players started 13–14 games; they were removed. Give hand
+   overrides an end gameweek or date.
+5. **League position is not used.** Varsical ownership only annotates
+   options. Sitting 16th, copying the template cannot close a 94-point gap,
+   but differentials only help if the projections behind them have an edge
+   (point 3). How much risk to take to climb is the user's call — put the
+   trade-off to them with numbers rather than deciding it either way.
+
+**How to work given all this.** Prefer measuring to reasoning: a change is
+worth making when the logged projections or the scorecard say so, not because
+the argument for it is appealing — fifteen weeks of appealing arguments
+produced this table. Prefer fixing how chips and transfers are used over
+adding another multiplier or tie-break to the model. Be plain with the user
+about where things stand: lead with the scorecard, and present projected gains
+("+37 xPts") as the unvalidated estimates they are. The rules marked as the
+user's own (keeper pair, MID/FWD armband, the injury armband rule, no
+recommended hits, the Grok call window, Haaland in `must_include`) stay in
+force until the user changes them; where the evidence says one of them is
+costing points — a first-choice keeper costing £4.9–6.2m sits on the bench
+every week, in a pair costing £11.1m against the rivals' £9.7m — show them
+the numbers and ask.
+
 ## The competition rules encoded here
 
 - Squad of 15: **2 GK, 5 DEF, 5 MID, 3 FWD**.
@@ -27,22 +140,25 @@ for account automation (which needs their credentials and carries account risk).
 
 | File | Responsibility |
 |------|----------------|
+| `cli.py` / `__main__.py` | `python -m fpl_agent` entry point. |
 | `api.py` | Fetch `bootstrap-static` and `fixtures` from the public FPL API; 1-hour on-disk cache in `data/`. No auth. |
 | `model.py` | `Player` dataclass + `score_players()` — expected points from form/fixtures/team-strength/start-probability. |
 | `optimizer.py` | ILP (PuLP/CBC): maximise XI points, minimise bench cost; greedy fallback; XI/captain/bench. |
 | `news.py` | Free Premier League RSS feeds → headlines relevant to the squad / injuries. |
-| `grok.py` | xAI **Responses API** (`/v1/responses`) with server-side `x_search` → live-X start-probability signals + headlines. **Cost driver is the search, not the model** (measured 2026-11-05: ~half a cent per X post fetched; tokens ~20%, reasoning ~0): pinned non-reasoning `MODEL` (`grok-4.20-0309-non-reasoning`; legacy names like `grok-4-latest` silently alias to whatever xAI picks), `x_search` only, `max_turns`=`GROK_MAX_TURNS` (2) with `parallel_tool_calls` off → ~2 searches, ~$0.12 per call. Optional; needs `XAI_API_KEY` + credits. **Frozen outside the 3 days before a deadline** (`CALL_WINDOW`=72 h, user's rule): no calls then — the GW's last answer is served if any, else overrides + RSS only. Inside the window answers are cached per GW for `cache_ttl(deadline)`: 12 h, then 4 h in the last day, and no new calls 00–07 local (`QUIET_HOURS`) — ~9-10 paid calls (~$1.15) per GW (each is an agentic X+web search). Every call's bill (`usage.cost_in_usd_ticks`, 1e-10 USD) is printed and appended to gitignored `data/grok_costs.jsonl` (with `gw`; a timed-out call is logged at `ASSUMED_FAILED_CALL_USD` since xAI likely still bills it). **Spend guard** (`budget_block`, checked before every paid call): month total ≥ `GROK_MONTHLY_BUDGET_USD` ($10 backstop; congested months have 5 GWs) or GW calls ≥ `GROK_MAX_CALLS_PER_GW` (12) → serve the stale cache, no request; a failed call backs off 2 h (24 h on 401/402/403/429) via `data/grok_fail.json`; CI (`GITHUB_ACTIONS`) never makes paid calls. The cache is `state/grok_gw{n}.json` (fetch time inside the file, committed by `auto_update.sh`) so CI reuses the local answer. NB: the old chat-completions `search_parameters` live-search is deprecated (410); `_extract_message` reads the `output[]` item whose `type=="message"`. |
-| `overrides.py` + `overrides.json` | Human/Grok start-probability overrides the FPL API lacks. |
+| `grok.py` | xAI **Responses API** (`/v1/responses`) with server-side `x_search` → live-X start-probability signals + headlines. **Cost driver is the search, not the model** (measured 2026-11-05: ~half a cent per X post fetched; tokens ~20%, reasoning ~0): pinned non-reasoning `MODEL` (`grok-4.20-0309-non-reasoning`; legacy names like `grok-4-latest` silently alias to whatever xAI picks), `x_search` only, `max_turns`=`GROK_MAX_TURNS` (2) with `parallel_tool_calls` off → ~2 searches, ~$0.12 per call. Optional; needs `XAI_API_KEY` + credits. **Frozen outside the 3 days before a deadline** (`CALL_WINDOW`=72 h, user's rule): no calls then — the GW's last answer is served if any, else overrides + RSS only. Inside the window answers are cached per GW for `cache_ttl(deadline)`: 12 h, then 4 h in the last day, and no new calls 00–07 local (`QUIET_HOURS`) — ~9-10 paid calls (~$1.15) per GW (each is an agentic X+web search). Every call's bill (`usage.cost_in_usd_ticks`, 1e-10 USD) is printed and appended to gitignored `data/grok_costs.jsonl` (with `gw`; a timed-out call is logged at `ASSUMED_FAILED_CALL_USD` since xAI likely still bills it). **Spend guard** (`budget_block`, checked before every paid call): month total ≥ `GROK_MONTHLY_BUDGET_USD` ($10 backstop; congested months have 5 GWs) or GW calls ≥ `GROK_MAX_CALLS_PER_GW` (12) → serve the stale cache, no request; a failed call backs off 2 h (24 h on 401/402/403/429) via `data/grok_fail.json`; CI (`GITHUB_ACTIONS`) never makes paid calls. The cache is `state/grok_gw{n}.json` (fetch time inside the file, committed by `auto_update.sh`) so CI reuses the local answer. **Grounding (2026-12-18):** left to itself Grok answers from training memory — players at clubs they left, clubs no longer in the league, regular starters listed as "nailed". `grok._prompt` therefore gives it today's date, the deadline and the current squads (`agent._grok_roster`: each club's `GROK_ROSTER_PER_CLUB`=18 most-used players plus anyone ≥2% owned, ~370 names), and asks only for players a post from the last `NEWS_DAYS` (4) says something about, each with `name` + `club` code and a reason citing the post and its date; an empty list is a valid answer. Items with an unknown club are dropped, and `model.apply_start_signals` applies an item only to a player AT that club. Call size is unchanged (~21k input tokens, ~$0.11). If you edit the prompt, read the next `state/grok_gw{n}.json`: every reason should cite a dated post and every club should be right. NB: the old chat-completions `search_parameters` live-search is deprecated (410); `_extract_message` reads the `output[]` item whose `type=="message"`. |
+| `overrides.py` + `overrides.json` | Human start-probability overrides the FPL API lacks, plus `must_include`, `keeper_order`, `chips_used`. Entries never expire — remove them when they stop being true. |
+| `experts.py` | Free "GW tips" pages (Fantasy Football Hub, Fantasy Football Scout) → a text snippet and a keyword-count list of "clubs to target" for the dashboard's Expert Watch. Display only; it feeds nothing into the projections. |
+| `strategy.py` | `best_formation` (the dashboard's formation table for the owned 15), `detect_dgw_bgw`, and the calendar-only `chip_advice` fallback. |
 | `report.py` / `html_report.py` | Markdown report / standalone HTML page. `html_report.render_html` = pre-deadline recommendation; `render_live_html` = live actual-team scoreboard. |
-| `live.py` | Fetch the manager's ACTUAL entered team (`entry/{id}/event/{gw}/picks/`) + LIVE points (`event/{gw}/live/`). Public endpoints, no auth. Team id via `--team-id`, `FPL_TEAM_ID`, or `~/.fpl-mcp/config.json`. |
 | `agent.py` | Orchestration: `prepare_players` (shared scoring pipeline) + `build_digest` (tracker + captain + transfers) + `whatsapp_summary`. |
 | `transfers.py` | Transfer advice vs the ACTUAL squad, judged over a multi-GW look-ahead (`Player.horizon_proj`, `model.LOOKAHEAD`=5, `--lookahead`): `transfer_options` (one-for-one swaps only, ranked; ≤`MAX_PER_SALE` per player sold; up to `MAX_OPTIONS`, page shows top `SHOWN_OPTIONS`=5 + a show-more button; with 0 FTs left every option shows its -4 and is listed if it nets `MIN_NET_FOR_HIT` (user's call) but `best_plan` holds; rank = net gain − `SPEND_PENALTY`/£m), `best_plan` (top free option = `Digest.moves`, so card/table/WhatsApp agree), `wildcard_draft` (squad ILP with look-ahead points + sale-value budget), `flagged_players` (feeds options + WhatsApp injury watch; no dashboard card). Selling prices from my-team (`live.selling_prices`) else now_cost, labelled **estimated**. Varsical ownership (`league.league_ownership`) only tags/annotates — it never changes the ranking. Wildcard draft is suppressed once the chip is used this half: public chip log ∪ my-team `chips` (incl. activated-for-next-GW) ∪ `overrides.json` `chips_used`. |
 | `chips.py` | Chip calendar: values every remaining chip in every GW it can still be played (`SCAN_GWS`=8, capped at GW19 for first-half chips) from per-GW projections (`Player.gw_proj`, filled by `attach_lookahead(per_gw_horizon=PROJECTION_GWS)`). Free Hit = best one-week ILP squad − your best XI that week; Wildcard = best squad over g..g+4 − yours; Bench Boost = bench pts; Triple Captain = captain pts (all XIs best legal formation + MID/FWD captain). "Clear" only if best beats runner-up by `max(CLEAR_MARGIN, CLEAR_FRACTION·best)`, else "no clear week yet"; one chip per GW assigned greedily (`planned_gw`). Chip use merged from public log ∪ my-team ∪ `overrides.json chips_used`; `chip_open` = one per half. Rendered as the dashboard's Chip calendar (replaces the calendar-only `strategy.chip_advice`, kept as fallback). |
 | `league.py` | Private-league monitor: paginated standings + each rival's live team. |
-| `live.py` | Actual squad + live scores; also `fetch_history` (tracker) and `fetch_squad_ids`. `fetch_my_team` reads the AUTHENTICATED `my-team` view (pending transfers, bank, FT count) by reusing fpl_mcp's `~/.fpl-mcp` credentials; falls back to public last-deadline picks (CI). `agent._done_transfers` diffs it vs last picks → shown as ✓ DONE; once FTs are used the plan holds, but hit options stay listed. Each authenticated run writes `state/my_team.json` (ids + transfer counters, tagged with `current_gw`); credential-less builds (CI) fall back to that snapshot while it's in the SAME transfer window, then to public picks. `live.SQUAD_SOURCE` → `Digest.squad_source` → a provenance note on the transfer card. |
+| `live.py` | The manager's ACTUAL entered team (`entry/{id}/event/{gw}/picks/`) + LIVE points (`event/{gw}/live/`), public endpoints; also `fetch_history` (tracker) and `fetch_squad_ids`. Team id via `--team-id`, `FPL_TEAM_ID`, or `~/.fpl-mcp/config.json`. `fetch_my_team` reads the AUTHENTICATED `my-team` view (pending transfers, bank, FT count) by reusing fpl_mcp's `~/.fpl-mcp` credentials; falls back to public last-deadline picks (CI). `agent._done_transfers` diffs it vs last picks → shown as ✓ DONE; once FTs are used the plan holds, but hit options stay listed. Each authenticated run writes `state/my_team.json` (ids + transfer counters, tagged with `current_gw`); credential-less builds (CI) fall back to that snapshot while it's in the SAME transfer window, then to public picks. `live.SQUAD_SOURCE` → `Digest.squad_source` → a provenance note on the transfer card. |
 | `serve.py` | `--serve`: localhost:8765 server for `docs/`; `POST /refresh` rebuilds the site (the page's ↻ Refresh button, and its auto-refresh-on-open when `<body data-built>` is >10 min old). Both paths are gated on `location.hostname` being localhost — on Pages there is no server, and an auto-retry against a 405 would loop. A sessionStorage cooldown (2 min) stops a failed/no-op rebuild from re-triggering itself. |
 | `scripts/auto_update.sh` | Scheduled local rebuild + push (launchd `com.baldozz.fpl-agent.update`, every 30 min; `.serve` keeps localhost:8765 alive). Only a LOCAL run has the FPL login, so this is what keeps the published page current; refuses to push when un-committed source changes exist. |
 | `notify.py` | WhatsApp: `--mode deadline` (2h window) and `--mode monitor` (injury watch, deduped via `state/alerts.json`). |
+| `scripts/season_review.py` | The scorecard behind "Where we stand": points vs the global average, league gap by position / armband / bench / chips, the `reports/` XI scored in hindsight, the keeper-pick record, chips left. Read-only, public endpoints. |
 
 ## Pages / CLI modes
 **`--site` → `docs/index.html`** is the primary deliverable: ONE tabbed page
@@ -55,9 +171,13 @@ still exist. Team id: `FPL_TEAM_ID` / `--team-id` / `~/.fpl-mcp`. League id:
 
 **Privacy:** the league page exposes rivals' teams and the repo/Pages site is
 public — if that matters, make the repo private (Pages still works).
-| `cli.py` / `__main__.py` | `python -m fpl_agent` entry point. |
 
-## The optimisation philosophy (important)
+## The current squad design (unproven — see "Where we stand")
+
+This section explains why the optimiser is shaped the way it is, so you can
+change it without breaking it. It is the reasoning the design was built on,
+not evidence that the design works: the from-scratch XIs it produced scored
+below the global average over GW1–15.
 
 You score the **starting XI (11), not the squad (15)** each week. The ILP
 objective (`optimize_ilp`) is: XI projected points, plus an attacking-ceiling
@@ -65,12 +185,14 @@ bonus for started forwards (`ATTACK_CEILING`), plus a strong reward for bench
 players who will actually PLAY (`cover = max(0, start_prob-0.5)`), minus a tiny
 bench-cost term.
 
-Why this shape (all from the user's FPL strategy):
+Why this shape (the user's FPL strategy as first stated; none of it has been
+tested against results):
 - **Bench must be cheap AND playing.** Cheap *playing* cover exists for
-  defenders (£4.0-4.5m starters at weaker clubs) and the reserve keeper (your #1
-  is nailed so the bench GK never plays — £4.0m is correct). But a £4.5m
+  defenders (£4.0-4.5m starters at weaker clubs). But a £4.5m
   midfielder/forward never starts — dead cover. So rewarding real cover pushes
-  the bench toward cheap playing defenders/mids.
+  the bench toward cheap playing defenders/mids. (The reserve keeper was
+  originally a £4.0m non-player; the user's keeper rule above replaced that,
+  and the owned pair is now two first-choice keepers costing £11.1m.)
 - That in turn favours an **attacking XI** (more forwards started = more
   goal-scorers). The default is a pinned **3-4-3** (`DEFAULT_FORMATION`, overridable
   with `--formation`); when formation is `free`, `ATTACK_CEILING` (1.0) tips
@@ -80,6 +202,9 @@ Why this shape (all from the user's FPL strategy):
   4 bench players min £4.0-4.5m each). At the floor the bench is cheap fodder that
   won't reliably play — that's intended (money in the XI). Raise the cap if you
   want a mostly-playing bench (~£17.5m). `BENCH_COST_WEIGHT` nudges cheaper within.
+  The cap binds only on from-scratch solves (reports, wildcard draft, Free Hit
+  value): transfer options don't enforce it, and the owned squad's bench has
+  cost £19-21m since GW6. A fodder bench also makes Bench Boost near-worthless.
 - **Forcing players in:** `must_include` (overrides.json) + `--include` resolve to
   ids and constrain `x_i == 1` in the ILP; forced players bypass the projected>0
   candidate filter. Used e.g. to guarantee a template premium like Haaland.
@@ -99,7 +224,16 @@ beating everything; if none apply it falls back to the minutes model
 (`_minutes_security`). `news.parse_start_signals` turns RSS headline TITLES into
 negative-only start-prob signals (never promotes; title-only for precision). Add
 knowledge the API lacks — unannounced injuries, rotation, nailed new signings —
-to `overrides.json` (or let Grok/RSS populate it).
+to `overrides.json`, and take it out again when it stops being true: nothing
+expires an entry (see "Where we stand", point 4).
+
+Signals reach players through `model._match_players(players, name, club)`:
+exact web_name, then surname, whole words only and accent-insensitive
+('Odegaard' finds 'Ødegaard'). Grok items carry a club and apply only there;
+file and RSS entries are name-only, and a name shared by two players updates
+both. Grok may also promote a player (start_prob up to 1) — the prompt limits
+that to players a recent post is actually about, but it is still the one
+channel that can raise a projection on the strength of a single post.
 
 ## Interactive MCP (fantasy-pl-mcp)
 
@@ -172,13 +306,18 @@ xAI's live-search endpoint is unavailable — keep that graceful fallback.
 - `attach_fixtures()` sets each player's average FDR and fixture count over the
   chosen `--horizon` (double-gameweek aware via `n_fix`).
 
-To improve results, the highest-leverage changes are: better minutes/rotation
-modelling, expected goals/assists (xG/xA) inputs, and set-piece/penalty duties.
+None of the weights above (`UNDERLYING_WEIGHT`, `MISMATCH_WEIGHT`, the FDR
+slope, `CAPTAIN_CEILING_WEIGHT`, `ATTACK_CEILING`) was fitted to data; each was
+set by argument. Don't tune them by argument again — build the projection log
+and backtest described in "Where we stand" (point 3) first, then change what
+the measurements say is wrong.
 
 ## Conventions
 
 - Standard library + `requests`, `pulp`, `feedparser` only. Keep dependencies
-  minimal and everything **free / no API key**.
+  minimal. Everything is free and keyless except Grok, which is optional, paid
+  (~$1 per gameweek) and guarded by the spend limits in `grok.py`; the agent
+  must keep working without it.
 - Prices are integers in tenths — divide by 10 for display (`Player.cost_m`).
 - Element types: 1=GK, 2=DEF, 3=MID, 4=FWD.
 - Player availability `status`: `a` available, `d` doubtful, `i` injured,
@@ -193,12 +332,27 @@ python3 -m fpl_agent --save            # writes reports/GW<n>.md
 A valid run prints a squad costing ≤ £100.0m with 2/5/5/3 and ≤3 per club.
 If you change the optimizer, verify those invariants still hold.
 
+Those checks only say the output is legal. Whether it is any good is a separate
+question, answered by `python3 scripts/season_review.py` (needs `FPL_TEAM_ID`
+and `FPL_LEAGUE_ID`, or `--team-id` / `--league-id`). There are no unit tests.
+
+Editing source in this checkout changes the live local build straight away:
+launchd rebuilds from the working tree every 30 minutes, including any paid
+Grok call that falls due. And while source changes are uncommitted,
+`scripts/auto_update.sh` keeps building locally but stops pushing, so the
+published Pages site goes stale until the work is committed.
+
 ## Weekly / automation notes
 
-- Reports are committed to `reports/` so the repo is a running audit trail.
-- To automate: schedule `python -m fpl_agent --horizon 3 --save` a day before
-  each deadline (cron or GitHub Actions) and commit the new report. The FPL API
-  needs no auth, so this runs unattended.
+- Two builders write to the same repo. The **local launchd job**
+  (`scripts/auto_update.sh`, every 30 min) has the FPL login and the Grok key,
+  builds `--site --html`, and commits `docs/` + `state/`. The **GitHub Action**
+  (`.github/workflows/weekly-report.yml`) has neither: it runs
+  `--horizon 3 --save --no-grok` for `reports/GW<n>.md`, rebuilds the site
+  with `--no-grok`, and sends the WhatsApp alerts.
+- So `reports/` is an audit trail of the no-Grok, 3-GW-horizon recommendation,
+  not of what the dashboard showed, and nothing records the dashboard's
+  transfer or chip advice from one week to the next.
 - Deadlines come from the API (`events[].deadline_time`); `current_and_next_event`
   picks the right gameweek automatically.
 

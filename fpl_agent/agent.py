@@ -25,6 +25,30 @@ from .transfers import (Move, TransferOption, WildcardDraft, best_plan,
                         transfer_options, wildcard_draft)
 
 
+# Players per club named to Grok: the most-used GROK_ROSTER_PER_CLUB (every
+# regular and the first reserves) plus anyone widely owned, so a premium who
+# has been out all season is still there to be reported on when he returns.
+GROK_ROSTER_PER_CLUB = 18
+GROK_ROSTER_MIN_OWNED = 2.0      # % selected_by
+
+
+def _grok_roster(players: dict[int, Player]) -> dict[str, list[str]]:
+    """{club short name: [web_names]} of each club's current squad — what Grok
+    must pick names from (its own memory of squads is a season or two old)."""
+    by_club: dict[str, list[Player]] = {}
+    for p in players.values():
+        if p.status != "u":                       # 'u' = left the club
+            by_club.setdefault(p.team_name, []).append(p)
+    out = {}
+    for club, ps in by_club.items():
+        ps.sort(key=lambda p: (-p.minutes, -p.selected_by))
+        keep = ps[:GROK_ROSTER_PER_CLUB] + [
+            p for p in ps[GROK_ROSTER_PER_CLUB:]
+            if p.selected_by >= GROK_ROSTER_MIN_OWNED]
+        out[club] = [p.name for p in keep]
+    return out
+
+
 def prepare_players(boot: dict, gw: int, season_started: bool, horizon: int = 3,
                     use_grok: bool = True, use_news: bool = True,
                     use_cache: bool = True):
@@ -46,7 +70,7 @@ def prepare_players(boot: dict, gw: int, season_started: bool, horizon: int = 3,
         deadline = next((e["deadline_time"] for e in boot["events"]
                          if e["id"] == gw), None)
         gsig, grok_bullets = grok_mod.analyse([t["name"] for t in boot["teams"]],
-                                              gw, deadline)
+                                              gw, deadline, _grok_roster(players))
         if gsig:
             signals = merge(signals, gsig)
             grok_used = True

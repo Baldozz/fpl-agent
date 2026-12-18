@@ -36,10 +36,15 @@ TOOLS = [{"type": "x_search"}]
 MAX_TURNS = int(os.environ.get("GROK_MAX_TURNS", "2"))
 
 SYSTEM = (
-    "You are a Premier League Fantasy (FPL) analyst. Ground every answer in the "
-    "most recent team news you can find on X/Twitter (beat reporters, official "
-    "club accounts, reliable ITKs) and the web. Be precise, current, and output "
-    "ONLY what is asked — no preamble.")
+    "You gather Premier League team news from X/Twitter for a Fantasy Premier "
+    "League (FPL) model. Whatever you return is applied automatically: each "
+    "player you list has the model's own start-probability estimate replaced "
+    "by yours, with no human check in between. An entry that rests on memory "
+    "rather than on a recent post you actually found therefore does damage, "
+    "and a short list of well-supported items is worth more than a long one. "
+    "Squads change every transfer window and clubs are promoted and relegated "
+    "every summer, so your memory of who plays where is out of date; the "
+    "prompt gives the current squads. Reply with the requested JSON only.")
 
 
 class GrokUnavailable(Exception):
@@ -301,8 +306,9 @@ def cache_ttl(deadline: str | None) -> int | None:
     return CACHE_TTL if left <= NEAR_DEADLINE else CACHE_TTL_MID
 
 
-def analyse(team_names: list[str], gw: int,
-            deadline: str | None = None) -> tuple[dict[str, dict], list[dict]]:
+def analyse(team_names: list[str], gw: int, deadline: str | None = None,
+            roster: dict[str, list[str]] | None = None
+            ) -> tuple[dict[str, dict], list[dict]]:
     """Cached wrapper around ``_analyse`` (keyed by gameweek). Frozen (no
     calls) until CALL_WINDOW before the deadline; then fresh for 12 h, 4 h on
     the last day; overnight any cached answer is served regardless of age."""
@@ -330,7 +336,7 @@ def analyse(team_names: list[str], gw: int,
     if blocked:
         print(f"[grok] no new call: {blocked}")
         return serve("; stale") if cached else ({}, [])
-    sig, heads = _analyse(team_names, gw)
+    sig, heads = _analyse(team_names, gw, deadline, roster)
     if sig or heads:  # never cache a failure
         _clear_failure()
         _save_cache(gw, sig, heads)
@@ -338,52 +344,108 @@ def analyse(team_names: list[str], gw: int,
     return serve("; last call failed") if cached else ({}, [])
 
 
-def _analyse(team_names: list[str], gw: int) -> tuple[dict[str, dict], list[dict]]:
+NEWS_DAYS = 4          # how far back a post may be and still count as news
+
+
+def _prompt(team_names: list[str], gw: int, deadline: str | None,
+            roster: dict[str, list[str]] | None) -> str:
+    """The user prompt. ``roster`` ({club code: [FPL names]}) grounds the
+    answer in this season's squads; without it Grok fills the list from
+    training memory (2026-12: 'Son — Spurs', 'Isak — Newcastle', 'Bowen —
+    West Ham', none of which were true any more)."""
+    import time
+    when = f" (deadline {deadline[:16].replace('T', ' ')} UTC)" if deadline else ""
+    if roster:
+        squads = ("Current squads, as CODE: names. These are this season's "
+                  "clubs and the names the model knows the players by:\n"
+                  + "\n".join(f"{code}: {', '.join(names)}"
+                              for code, names in sorted(roster.items())) + "\n\n")
+        who = ('"name" is the player\'s name exactly as written in the squads '
+               'above and "club" is the code he is listed under. Leave out '
+               "anyone who is not in those squads.")
+    else:
+        squads = f"Clubs in the league this season: {', '.join(team_names)}.\n\n"
+        who = ('"name" is the player\'s surname or common name and "club" is '
+               "his current club.")
+    return (
+        f"Today is {time.strftime('%Y-%m-%d')}. Premier League Gameweek {gw} "
+        f"is next{when}. Search X for team news posted in the last "
+        f"{NEWS_DAYS} days (manager press conferences, club accounts, beat "
+        "reporters, injury round-ups) and report what it says about who will "
+        "and won't start in that gameweek. You only get a couple of searches, "
+        "so make them league-wide (injury and team-news round-ups for the "
+        "gameweek) rather than about one club.\n\n"
+        + squads +
+        "Return ONLY a JSON object with two keys.\n"
+        '1. "players": an array of {"name", "club", "start_prob", "reason"}. '
+        + who + " "
+        "Include a player only when a post you found in these searches, from "
+        f"the last {NEWS_DAYS} days, says something about his availability for "
+        "this gameweek: injured, ill, suspended, a doubt, facing a late "
+        "fitness test, back in training, expected to be rested or rotated, or "
+        "newly first choice because someone else is out. A regular starter "
+        "with no news is NOT news: leave him out, the model already treats "
+        "him as a starter. If the searches turned up little, return few "
+        "players or an empty array; do not top the list up from memory. "
+        '"start_prob" is a decimal: 0 = will not play, 0.3 = major doubt, '
+        "0.5 = 50/50, 0.8 = expected to start with a small doubt, 1 = "
+        'confirmed fit and starting. "reason" is at most 140 characters: what '
+        "the post said, who said it, and the date it was posted.\n"
+        '2. "headlines": an array of at most 8 {"title", "detail"} for the '
+        "most important team-news items you found, title one line, detail at "
+        "most 140 characters, each taken from a post in these searches."
+    )
+
+
+def _analyse(team_names: list[str], gw: int, deadline: str | None = None,
+             roster: dict[str, list[str]] | None = None
+             ) -> tuple[dict[str, dict], list[dict]]:
     """One combined X-grounded query → (start_prob signals, headline bullets).
 
-    signals: {name: {"start_prob", "reason", "source"}}  (name as Grok gives it)
+    signals: {key: {"name", "club", "start_prob", "reason", "source"}} — the
+    key is the name (suffixed with the club if two namesakes are listed).
+    With a ``roster``, an item whose club code is unknown is dropped, and
+    ``model.apply_start_signals`` only applies an item to a player AT that
+    club, so news about a player who has since moved goes nowhere.
     headlines: [{"title", "detail"}]
     Returns ({}, []) on any failure.
     """
-    prompt = (
-        f"Premier League Gameweek {gw} is imminent. Using the LATEST team news "
-        f"from X/Twitter (last ~4 days), assess these clubs: "
-        f"{', '.join(team_names)}.\n\n"
-        "Return ONLY a JSON object with two keys:\n"
-        '1. "players": array of players who are OUT, DOUBTFUL, a ROTATION RISK '
-        "(e.g. back late from World Cup duty, heavily rotated, cup/travel), or a "
-        "newly NAILED-ON starter. Each item: "
-        '{"name":"<player surname/common name>", "start_prob":<0..1 decimal>, '
-        '"reason":"<short, cite the gist>"}. '
-        "start_prob: 0=won't play, 0.3=major doubt, 0.5=50/50 rotation, "
-        "0.8=likely, 1=nailed. Up to 40 of the most fantasy-relevant.\n"
-        '2. "headlines": array (max 8) of {"title":"<one line>", '
-        '"detail":"<=140 chars"} of the most important GW team-news items.\n'
-        "Use decimals not percentages for start_prob."
-    )
     try:
-        raw = _call(prompt, gw=gw)
+        raw = _call(_prompt(team_names, gw, deadline, roster), gw=gw)
         obj = _extract_json(raw)
     except (GrokUnavailable, ValueError, KeyError) as e:
         print(f"[grok] unavailable, falling back to overrides + RSS: {e}")
         _note_failure(str(e))
         return {}, []
 
+    codes = {c.upper() for c in roster} if roster else set()
     signals: dict[str, dict] = {}
+    dropped = 0
     for item in obj.get("players", []) if isinstance(obj, dict) else []:
+        if not isinstance(item, dict):
+            continue
         name = str(item.get("name", "")).strip()
+        club = str(item.get("club") or "").strip().upper()
         sp = _parse_prob(item.get("start_prob"))
         if not name or sp is None:
             continue
-        signals[name] = {"start_prob": sp,
-                         "reason": str(item.get("reason", ""))[:160],
-                         "source": "grok/x"}
+        if codes and club not in codes:
+            dropped += 1
+            continue
+        sig = {"name": name, "start_prob": sp,
+               "reason": str(item.get("reason", ""))[:160], "source": "grok/x"}
+        if club:
+            sig["club"] = club
+        signals[name if name not in signals else f"{name} ({club})"] = sig
     headlines = []
     for it in (obj.get("headlines", []) if isinstance(obj, dict) else [])[:8]:
+        if not isinstance(it, dict):
+            continue
         t = str(it.get("title", "")).strip()
         if t:
             headlines.append({"title": t,
                               "detail": str(it.get("detail", ""))[:160]})
     print(f"[grok] {len(signals)} start-prob signals, "
-          f"{len(headlines)} headlines from live X search")
+          f"{len(headlines)} headlines from live X search"
+          + (f" ({dropped} dropped: no known club)" if dropped else ""))
     return signals, headlines
