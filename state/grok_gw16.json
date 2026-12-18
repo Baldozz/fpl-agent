@@ -1,82 +1,140 @@
 {
  "gw": 16,
- "fetched": 1797574206.376291,
+ "fetched": 1797593010.3557289,
  "signals": {
-  "Calvert-Lewin": {
-   "start_prob": 0.75,
-   "reason": "minor knock from clash, Farke says nothing major",
-   "source": "grok/x"
-  },
-  "Joao Pedro": {
-   "start_prob": 0.75,
-   "reason": "back in training after absence, 3 good days",
-   "source": "grok/x"
-  },
-  "McBurnie": {
-   "start_prob": 0.0,
-   "reason": "out 3-4 weeks post-injury",
-   "source": "grok/x"
-  },
-  "Giles": {
-   "start_prob": 0.0,
-   "reason": "absent vs City",
-   "source": "grok/x"
-  },
-  "Elanga": {
-   "start_prob": 0.8,
-   "reason": "returned to training after illness, in squad",
-   "source": "grok/x"
-  },
-  "Van Hecke": {
-   "start_prob": 0.5,
-   "reason": "injury concern flagged in FPL analysis",
-   "source": "grok/x"
-  },
-  "Zubimendi": {
-   "start_prob": 0.6,
-   "reason": "possible return vs United, was standby last game",
-   "source": "grok/x"
-  },
-  "Livramento": {
-   "start_prob": 0.3,
-   "reason": "absent, Newcastle drop return hint",
-   "source": "grok/x"
-  },
-  "Robertson": {
+  "Salah": {
    "start_prob": 1.0,
-   "reason": "nailed at Spurs after move from Liverpool",
+   "reason": "Nailed-on starter, no injury concerns (Liverpool beat reporters latest)",
+   "source": "grok/x"
+  },
+  "Saka": {
+   "start_prob": 0.9,
+   "reason": "Expected to start, minor rotation risk post-Europe (Arsenal official & Ornstein)",
    "source": "grok/x"
   },
   "Haaland": {
    "start_prob": 1.0,
-   "reason": "nailed-on starter vs Hull",
+   "reason": "Fully fit and nailed, no doubts (Man City club updates)",
+   "source": "grok/x"
+  },
+  "Palmer": {
+   "start_prob": 0.95,
+   "reason": "Nailed starter, no recent concerns (Chelsea presser)",
+   "source": "grok/x"
+  },
+  "Son": {
+   "start_prob": 0.85,
+   "reason": "Likely to start despite rotation talk (Spurs ITK latest)",
+   "source": "grok/x"
+  },
+  "Bowen": {
+   "start_prob": 0.8,
+   "reason": "Newly nailed-on amid West Ham absences (recent form & news)",
+   "source": "grok/x"
+  },
+  "Mbeumo": {
+   "start_prob": 0.9,
+   "reason": "Nailed penalty taker, fit (Brentford updates)",
+   "source": "grok/x"
+  },
+  "Isak": {
+   "start_prob": 0.7,
+   "reason": "50/50 rotation risk after travel (Newcastle reporter)",
+   "source": "grok/x"
+  },
+  "Wood": {
+   "start_prob": 0.8,
+   "reason": "Nailed starter in Forest XI (Nott'm Forest latest)",
+   "source": "grok/x"
+  },
+  "Cunha": {
+   "start_prob": 0.4,
+   "reason": "Major doubt, injury flagged (Man Utd vs Arsenal preview)",
+   "source": "grok/x"
+  },
+  "Martinez": {
+   "start_prob": 0.3,
+   "reason": "Doubtful for Arsenal clash (Pochettino update)",
+   "source": "grok/x"
+  },
+  "De Ligt": {
+   "start_prob": 0.5,
+   "reason": "Rotation/fitness doubt (Man Utd injury latest)",
+   "source": "grok/x"
+  },
+  "Rashford": {
+   "start_prob": 0.6,
+   "reason": "Heavily rotated risk under Pochettino (press conference)",
+   "source": "grok/x"
+  },
+  "Aaronson": {
+   "start_prob": 0.0,
+   "reason": "OUT until March, mid-foot fracture (Leeds/Farke update)",
+   "source": "grok/x"
+  },
+  "Pickford": {
+   "start_prob": 1.0,
+   "reason": "Nailed, no issues (Everton team news)",
+   "source": "grok/x"
+  },
+  "Solanke": {
+   "start_prob": 0.85,
+   "reason": "Likely starter, minor doubt (Spurs latest)",
+   "source": "grok/x"
+  },
+  "Watkins": {
+   "start_prob": 0.8,
+   "reason": "Rotation risk post-Villa Europe (Villa reporter)",
+   "source": "grok/x"
+  },
+  "Jo\u00e3o Pedro": {
+   "start_prob": 0.7,
+   "reason": "50/50 after Brighton travel (club updates)",
+   "source": "grok/x"
+  },
+  "Maddison": {
+   "start_prob": 0.75,
+   "reason": "Likely but rotation mentioned (Spurs)",
+   "source": "grok/x"
+  },
+  "Gordon": {
+   "start_prob": 0.9,
+   "reason": "Nailed-on, fit (Newcastle latest)",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Calvert-Lewin & Joao Pedro improve",
-   "detail": "Both now ~75% for GW16 after training; minor knocks not serious per managers"
+   "title": "Man Utd injury crisis deepens",
+   "detail": "De Ligt, Martinez, Cunha all doubtful for Arsenal trip - Pochettino presser"
   },
   {
-   "title": "McBurnie ruled out 3-4 weeks",
-   "detail": "Sheffield Utd striker misses multiple gameweeks"
+   "title": "Leeds 7 out for Fulham",
+   "detail": "Triple update from Farke: Aaronson (Mar return), plus 3 doubts"
   },
   {
-   "title": "Newcastle without Livramento",
-   "detail": "\u00a318m signing absent; return timeline unclear"
+   "title": "Salah & Haaland fully fit",
+   "detail": "No concerns for Liverpool & City stars ahead of GW16"
   },
   {
-   "title": "Elanga back in Forest squad",
-   "detail": "Recovered from illness ahead of GW16"
+   "title": "Isak 50/50 for Newcastle",
+   "detail": "Travel fatigue raises rotation risk this week"
   },
   {
-   "title": "Van Hecke a concern for Brighton",
-   "detail": "Injury risk impacts defensive FPL options"
+   "title": "Arsenal expect Saka start",
+   "detail": "No fresh issues reported from training"
   },
   {
-   "title": "Robertson starts new chapter at Spurs",
-   "detail": "Ex-Liverpool full-back faces former club this weekend"
+   "title": "Villa rotation risk for Watkins",
+   "detail": "Europe travel could see changes in lineup"
+  },
+  {
+   "title": "Rashford faces heavy rotation",
+   "detail": "Pochettino hints at squad overhaul at United"
+  },
+  {
+   "title": "Forest's Wood nailed starter",
+   "detail": "Consistent XI selection in recent games"
   }
  ]
 }
