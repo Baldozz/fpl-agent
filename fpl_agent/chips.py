@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from itertools import product
 
-from .model import CAPTAIN_POSITIONS, Player, pick_captain
+from .model import CAPTAIN_POSITIONS, Player, fit_to_buy, pick_captain
 from .optimizer import DEFAULT_FORMATION, optimize_ilp
 
 CHIPS = ("freehit", "wildcard", "bboost", "3xc")
@@ -262,6 +262,9 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     """Per-chip value by gameweek, best week, and a one-chip-per-week plan."""
     selling = selling or {}
     budget = bank + sum(selling.get(p.id, p.cost) for p in current)
+    # Squads built from scratch never buy a flagged player (model.fit_to_buy).
+    players = [p for p in players
+               if fit_to_buy(p) or p.id in (must_include or set())]
     half_end = FIRST_HALF_END if upcoming_gw <= FIRST_HALF_END else 38
     last = min(upcoming_gw + SCAN_GWS - 1, half_end)
     scan = list(range(upcoming_gw, last + 1))

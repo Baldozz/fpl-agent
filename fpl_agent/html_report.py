@@ -902,7 +902,8 @@ def render_wildcard(d) -> str:
         rows.append(
             f'<tr class="{"" if p.id in xi_ids else "bench"}"><td>{_POS3[p.pos]}</td>'
             f'<td>{_esc(p.name)}{badges}</td><td>{_esc(p.team_name)}</td>'
-            f'<td class="n">£{p.cost_m:.1f}</td><td class="n">{p.horizon_proj:.1f}</td>'
+            f'<td class="n">£{p.cost_m:.1f}</td><td class="n">{p.total_points}</td>'
+            f'<td class="n">{p.horizon_proj:.1f}</td>'
             f'<td>{_fx_run(p)}</td><td class="n">{_own(d, p.id)}</td></tr>')
     outs = "".join(f'<span class="pill out">{_esc(p.name)}</span>' for p in wc.outs) \
         or '<span class="muted">none</span>'
@@ -921,9 +922,11 @@ def render_wildcard(d) -> str:
     return (
         f'{head}<div class="card">'
         f'<p class="lanote">The best legal 15 from scratch for <b>{_esc(d.lookahead_label)}</b>: '
-        f'2 GK / 5 DEF / 5 MID / 3 FWD, max 3 per club, 3-4-3 XI and a cheap bench; '
-        f'the reserve keeper is a first-choice keeper or the #2 at the starter\'s club, '
-        f'spending your squad\'s sale value plus bank. {_price_note(d)} '
+        f'2 GK / 5 DEF / 5 MID / 3 FWD, max 3 per club, 3-4-3 XI; the reserve '
+        f'keeper is a first-choice keeper or the #2 at the starter\'s club. '
+        f'Nobody with an injury or suspension flag is picked, and your squad\'s '
+        f'sale value plus bank is spent in full: what the XI cannot use goes '
+        f'into a bench of players who start for their clubs. {_price_note(d)} '
         f'<b>Advisory only:</b> nothing is submitted and no chip is played.</p>'
         f'<div class="wcstats">'
         f'<div><div class="k">XI xPts · {n} GW</div><div class="v">{wc.xi_points:.1f}</div></div>'
@@ -937,11 +940,14 @@ def render_wildcard(d) -> str:
         f'<div class="muted" style="font-size:12px">IN ({len(wc.ins)})</div>'
         f'<div class="wcchg">{ins}</div>{own_line}'
         f'<div class="tblwrap"><table><tr><th>Pos</th><th>Player</th><th>Team</th>'
-        f'<th class="n">£m</th><th class="n">xPts</th><th>Fixtures</th>'
+        f'<th class="n">£m</th><th class="n" title="Points scored so far this '
+        f'season">Pts</th><th class="n">xPts</th><th>Fixtures</th>'
         f'<th class="n">Varsical</th></tr>{"".join(rows)}</table></div>'
-        f'<p class="lanote" style="margin-top:10px">XI xPts = best 3-4-3 over the '
-        f'look-ahead for each squad (captain not doubled). Gameweeks further out '
-        f'assume today\'s form and fitness, so they are less certain.</p></div>')
+        f'<p class="lanote" style="margin-top:10px">Pts = points scored so far '
+        f'this season, to check each pick against his record. XI xPts = best '
+        f'3-4-3 over the look-ahead for each squad (captain not doubled). '
+        f'Gameweeks further out assume today\'s form and fitness, so they are '
+        f'less certain.</p></div>')
 
 
 def render_freehit(d) -> str:

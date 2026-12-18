@@ -366,6 +366,15 @@ def _injury_flagged(p: Player) -> bool:
     return p.status != "a" or (p.chance is not None and p.chance < 100)
 
 
+def fit_to_buy(p: Player) -> bool:
+    """No injury, illness or suspension flag in the FPL data. Advice never
+    BUYS a flagged player — not in a wildcard or Free Hit squad, not as a
+    transfer in: with the whole league to choose from there is no reason to
+    take on a doubt, and the look-ahead only discounts one for the first week
+    (a 75% Calvert-Lewin was a wildcard pick at GW16 2026)."""
+    return not _injury_flagged(p)
+
+
 def _serious_injury(p: Player) -> bool:
     """Injury/suspension flag with a low chance of playing (not a rest doubt)."""
     if not _injury_flagged(p):

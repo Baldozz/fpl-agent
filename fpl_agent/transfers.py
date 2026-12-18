@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from .model import Player, keepers_ok, pick_captain
+from .model import Player, fit_to_buy, keepers_ok, pick_captain
 
 MAX_PER_CLUB = 3
 HIT_COST = 4                 # points per transfer beyond the free ones
@@ -33,6 +33,20 @@ SPEND_PENALTY = 0.25
 SHOWN_OPTIONS = 5            # visible on the page; the rest behind 'show more'
 MAX_OPTIONS = 15             # ranked options returned in total
 MAX_PER_SALE = 2             # times one player-to-sell may appear
+# Wildcard draft, second pass (the user's rule: no cash left on the table).
+# The first solve maximises the XI and stops spending once the XI can't use
+# more, while the bench cap keeps the rest out of the bench — £0.9m sat idle
+# next to a £3.8m defender on 25 points. The second pass must leave at most
+# one of SPEND_STEPS unspent (tried in order), may put the first pass's
+# leftover into the bench, counts bench points at BENCH_PTS_WEIGHT (roughly
+# how often a sub is needed), and may give up at most SPEND_TOLERANCE of the
+# XI's projected points to do it: the projections cannot split squads that
+# close, and price has tracked returns for midfielders and forwards this
+# season about as well as points per game (scripts/backtest_signals.py).
+LEFTOVER_OK = 2              # tenths: under this, don't bother
+SPEND_STEPS = (0, 1, 2, 3, 5)
+SPEND_TOLERANCE = 0.01
+BENCH_PTS_WEIGHT = 0.2
 
 
 @dataclass
@@ -228,7 +242,8 @@ def transfer_options(current: list[Player], players: list[Player], bank: int,
     opts: list[TransferOption] = []
     for o in squad:
         for i in players:
-            if i.pos != o.pos or i.id in owned or i.horizon_proj <= 0:
+            if i.pos != o.pos or i.id in owned or i.horizon_proj <= 0 \
+                    or not fit_to_buy(i):
                 continue
             if i.cost > sell(o) + bank or not _clubs_ok(squad, [o], [i]) \
                     or not _gk_ok(squad, [o], [i]):
@@ -271,7 +286,8 @@ def _keeper_fix(squad, players, bank, sell, free_transfers, flagged_ids,
     best = None
     for o in gks:
         for i in players:
-            if i.pos != 1 or i.id in owned or i.cost > sell(o) + bank:
+            if i.pos != 1 or i.id in owned or i.cost > sell(o) + bank \
+                    or not fit_to_buy(i):
                 continue
             if not _clubs_ok(squad, [o], [i]) or not _gk_ok(squad, [o], [i]):
                 continue
@@ -310,6 +326,27 @@ def _xi_points(squad: list[Player], formation: tuple[int, int, int]) -> float:
     return round(tot, 1)
 
 
+def _spend_up(pool, formation, must_include, pts, budget, squad, xi):
+    """Second pass of the wildcard draft: put cash the first solve left unspent
+    to work — pricier starters where the XI's projection barely moves, and a
+    better bench with what the XI could not use. See ``SPEND_STEPS``."""
+    from .optimizer import MAX_BENCH_COST, optimize_ilp
+    left = budget - sum(p.cost for p in squad)
+    if left <= LEFTOVER_OK:
+        return squad, xi
+    floor = sum(pts[p.id] for p in xi) * (1 - SPEND_TOLERANCE)
+    for k in SPEND_STEPS:
+        if k >= left:
+            break
+        res = optimize_ilp(pool, formation, must_include, points=pts,
+                           budget=budget, min_cost=budget - k,
+                           bench_cap=MAX_BENCH_COST + left,
+                           bench_pts_weight=BENCH_PTS_WEIGHT)
+        if res is not None and sum(pts[p.id] for p in res[1]) >= floor:
+            return res
+    return squad, xi
+
+
 def wildcard_draft(current: list[Player], players: list[Player], bank: int,
                    selling: dict[int, int] | None = None,
                    must_include: set[int] | None = None,
@@ -317,16 +354,20 @@ def wildcard_draft(current: list[Player], players: list[Player], bank: int,
     """Best 15 from scratch for the look-ahead, within selling value + bank.
 
     Reuses the squad ILP (quotas, £-cap, max 3 per club, bench cap, pinned
-    formation) with ``horizon_proj`` as the objective. None if no solver."""
+    formation) with ``horizon_proj`` as the objective, on players with no
+    injury flag (``model.fit_to_buy``; forced ``must_include`` players stay),
+    then spends what that leaves over (``_spend_up``). None if no solver."""
     from .optimizer import DEFAULT_FORMATION, _order_bench, optimize_ilp
     formation = formation or DEFAULT_FORMATION
     selling = selling or {}
+    must_include = must_include or set()
     budget = bank + sum(selling.get(p.id, p.cost) for p in current)
     pts = {p.id: p.horizon_proj for p in players}
-    res = optimize_ilp(players, formation, must_include, points=pts, budget=budget)
+    pool = [p for p in players if fit_to_buy(p) or p.id in must_include]
+    res = optimize_ilp(pool, formation, must_include, points=pts, budget=budget)
     if res is None:
         return None
-    squad, xi = res
+    squad, xi = _spend_up(pool, formation, must_include, pts, budget, *res)
     cur_ids, new_ids = {p.id for p in current}, {p.id for p in squad}
     order = {1: 0, 2: 1, 3: 2, 4: 3}
     xi_sorted = sorted(xi, key=lambda p: (order[p.pos], -p.horizon_proj))

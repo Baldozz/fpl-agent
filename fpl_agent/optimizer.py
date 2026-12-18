@@ -32,6 +32,9 @@ BENCH_CAP_STEPS = (0, 5, 10, 20)
 # Gentle nudge toward cheaper bench *within* the cap; the cover reward keeps the
 # first subs playable.
 BENCH_COST_WEIGHT = 0.02
+# When bench points are credited (``bench_pts_weight``), the reserve keeper
+# counts for this share of an outfield sub: he only plays if the #1 misses out.
+BENCH_GK_SHARE = 0.15
 # Default starting formation as (DEF, MID, FWD); None lets the optimiser choose.
 DEFAULT_FORMATION = (3, 4, 3)
 SQUAD_QUOTA = {1: 2, 2: 5, 3: 5, 4: 3}
@@ -96,14 +99,21 @@ def _order_bench(squad: list[Player], xi: list[Player]) -> list[Player]:
 def optimize_ilp(players: list[Player], formation: tuple[int, int, int] | None = None,
                  must_include: set[int] | None = None,
                  points: dict[int, float] | None = None,
-                 budget: int = BUDGET):
-    """``_solve_ilp`` with the bench cap relaxed step-wise if it's infeasible."""
+                 budget: int = BUDGET, *, min_cost: int = 0,
+                 bench_cap: int | None = None, bench_pts_weight: float = 0.0):
+    """``_solve_ilp`` with the bench cap relaxed step-wise if it's infeasible.
+
+    ``min_cost`` forces at least that much to be spent, ``bench_cap`` replaces
+    ``MAX_BENCH_COST`` and ``bench_pts_weight`` credits bench players' points
+    at that fraction — together the "spend the leftover" second pass of
+    ``transfers.wildcard_draft``."""
+    cap = MAX_BENCH_COST if bench_cap is None else bench_cap
     for step in BENCH_CAP_STEPS:
         res = _solve_ilp(players, formation, must_include, points, budget,
-                         MAX_BENCH_COST + step)
+                         cap + step, min_cost, bench_pts_weight)
         if res is not None:
-            if step:
-                print(f"[optimizer] bench cap raised to £{(MAX_BENCH_COST + step)/10:.1f}m "
+            if step and bench_cap is None:
+                print(f"[optimizer] bench cap raised to £{(cap + step)/10:.1f}m "
                       "to satisfy the keeper rule")
             return res
     return None
@@ -111,7 +121,8 @@ def optimize_ilp(players: list[Player], formation: tuple[int, int, int] | None =
 
 def _solve_ilp(players: list[Player], formation: tuple[int, int, int] | None,
                must_include: set[int] | None, points: dict[int, float] | None,
-               budget: int, bench_cap: int):
+               budget: int, bench_cap: int, min_cost: int = 0,
+               bench_pts_weight: float = 0.0):
     """Return (squad, xi) as lists, or None if no solver / not optimal.
 
     ``formation`` pins the starting XI outfield shape as (DEF, MID, FWD), e.g.
@@ -168,11 +179,16 @@ def _solve_ilp(players: list[Player], formation: tuple[int, int, int] | None,
         + pulp.lpSum(s[i] * attack[i] for i in x)
         + 1.6 * scale * pulp.lpSum(bench[i] * cover[i] for i in x)
         - BENCH_COST_WEIGHT * pulp.lpSum(bench[i] * pm[i].cost for i in x)
+        + bench_pts_weight * pulp.lpSum(
+            bench[i] * pts.get(i, 0) * (BENCH_GK_SHARE if pm[i].pos == 1 else 1.0)
+            for i in x)
     )
 
     prob += pulp.lpSum(x.values()) == 15
     prob += pulp.lpSum(s.values()) == 11
     prob += pulp.lpSum(pm[i].cost * x[i] for i in x) <= budget
+    if min_cost:
+        prob += pulp.lpSum(pm[i].cost * x[i] for i in x) >= min_cost
     prob += pulp.lpSum(bench[i] * pm[i].cost for i in x) <= bench_cap
     for i in x:
         prob += s[i] <= x[i]
