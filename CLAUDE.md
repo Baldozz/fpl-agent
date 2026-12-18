@@ -53,22 +53,21 @@ shape too, 46% of their line-ups).
 
 **What the evidence points at, in the order to work on it:**
 
-1. **Chips are being left to expire.** One chip per half-season, and the
-   first-half set dies after GW19. With Free Hit, Wildcard and Triple Captain
-   all unplayed and four gameweeks left, the chip calendar showed "No clear
-   week yet — Hold" for all three: `chips.chip_calendar` only calls a week
-   when it beats the runner-up by `CLEAR_MARGIN`/`CLEAR_FRACTION`, and has no
-   notion that an unplayed chip is worth zero. With N chips and W gameweeks
-   left (one chip per gameweek) only W − N weeks can pass without playing
-   one, so near the deadline the calendar has to schedule every chip rather
-   than say "hold" on each. The same trap returns at GW38. The Wildcard is
-   scored over the five weeks after it is played, separately for each
-   candidate week, so a later week never pays for the weeks spent with the
-   weaker squad — it was pencilled in for GW19, the last week possible, when
-   a permanent squad upgrade is worth most played earliest. Bench Boost is
-   valued as the projected points of a bench the squad design deliberately
-   fills with non-playing fodder, so it was played for 8 points; it needs a
-   week planned around a playing bench.
+1. **Chips were being left to expire** (calendar fixed 2026-12-18; the Bench
+   Boost part is still open). One chip per half-season, and the first-half
+   set dies after GW19. With Free Hit, Wildcard and Triple Captain all
+   unplayed and four gameweeks left, the calendar showed "No clear week yet —
+   Hold" for all three and pencilled the Wildcard in for GW19, the last week
+   possible: it only called a week that beat the runner-up by a margin, had no
+   notion that an unplayed chip is worth zero, and scored the Wildcard on a
+   moving five-week window, so waiting never cost anything. `chips.py` now
+   schedules every chip once the expiry is within the scan and credits the
+   Wildcard for every week it is in place (see its row below). Still open:
+   Bench Boost is valued as the projected points of a bench the squad design
+   deliberately fills with non-playing fodder, so it was played for 8 points;
+   it needs a week planned around a playing bench. And the chip values are
+   the same unvalidated projections as everything else — the schedule is
+   right to play the chips, not evidence of what they will score.
 2. **Repair is too slow.** GW1 scored 32 against an average of 50 and the
    squad never caught up: `transfers.best_plan` recommends only the single top
    one-for-one swap, even with three free transfers banked (GW16), and
@@ -152,7 +151,7 @@ the numbers and ask.
 | `report.py` / `html_report.py` | Markdown report / standalone HTML page. `html_report.render_html` = pre-deadline recommendation; `render_live_html` = live actual-team scoreboard. |
 | `agent.py` | Orchestration: `prepare_players` (shared scoring pipeline) + `build_digest` (tracker + captain + transfers) + `whatsapp_summary`. |
 | `transfers.py` | Transfer advice vs the ACTUAL squad, judged over a multi-GW look-ahead (`Player.horizon_proj`, `model.LOOKAHEAD`=5, `--lookahead`): `transfer_options` (one-for-one swaps only, ranked; ≤`MAX_PER_SALE` per player sold; up to `MAX_OPTIONS`, page shows top `SHOWN_OPTIONS`=5 + a show-more button; with 0 FTs left every option shows its -4 and is listed if it nets `MIN_NET_FOR_HIT` (user's call) but `best_plan` holds; rank = net gain − `SPEND_PENALTY`/£m), `best_plan` (top free option = `Digest.moves`, so card/table/WhatsApp agree), `wildcard_draft` (squad ILP with look-ahead points + sale-value budget), `flagged_players` (feeds options + WhatsApp injury watch; no dashboard card). Selling prices from my-team (`live.selling_prices`) else now_cost, labelled **estimated**. Varsical ownership (`league.league_ownership`) only tags/annotates — it never changes the ranking. Wildcard draft is suppressed once the chip is used this half: public chip log ∪ my-team `chips` (incl. activated-for-next-GW) ∪ `overrides.json` `chips_used`. |
-| `chips.py` | Chip calendar: values every remaining chip in every GW it can still be played (`SCAN_GWS`=8, capped at GW19 for first-half chips) from per-GW projections (`Player.gw_proj`, filled by `attach_lookahead(per_gw_horizon=PROJECTION_GWS)`). Free Hit = best one-week ILP squad − your best XI that week; Wildcard = best squad over g..g+4 − yours; Bench Boost = bench pts; Triple Captain = captain pts (all XIs best legal formation + MID/FWD captain). "Clear" only if best beats runner-up by `max(CLEAR_MARGIN, CLEAR_FRACTION·best)`, else "no clear week yet"; one chip per GW assigned greedily (`planned_gw`). Chip use merged from public log ∪ my-team ∪ `overrides.json chips_used`; `chip_open` = one per half. Rendered as the dashboard's Chip calendar (replaces the calendar-only `strategy.chip_advice`, kept as fallback). |
+| `chips.py` | Chip calendar: values every remaining chip in every GW it can still be played (`SCAN_GWS`=8, capped at GW19 for first-half chips) from per-GW projections (`Player.gw_proj`, filled by `attach_lookahead(per_gw_horizon=PROJECTION_GWS)`). Free Hit = best one-week ILP squad − your best XI that week; Wildcard = the best squad for g..g+4, credited with its gain over yours in every week from g to a common end (last scanned week + 4), so a later week pays for the weeks spent with the weaker squad; Bench Boost = bench pts; Triple Captain = captain pts (all XIs best legal formation + MID/FWD captain). Weeks are chosen together, one chip per GW, for the highest total (`_assign` → `planned_gw`; a Free Hit after the Wildcard doesn't double-count that week). **Expiry:** an unplayed chip is worth nothing, so once the scan reaches the chip's expiry (`ChipPlan.closing`, ≤8 GWs left in the half) every chip gets a week and none is told to hold; schedules within the "clear" margin of the best count as level and the tie goes to playing every chip, the Wildcard soonest, then earlier weeks. `ChipPlan.action` (`play` / `either` / `wait` / `hold` / `lost`) drives the dashboard verdicts, the one-line schedule and the WhatsApp line. A chip that is this gameweek's play also says how to play it on the FPL site and points at the squad to enter: the Wildcard draft, or — when the Free Hit is planned for (or activated in) the upcoming GW — `chips.freehit_draft` → `ChipPlan.draft` → `html_report.render_freehit`, the one-week squad behind the Free Hit's value. Further from expiry a week is only called when it is "clear" — best beats runner-up by `max(CLEAR_MARGIN, CLEAR_FRACTION·best)` — else "no clear week yet". Chip use merged from public log ∪ my-team ∪ `overrides.json chips_used`; `chip_open` = one per half. Rendered as the dashboard's Chip calendar (replaces the calendar-only `strategy.chip_advice`, kept as fallback). |
 | `league.py` | Private-league monitor: paginated standings + each rival's live team. |
 | `live.py` | The manager's ACTUAL entered team (`entry/{id}/event/{gw}/picks/`) + LIVE points (`event/{gw}/live/`), public endpoints; also `fetch_history` (tracker) and `fetch_squad_ids`. Team id via `--team-id`, `FPL_TEAM_ID`, or `~/.fpl-mcp/config.json`. `fetch_my_team` reads the AUTHENTICATED `my-team` view (pending transfers, bank, FT count) by reusing fpl_mcp's `~/.fpl-mcp` credentials; falls back to public last-deadline picks (CI). `agent._done_transfers` diffs it vs last picks → shown as ✓ DONE; once FTs are used the plan holds, but hit options stay listed. Each authenticated run writes `state/my_team.json` (ids + transfer counters, tagged with `current_gw`); credential-less builds (CI) fall back to that snapshot while it's in the SAME transfer window, then to public picks. `live.SQUAD_SOURCE` → `Digest.squad_source` → a provenance note on the transfer card. |
 | `serve.py` | `--serve`: localhost:8765 server for `docs/`; `POST /refresh` rebuilds the site (the page's ↻ Refresh button, and its auto-refresh-on-open when `<body data-built>` is >10 min old). Both paths are gated on `location.hostname` being localhost — on Pages there is no server, and an auto-retry against a 405 would loop. A sessionStorage cooldown (2 min) stops a failed/no-op rebuild from re-triggering itself. |

@@ -944,7 +944,64 @@ def render_wildcard(d) -> str:
         f'assume today\'s form and fitness, so they are less certain.</p></div>')
 
 
+def render_freehit(d) -> str:
+    """The Free Hit squad, shown when the Free Hit is this gameweek's chip."""
+    fh = next((c for c in (getattr(d, "chip_plan", None) or [])
+               if c.chip == "freehit" and c.draft), None)
+    if fh is None:
+        return ""
+    dr, gw = fh.draft, fh.draft.gw
+    xi_ids = {p.id for p in dr.xi}
+    cur_ids = {p.id for p in d.current}
+    rows = []
+    for p in dr.xi + dr.bench:
+        badges = ""
+        if dr.captain and p.id == dr.captain.id:
+            badges = " (C)"
+        elif dr.vice and p.id == dr.vice.id:
+            badges = " (V)"
+        if p.id not in cur_ids:
+            badges += ' <span class="tag free">new</span>'
+        if p.id not in xi_ids:
+            badges += ' <span class="muted">· bench</span>'
+        fx = [f for f in (getattr(p, "fixture_run", None) or []) if f[0] == gw]
+        opp = ", ".join(_esc(lbl) for _, lbl, _ in fx) or "—"
+        rows.append(
+            f'<tr class="{"" if p.id in xi_ids else "bench"}"><td>{_POS3[p.pos]}</td>'
+            f'<td>{_esc(p.name)}{badges}</td><td>{_esc(p.team_name)}</td>'
+            f'<td class="n">£{p.cost_m:.1f}</td>'
+            f'<td class="n">{p.gw_proj.get(gw, 0.0):.1f}</td>'
+            f'<td>{opp}</td><td class="n">{_own(d, p.id)}</td></tr>')
+    new = sum(1 for p in dr.squad if p.id not in cur_ids)
+    gcls = "pos-v" if dr.gain >= 0 else "neg-v"
+    est = "" if d.prices_exact else " (est.)"
+    state = (f"Active for GW{gw}" if gw in fh.used else
+             "This week" if fh.action == "play" else "This week or later")
+    return (
+        f'<h2 class="sec">🃏 Free Hit squad · GW{gw}</h2><div class="card">'
+        f'<p class="lanote">A Free Hit gives you unlimited free transfers for '
+        f'<b>one gameweek</b>; after it your current 15 come back exactly as '
+        f'they are now, so only GW{gw} matters. This is the best legal 15 for '
+        f'GW{gw} alone within your squad\'s sale value plus bank: {new} of the '
+        f'15 are players you don\'t own. {_price_note(d)} <b>Advisory only:</b> '
+        f'nothing is submitted and no chip is played.</p>'
+        f'<div class="wcstats">'
+        f'<div><div class="k">XI xPts · GW{gw}</div><div class="v">{dr.xi_points:.1f}</div></div>'
+        f'<div><div class="k">vs your XI</div><div class="v {gcls}">{dr.gain:+.1f}</div></div>'
+        f'<div><div class="k">Spend / budget{est}</div><div class="v">£{dr.cost/10:.1f}m'
+        f'<span class="muted" style="font-size:12px"> / £{dr.budget/10:.1f}m</span></div></div>'
+        f'<div><div class="k">Free Hit chip</div><div class="v" style="font-size:14px">'
+        f'{_esc(state)}</div></div></div>'
+        f'<div class="tblwrap"><table><tr><th>Pos</th><th>Player</th><th>Team</th>'
+        f'<th class="n">£m</th><th class="n">xPts</th><th>GW{gw}</th>'
+        f'<th class="n">Varsical</th></tr>{"".join(rows)}</table></div>'
+        f'<p class="lanote" style="margin-top:10px">XI xPts include the captain '
+        f'doubled, for both squads. The bench is cheap on purpose: it only '
+        f'plays if a starter doesn\'t.</p></div>')
+
+
 CHIP_CSS = """
+.chiprow .cv .how{display:block;margin-top:3px;color:var(--ink)}
 .chiprow{padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .chiprow:last-of-type{border-bottom:0}
 .chiprow .cn{font-weight:800}
@@ -970,7 +1027,33 @@ def _cell_bg(v: float, lo: float, hi: float) -> str:
     return f"background:rgba(0,176,106,{0.08 + 0.47 * t:.2f})"
 
 
-def _chip_verdict(c, upcoming_gw: int) -> str:
+# What to do on the FPL site once a chip is this gameweek's play.
+_CHIP_HOW = {
+    "wildcard": "On the FPL Transfers page press Play Wildcard, then make the "
+                "swaps in the Wildcard draft further down this page.",
+    "freehit": "On the FPL Transfers page press Play Free Hit, then pick the "
+               "Free Hit squad listed further down this page. It lasts this "
+               "gameweek only: your current 15 come back afterwards.",
+    "3xc": "On the FPL Pick Team page press Triple Captain; the captain shown "
+           "above then scores three times instead of twice.",
+    "bboost": "On the FPL Pick Team page press Bench Boost; your four bench "
+              "players' points count this gameweek too.",
+}
+
+
+def _chip_verdict(c, upcoming_gw: int, plans=()) -> str:
+    txt = _chip_advice(c, upcoming_gw, plans)
+    if c.available and (c.action in ("play", "either")
+                        or (c.used and upcoming_gw in c.used)):
+        txt += f'<br><span class="how">How: {_CHIP_HOW[c.chip]}</span>'
+    elif c.action == "wait" and c.chip == "freehit":
+        txt += " The squad to pick will be listed on this page that week."
+    return txt
+
+
+def _chip_advice(c, upcoming_gw: int, plans=()) -> str:
+    """One line of advice per chip, from ``ChipPlan.action``. Near its expiry a
+    chip always gets a week — an unplayed chip is worth nothing."""
     if not c.available:
         when = ", GW".join(map(str, c.used)) or "?"
         back = " — a new one from GW20" if upcoming_gw <= 19 else ""
@@ -979,18 +1062,59 @@ def _chip_verdict(c, upcoming_gw: int) -> str:
         return f"<b>Active for GW{upcoming_gw}</b> (+{c.values.get(upcoming_gw, 0):.1f})."
     if c.best_gw is None:
         return "Couldn't value it this build."
-    best = f"GW{c.best_gw} (+{c.best_value:.1f})"
-    if c.clear and c.planned_gw == upcoming_gw:
-        txt = f"<b>Play it this week</b>: GW{c.best_gw} is its best week (+{c.best_value:.1f})."
-    elif c.clear:
-        txt = f"Best week <b>{best}</b>, clearly ahead of the rest — hold until then."
-    else:
-        ru = (f"; GW{c.runner_up_gw} close (+{c.values[c.runner_up_gw]:.1f})"
-              if c.runner_up_gw else "")
-        txt = f"<b>No clear week yet</b> — best {best}{ru}. Hold."
-    if c.planned_gw and c.planned_gw != c.best_gw:
-        txt += f" Pencilled in for GW{c.planned_gw} (one chip per week)."
-    return txt
+
+    def wk(g):
+        return f"GW{g} (+{c.values[g]:.1f})"
+    # Weeks the other chips are planned for: not on offer as an alternative.
+    taken = {o.planned_gw for o in plans if o is not c and o.planned_gw}
+    act, alt = c.action, c.alt_gw(taken)
+    wc = next((o for o in plans if o.chip == "wildcard" and o.planned_gw), None)
+    through = (f" through GW{c.credit_end}" if c.chip == "wildcard"
+               and c.credit_end else "")
+    cost = c.delay_cost
+    delay = (f" Each week you wait costs about {cost:.0f} of that."
+             if c.chip == "wildcard" and cost and cost > 0 else "")
+    if act == "lost":
+        return (f"<b>No gameweek left for it</b>: more chips than gameweeks "
+                f"before it expires after GW{c.expires_gw}.")
+    if act == "play":
+        txt = (f"<b>Play it this week</b>: +{c.values[upcoming_gw]:.1f}"
+               f"{through}.{delay}")
+        if c.closing and c.chip != "wildcard" and (c.spare_weeks or 0) <= 0:
+            txt += " No spare week left: every remaining gameweek needs a chip."
+        return txt
+    if act == "either" and alt is None:
+        return f"<b>Play it this week</b>: +{c.values[upcoming_gw]:.1f}."
+    if act == "either":
+        return (f"<b>Play it this week or in GW{alt}</b>: +{c.values[upcoming_gw]:.1f} "
+                f"now, +{c.values[alt]:.1f} then. It expires after "
+                f"GW{c.expires_gw} — don't let it lapse.")
+    if act == "wait":
+        txt = f"<b>Play it in {wk(c.planned_gw)}</b>{through}."
+        if c.chip == "freehit" and wc and wc.planned_gw < c.planned_gw:
+            # After the wildcard the squad is already better that week.
+            net = c.values[c.planned_gw] - wc.weekly.get(
+                wc.planned_gw, {}).get(c.planned_gw, 0.0)
+            txt += (f" That is against today's squad; on top of the "
+                    f"wildcarded one it adds about +{max(net, 0):.0f}.")
+        elif c.planned_gw != c.best_gw and c.best_gw in taken:
+            other = next(o.label for o in plans if o is not c
+                         and o.planned_gw == c.best_gw)
+            txt += f" Its best week, {wk(c.best_gw)}, goes to the {other}."
+        elif c.planned_gw != c.best_gw:
+            txt += (f" {wk(c.best_gw)} scores about the same; going earlier "
+                    f"keeps a spare week in hand.")
+        elif not c.clear and alt is not None:
+            txt += f" GW{alt} is close (+{c.values[alt]:.1f})."
+        return txt
+    # 'hold': no week stands out and the expiry is beyond the scan.
+    if c.chip == "wildcard" and c.best_gw == upcoming_gw:
+        return (f"Worth +{c.values[upcoming_gw]:.1f}{through} if played now."
+                f"{delay} It doesn't expire until GW{c.expires_gw}: hold it "
+                f"unless you want the rebuild now.")
+    ru = (f"; GW{c.runner_up_gw} close (+{c.values[c.runner_up_gw]:.1f})"
+          if c.runner_up_gw else "")
+    return f"<b>No clear week yet</b> — best {wk(c.best_gw)}{ru}. Hold."
 
 
 def render_chip_calendar(d) -> str:
@@ -1009,7 +1133,7 @@ def render_chip_calendar(d) -> str:
             extra.append(f"{c.rivals_used}/{c.rivals_total} Varsical rivals have played it")
         verdicts.append(
             f'<div class="chiprow"><span class="cn">{_esc(c.label)}</span> '
-            f'<div class="cv">{_chip_verdict(c, d.upcoming_gw)}'
+            f'<div class="cv">{_chip_verdict(c, d.upcoming_gw, plans)}'
             f'{"<br>" + " · ".join(_esc(e) for e in extra) if extra else ""}</div></div>')
         vals = list(c.values.values())
         lo, hi = (min(vals), max(vals)) if vals else (0, 0)
@@ -1030,17 +1154,32 @@ def render_chip_calendar(d) -> str:
     def head(g):
         tag = "DGW" if g in dgw else "BGW" if g in bgw else ""
         return f'<th>GW{g}<span class="wk">{tag or "&nbsp;"}</span></th>'
+    # Near expiry, one line with the whole schedule (each chip's own verdict
+    # follows): which chip goes in which of the remaining gameweeks.
+    schedule = ""
+    live = [c for c in plans if c.action and c.closing]
+    if live and gws:
+        by_gw = {c.planned_gw: c.label for c in live if c.planned_gw}
+        cells_ = " · ".join(f"GW{g} <b>{_esc(by_gw[g])}</b>" if g in by_gw
+                            else f"GW{g} —" for g in gws)
+        schedule = (f'<p style="margin:0 0 10px"><b>Plan before they expire '
+                    f'(after GW{live[0].expires_gw}):</b> {cells_}</p>')
+    wc_end = next((f"GW{c.credit_end}" for c in plans
+                   if c.chip == "wildcard" and c.credit_end), "a common end week")
     grid = (f'<div class="tblwrap"><table class="chipgrid"><tr><th class="rl">'
             f'pts gained</th>{"".join(head(g) for g in gws)}</tr>'
             f'{"".join(rows)}</table></div>') if gws else ""
     return (
-        f'<div class="card"><h3>🃏 Chip calendar</h3>{"".join(verdicts)}{grid}'
+        f'<div class="card"><h3>🃏 Chip calendar</h3>{schedule}{"".join(verdicts)}{grid}'
         f'<p class="lanote" style="margin:10px 0 0">Projected points each chip adds '
-        f'in each week vs your current 15 (no other transfers). Free Hit = best '
-        f'one-week squad; Wildcard = the 5 GWs after playing it; Bench Boost = your '
-        f'bench; Triple Captain = the extra captain score. Shading is per chip; '
-        f'★ = planned week (one chip per gameweek). Weeks further out are less '
-        f'certain. Advisory only — no chip is played for you.</p></div>')
+        f'if played in that week, vs your current 15 (no other transfers). Free '
+        f'Hit = best one-week squad; Wildcard = every week from playing it to '
+        f'{wc_end}, so waiting shows as a lower number; Bench Boost = your bench; '
+        f'Triple Captain = the extra captain score. Shading is per chip; ★ = '
+        f'planned week (one chip per gameweek, chosen together for the highest '
+        f'total). These are model projections, which have not been shown to '
+        f'beat an average manager — read them as a ranking of weeks, not as '
+        f'points you will get. Advisory only — no chip is played for you.</p></div>')
 
 
 def render_dashboard_html(d, headlines: list[Headline] | None = None,
@@ -1091,7 +1230,7 @@ def render_dashboard_html(d, headlines: list[Headline] | None = None,
         transfers = note + '<p class="hold">✓ No transfer needed — hold your team.</p>'
 
     options_html = render_transfer_options(d)
-    wildcard_html = render_wildcard(d)
+    wildcard_html = render_freehit(d) + render_wildcard(d)
     histrows = "".join(
         f'<tr><td class="n">{h.gw}</td><td class="n">{h.points}</td>'
         f'<td>{_esc(h.captain)}</td><td class="n">{h.bench_points}</td>'

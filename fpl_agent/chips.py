@@ -8,21 +8,34 @@ calendar alone:
   Free Hit       best one-week squad for GW g (your budget, all squad rules)
                  minus your squad's best XI in g — it reverts afterwards, so
                  only that week counts. Blanks/doubles show up on their own.
-  Wildcard       best squad for g..g+4 minus your squad over the same weeks.
+  Wildcard       best squad for g..g+4, credited with what it gains over your
+                 squad in EVERY week from g to a common end (the last scanned
+                 week + 4). It is a permanent change, so a later week must pay
+                 for the weeks spent with the weaker squad; scoring each week
+                 on its own 5-week window made GW19 look as good as GW16.
   Bench Boost    your bench's projected points in g.
   Triple Captain your best MID/FWD captain's projected points in g (the 3rd ×).
 
 All XIs include the captain (MID/FWD, the user's rule) and use the best legal
-formation that week. Only one chip may be played per gameweek, so weeks are
-assigned greedily by value. Values assume your current 15 with no other
-transfers. Advisory only: nothing here plays a chip.
+formation that week. Only one chip may be played per gameweek, so the weeks are
+chosen together to maximise the total gained (``_assign``).
+
+An unplayed chip is worth nothing once its half ends. When the scan reaches
+that expiry (``ChipPlan.closing``) every week it can still be played has been
+valued, so the plan is a decision: each chip gets a week and is never left on
+"hold" (``ChipPlan.action``). Before that, a week is only called when it
+stands out, because better weeks may lie beyond the scan.
+
+Values assume your current 15 with no other transfers. Advisory only: nothing
+here plays a chip.
 """
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from itertools import product
 
-from .model import CAPTAIN_POSITIONS, Player
+from .model import CAPTAIN_POSITIONS, Player, pick_captain
 from .optimizer import DEFAULT_FORMATION, optimize_ilp
 
 CHIPS = ("freehit", "wildcard", "bboost", "3xc")
@@ -47,6 +60,26 @@ _FORMATIONS = [(d, m, 10 - d - m) for d in range(3, 6) for m in range(2, 6)
 
 
 @dataclass
+class FreeHitDraft:
+    """The one-week squad behind the Free Hit's value: what to actually pick
+    if the chip is played in ``gw``."""
+    gw: int
+    squad: list[Player]
+    xi: list[Player]
+    bench: list[Player]
+    captain: Player | None
+    vice: Player | None
+    cost: int                    # tenths spent
+    budget: int                  # tenths available (sell value + bank)
+    xi_points: float             # the XI's points that week, captain doubled
+    current_xi_points: float     # same for the squad you own
+
+    @property
+    def gain(self) -> float:
+        return self.xi_points - self.current_xi_points
+
+
+@dataclass
 class ChipPlan:
     chip: str
     available: bool
@@ -60,10 +93,57 @@ class ChipPlan:
     rivals_used: int | None = None      # Varsical rivals who played it this half
     rivals_total: int | None = None
     start_gw: int = 0                   # the upcoming GW the scan starts from
+    # True when the scan reaches the chip's expiry: every week it can still be
+    # played is in ``values``, so the plan is a decision rather than a forecast.
+    closing: bool = False
+    spare_weeks: int | None = None      # gameweeks left minus chips left (closing)
+    # Wildcard only: gain per gameweek if played in a given week, and the last
+    # gameweek that gain is counted to (the same for every candidate week).
+    weekly: dict[int, dict[int, float]] = field(default_factory=dict)
+    credit_end: int | None = None
+    # Free Hit only: the squad to pick, built when it is this gameweek's chip.
+    draft: FreeHitDraft | None = None
 
     @property
     def label(self) -> str:
         return LABEL[self.chip]
+
+    @property
+    def action(self) -> str | None:
+        """What to do with the chip now:
+        'play'   play it this gameweek;
+        'either' this week or a near-equal later one — a spare week remains;
+        'wait'   a later week is planned for it;
+        'hold'   no week stands out and its expiry is beyond the scan;
+        'lost'   more chips than gameweeks left: no week for this one.
+        None when it isn't available or couldn't be valued."""
+        if not self.available or not self.values:
+            return None
+        if self.planned_gw is None:
+            return "lost" if self.closing else "hold"
+        if self.planned_gw != self.start_gw:
+            return "wait" if (self.clear or self.closing) else "hold"
+        if self.clear and self.best_gw == self.start_gw:
+            return "play"
+        if not self.closing:
+            return "hold"
+        # Closing, and this is its week. A wildcard only loses by waiting; any
+        # other chip can still swap to a near-equal week if one is spare.
+        if self.chip == "wildcard" or (self.spare_weeks or 0) <= 0:
+            return "play"
+        return "either"
+
+    def alt_gw(self, taken: set[int] | frozenset = frozenset()) -> int | None:
+        """The best week other than the planned one (and not in ``taken``)."""
+        return max((g for g in self.values
+                    if g != self.planned_gw and g not in taken),
+                   key=self.values.get, default=None)
+
+    @property
+    def delay_cost(self) -> float | None:
+        """Points lost by playing it one gameweek after the upcoming one."""
+        now, nxt = self.values.get(self.start_gw), self.values.get(self.start_gw + 1)
+        return None if now is None or nxt is None else now - nxt
 
     @property
     def best_value(self) -> float:
@@ -118,16 +198,47 @@ def _value_freehit(current, players, gw, budget) -> float | None:
     return best_xi(res[0], pts)[1] - best_xi(current, pts)[1]
 
 
-def _value_wildcard(current, players, gw, budget, must_include, horizon_end) -> float | None:
-    window = [g for g in range(gw, gw + WILDCARD_WINDOW) if g <= horizon_end]
-    per_gw = {g: _pts(players, g) for g in window}
+def freehit_draft(current: list[Player], players: list[Player], gw: int,
+                  budget: int) -> FreeHitDraft | None:
+    """The squad ``_value_freehit`` scores: the best legal 15 for ``gw`` alone,
+    with its best XI, bench order and armband. None if the optimiser fails."""
+    pts = _pts(players, gw)
+    res = optimize_ilp(players, None, None, points=pts, budget=budget)
+    if res is None:
+        return None
+    squad = res[0]
+    xi, total = best_xi(squad, pts)
+    ids = {p.id for p in xi}
+    rest = [p for p in squad if p.id not in ids]
+    bench = ([p for p in rest if p.pos == 1]
+             + sorted((p for p in rest if p.pos != 1),
+                      key=lambda p: pts.get(p.id, 0.0), reverse=True))
+    captain, vice = pick_captain(xi)
+    order = {1: 0, 2: 1, 3: 2, 4: 3}
+    return FreeHitDraft(
+        gw=gw, squad=squad,
+        xi=sorted(xi, key=lambda p: (order[p.pos], -pts.get(p.id, 0.0))),
+        bench=bench, captain=captain, vice=vice,
+        cost=sum(p.cost for p in squad), budget=budget,
+        xi_points=round(total, 1),
+        current_xi_points=round(best_xi(current, pts)[1], 1))
+
+
+def _value_wildcard(current, players, gw, budget, must_include,
+                    credit_end) -> dict[int, float] | None:
+    """Gain per gameweek, gw..credit_end, from playing the wildcard in ``gw``:
+    the best squad for gw..gw+WILDCARD_WINDOW-1, compared with the current one
+    in every week it would then be in place."""
+    credit = list(range(gw, credit_end + 1))
+    window = credit[:WILDCARD_WINDOW]
+    per_gw = {g: _pts(players, g) for g in credit}
     total = {p.id: sum(per_gw[g][p.id] for g in window) for p in players}
     res = optimize_ilp(players, DEFAULT_FORMATION, must_include, points=total,
                        budget=budget)
     if res is None:
         return None
-    return sum(best_xi(res[0], per_gw[g])[1] - best_xi(current, per_gw[g])[1]
-               for g in window)
+    return {g: best_xi(res[0], per_gw[g])[1] - best_xi(current, per_gw[g])[1]
+            for g in credit}
 
 
 def _value_bboost(current, gw) -> float:
@@ -155,6 +266,9 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     last = min(upcoming_gw + SCAN_GWS - 1, half_end)
     scan = list(range(upcoming_gw, last + 1))
     horizon_end = max((g for p in current for g in p.gw_proj), default=last)
+    # Every wildcard week is credited up to the same gameweek, far enough out
+    # that the last scanned week still gets its full window.
+    credit_end = max(last, min(horizon_end, last + WILDCARD_WINDOW - 1))
 
     plans: list[ChipPlan] = []
     for chip in CHIPS:
@@ -162,7 +276,8 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
         plan = ChipPlan(chip=chip, available=chip_open(upcoming_gw, used),
                         used=used, expires_gw=half_end,
                         rivals_used=(rival_chips or {}).get(chip),
-                        rivals_total=n_rivals, start_gw=upcoming_gw)
+                        rivals_total=n_rivals, start_gw=upcoming_gw,
+                        closing=last == half_end)
         if plan.available:
             # An activated chip is locked to the upcoming GW.
             weeks = [upcoming_gw] if upcoming_gw in used else scan
@@ -172,7 +287,7 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
                     return _value_freehit(current, players, gw, budget)
                 if chip == "wildcard":
                     return _value_wildcard(current, players, gw, budget,
-                                           must_include, horizon_end)
+                                           must_include, credit_end)
                 if chip == "bboost":
                     return _value_bboost(current, gw)
                 return _value_tc(current, gw)
@@ -180,8 +295,13 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
             # as a subprocess, so threads overlap them.
             with ThreadPoolExecutor(max_workers=SOLVE_WORKERS) as pool:
                 for gw, v in zip(weeks, pool.map(value, weeks)):
-                    if v is not None:
-                        plan.values[gw] = round(v, 1)
+                    if v is None:
+                        continue
+                    if chip == "wildcard":
+                        plan.weekly[gw] = v
+                        plan.credit_end = credit_end
+                        v = sum(v.values())
+                    plan.values[gw] = round(v, 1)
             ranked = sorted(plan.values, key=plan.values.get, reverse=True)
             if ranked:
                 plan.best_gw = ranked[0]
@@ -191,17 +311,57 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
                 plan.clear = top - second >= max(CLEAR_MARGIN, CLEAR_FRACTION * abs(top))
         plans.append(plan)
 
-    # One chip per gameweek: hand out weeks by value, biggest first.
-    taken: set[int] = set()
-    cands = sorted(((v, p.chip, gw) for p in plans for gw, v in p.values.items()),
-                   reverse=True)
-    by_chip = {p.chip: p for p in plans}
-    for v, chip, gw in cands:
-        plan = by_chip[chip]
-        if plan.planned_gw is None and gw not in taken:
-            plan.planned_gw = gw
-            taken.add(gw)
+    live = [p for p in plans if p.available and p.values]
+    for chip, gw in _assign(live, prefer_early=last == half_end).items():
+        next(p for p in live if p.chip == chip).planned_gw = gw
+    if last == half_end:
+        for p in live:
+            p.spare_weeks = len(scan) - len(live)
+    # The Free Hit squad itself, when this is (or may be) its gameweek: a chip
+    # recommendation is no use without the team to enter.
+    fh = next((p for p in live if p.chip == "freehit"), None)
+    if fh and (fh.planned_gw == upcoming_gw or upcoming_gw in fh.used):
+        fh.draft = freehit_draft(current, players, upcoming_gw, budget)
     return plans
+
+
+def _assign(plans: list[ChipPlan], prefer_early: bool = False) -> dict[str, int]:
+    """A gameweek for each chip, at most one chip per gameweek, maximising the
+    total points gained. A chip is left out only when no week remains for it
+    (or every week would lose points). A Free Hit played after the Wildcard
+    replaces the wildcarded squad for that week, so that week's wildcard gain
+    is not counted twice.
+
+    ``prefer_early`` (the chips are near expiry): schedules whose totals are
+    within the "clear" margin of the best are treated as level — the
+    projections cannot separate them — and the tie goes to the one that plays
+    every chip, plays the Wildcard soonest (its gain is the only one that
+    keeps paying), and otherwise uses the earlier weeks, so nothing is left to
+    the last gameweek without a reason. Otherwise the highest total wins and
+    only exact ties go to the earlier weeks."""
+    by_chip = {p.chip: p for p in plans}
+    names = list(by_chip)
+    scored: list[tuple[float, dict[str, int]]] = []
+    for combo in product(*[[None, *by_chip[c].values] for c in names]):
+        weeks = [g for g in combo if g is not None]
+        if len(weeks) != len(set(weeks)):
+            continue
+        pick = {c: g for c, g in zip(names, combo) if g is not None}
+        total = sum(by_chip[c].values[g] for c, g in pick.items())
+        wc, fh = pick.get("wildcard"), pick.get("freehit")
+        if wc is not None and fh is not None and fh > wc:
+            total -= by_chip["wildcard"].weekly.get(wc, {}).get(fh, 0.0)
+        scored.append((round(total, 6), pick))
+    if not scored:
+        return {}
+    top = max(t for t, _ in scored)
+    if not prefer_early:
+        return max(scored, key=lambda tp: (tp[0], len(tp[1]),
+                                           -sum(tp[1].values())))[1]
+    level = [tp for tp in scored
+             if tp[0] >= top - max(CLEAR_MARGIN, CLEAR_FRACTION * abs(top))]
+    return max(level, key=lambda tp: (len(tp[1]), -tp[1].get("wildcard", 99),
+                                      -sum(tp[1].values()), tp[0]))[1]
 
 
 def rival_chip_counts(league, exclude_entry: int, upcoming_gw: int) -> tuple[dict[str, int], int]:

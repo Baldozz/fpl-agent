@@ -290,8 +290,18 @@ def whatsapp_summary(d: Digest) -> str:
             " + ".join(f"{m.out.name}→{m.in_.name}" for m in o.moves)
             + f" (+{o.net:.1f}{', -%d hit' % o.hit if o.hit else ''})" for o in alts))
     for c in d.chip_plan:
-        if c.available and c.planned_gw == d.upcoming_gw and c.clear:
-            parts.append(f"🃏 {c.label}: this GW is its best week (+{c.best_value:.0f})")
+        act = c.action
+        if act == "play":
+            parts.append(f"🃏 Play {c.label} this GW "
+                         f"(+{c.values.get(d.upcoming_gw, 0):.0f})")
+        elif act == "either":
+            parts.append(f"🃏 {c.label}: play this GW or soon — "
+                         f"expires after GW{c.expires_gw}")
+        elif act == "wait" and c.closing:
+            parts.append(f"🃏 {c.label}: planned GW{c.planned_gw} "
+                         f"(expires after GW{c.expires_gw})")
+        elif act == "lost":
+            parts.append(f"⚠️ {c.label}: no GW left, expires after GW{c.expires_gw}")
         elif c.available and c.gws_left is not None \
                 and c.gws_left <= chips_mod.EXPIRY_WARN_GWS:
             parts.append(f"⏳ {c.label} expires after GW{c.expires_gw}")
