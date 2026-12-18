@@ -1051,8 +1051,7 @@ _CHIP_HOW = {
 
 def _chip_verdict(c, upcoming_gw: int, plans=()) -> str:
     txt = _chip_advice(c, upcoming_gw, plans)
-    if c.available and (c.action in ("play", "either")
-                        or (c.used and upcoming_gw in c.used)):
+    if c.action in ("play", "either"):
         txt += f'<br><span class="how">How: {_CHIP_HOW[c.chip]}</span>'
     elif c.action == "wait" and c.chip == "freehit":
         txt += " The squad to pick will be listed on this page that week."
@@ -1066,8 +1065,16 @@ def _chip_advice(c, upcoming_gw: int, plans=()) -> str:
         when = ", GW".join(map(str, c.used)) or "?"
         back = " — a new one from GW20" if upcoming_gw <= 19 else ""
         return f"Played (GW{when}){back}."
+    if c.action == "active":
+        more = {"wildcard": " Transfers are free until the deadline; the "
+                            "Wildcard draft below lists any change still "
+                            "worth making.",
+                "freehit": " Pick the Free Hit squad listed below; your own "
+                           "15 come back next gameweek."}.get(c.chip, "")
+        return (f"<b>Active for GW{upcoming_gw}</b> — no other chip can be "
+                f"played this gameweek.{more}")
     if c.used and upcoming_gw in c.used:
-        return f"<b>Active for GW{upcoming_gw}</b> (+{c.values.get(upcoming_gw, 0):.1f})."
+        return f"<b>Active for GW{upcoming_gw}</b>."
     if c.best_gw is None:
         return "Couldn't value it this build."
 
@@ -1099,10 +1106,12 @@ def _chip_advice(c, upcoming_gw: int, plans=()) -> str:
                 f"GW{c.expires_gw} — don't let it lapse.")
     if act == "wait":
         txt = f"<b>Play it in {wk(c.planned_gw)}</b>{through}."
-        if c.chip == "freehit" and wc and wc.planned_gw < c.planned_gw:
-            # After the wildcard the squad is already better that week.
-            net = c.values[c.planned_gw] - wc.weekly.get(
-                wc.planned_gw, {}).get(c.planned_gw, 0.0)
+        wc_gain = (wc.weekly.get(wc.planned_gw, {}).get(c.planned_gw, 0.0)
+                   if wc and wc.planned_gw < c.planned_gw else 0.0)
+        if c.chip == "freehit" and wc_gain > 0.5:
+            # A wildcard still to be entered will have improved the squad by
+            # then, so the Free Hit adds less than its value against today's.
+            net = c.values[c.planned_gw] - wc_gain
             txt += (f" That is against today's squad; on top of the "
                     f"wildcarded one it adds about +{max(net, 0):.0f}.")
         elif c.planned_gw != c.best_gw and c.best_gw in taken:
@@ -1135,7 +1144,8 @@ def render_chip_calendar(d) -> str:
     rows, verdicts = [], []
     for c in plans:
         extra = []
-        if c.available and c.gws_left is not None and c.gws_left <= 4:
+        if c.available and c.action != "active" \
+                and c.gws_left is not None and c.gws_left <= 4:
             extra.append(f"⏳ expires after GW{c.expires_gw} — {c.gws_left} GW(s) left")
         if c.rivals_total:
             extra.append(f"{c.rivals_used}/{c.rivals_total} Varsical rivals have played it")
@@ -1149,6 +1159,10 @@ def render_chip_calendar(d) -> str:
         for g in gws:
             if g not in c.values:
                 cells.append('<td class="na">—</td>')
+                continue
+            if c.action == "active":
+                # Its "gain" stops meaning anything once the squad is entered.
+                cells.append('<td class="pl" title="Active this gameweek">★</td>')
                 continue
             v = c.values[g]
             pl = " pl" if g == c.planned_gw else ""

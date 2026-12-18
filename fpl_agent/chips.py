@@ -115,8 +115,11 @@ class ChipPlan:
         'either' this week or a near-equal later one — a spare week remains;
         'wait'   a later week is planned for it;
         'hold'   no week stands out and its expiry is beyond the scan;
-        'lost'   more chips than gameweeks left: no week for this one.
+        'lost'   more chips than gameweeks left: no week for this one;
+        'active' already activated for the upcoming gameweek.
         None when it isn't available or couldn't be valued."""
+        if self.available and self.start_gw in self.used:
+            return "active"
         if not self.available or not self.values:
             return None
         if self.planned_gw is None:
@@ -278,6 +281,10 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     # that the last scanned week still gets its full window.
     credit_end = max(last, min(horizon_end, last + WILDCARD_WINDOW - 1))
 
+    # A chip already activated for the upcoming gameweek owns that week: FPL
+    # allows one chip per gameweek, so no other chip can be played in it.
+    active = next((c for c in CHIPS if upcoming_gw in chips_used.get(c, [])), None)
+
     plans: list[ChipPlan] = []
     for chip in CHIPS:
         used = sorted(chips_used.get(chip, []))
@@ -287,8 +294,10 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
                         rivals_total=n_rivals, start_gw=upcoming_gw,
                         closing=last == half_end)
         if plan.available:
-            # An activated chip is locked to the upcoming GW.
-            weeks = [upcoming_gw] if upcoming_gw in used else scan
+            # An activated chip is locked to the upcoming GW, and the others
+            # are locked out of it.
+            weeks = ([upcoming_gw] if chip == active
+                     else scan[1:] if active else scan)
 
             def value(gw, chip=chip):
                 if chip == "freehit":
@@ -319,9 +328,15 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
                 plan.clear = top - second >= max(CLEAR_MARGIN, CLEAR_FRACTION * abs(top))
         plans.append(plan)
 
-    live = [p for p in plans if p.available and p.values]
-    for chip, gw in _assign(live, prefer_early=last == half_end).items():
-        next(p for p in live if p.chip == chip).planned_gw = gw
+    live = [p for p in plans if p.available and (p.values or p.chip == active)]
+    for p in live:
+        if p.chip == active:
+            # Its week is settled whatever it is now "worth": once the new
+            # squad is entered the gain over it is zero or negative.
+            p.planned_gw = upcoming_gw
+    free = [p for p in live if p.chip != active and p.values]
+    for chip, gw in _assign(free, prefer_early=last == half_end).items():
+        next(p for p in free if p.chip == chip).planned_gw = gw
     if last == half_end:
         for p in live:
             p.spare_weeks = len(scan) - len(live)

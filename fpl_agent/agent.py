@@ -291,6 +291,8 @@ def whatsapp_summary(d: Digest) -> str:
             + f" (+{o.net:.1f}{', -%d hit' % o.hit if o.hit else ''})" for o in alts))
     for c in d.chip_plan:
         act = c.action
+        if act == "active":
+            continue                     # reported below (wildcard) or obvious
         if act == "play":
             parts.append(f"🃏 Play {c.label} this GW "
                          f"(+{c.values.get(d.upcoming_gw, 0):.0f})")
