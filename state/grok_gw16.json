@@ -1,130 +1,82 @@
 {
  "gw": 16,
- "fetched": 1797501287.289453,
+ "fetched": 1797574206.376291,
  "signals": {
-  "Saka": {
-   "start_prob": 0.3,
-   "reason": "Injury doubt (recent Arsenal team news)",
-   "source": "grok/x"
-  },
-  "Gyokeres": {
-   "start_prob": 0.8,
-   "reason": "Newly nailed-on starter (ARS v MU, high xG fixture)",
-   "source": "grok/x"
-  },
-  "Odegaard": {
-   "start_prob": 0.9,
-   "reason": "Nailed starter (ARS home v Man Utd)",
-   "source": "grok/x"
-  },
-  "Haaland": {
-   "start_prob": 0.97,
-   "reason": "Nailed (MCI v Hull, 97% start per model)",
-   "source": "grok/x"
-  },
-  "Jackson": {
-   "start_prob": 0.85,
-   "reason": "Rising form, likely starter (AVL attack)",
-   "source": "grok/x"
-  },
-  "Evanilson": {
-   "start_prob": 1.0,
-   "reason": "Nailed starter (BOU v Coventry)",
-   "source": "grok/x"
-  },
-  "Gross": {
-   "start_prob": 0.9,
-   "reason": "Nailed but 4 yellows risk (BHA v Ipswich)",
-   "source": "grok/x"
-  },
-  "Verbruggen": {
-   "start_prob": 0.99,
-   "reason": "Nailed (BHA best keeper projection)",
-   "source": "grok/x"
-  },
-  "De Cuyper": {
-   "start_prob": 0.9,
-   "reason": "Nailed high xPts (BHA def)",
-   "source": "grok/x"
-  },
-  "Silva": {
-   "start_prob": 0.986,
-   "reason": "Nailed (BOU def, 98.6% start)",
-   "source": "grok/x"
-  },
-  "Muniz": {
-   "start_prob": 0.91,
-   "reason": "Nailed value (FUL v Leeds)",
-   "source": "grok/x"
-  },
   "Calvert-Lewin": {
-   "start_prob": 0.95,
-   "reason": "Likely starter (LEE v Fulham)",
+   "start_prob": 0.75,
+   "reason": "minor knock from clash, Farke says nothing major",
    "source": "grok/x"
   },
-  "Lewis-Potter": {
-   "start_prob": 0.8,
-   "reason": "Rotation risk but high rating (BRE)",
-   "source": "grok/x"
-  },
-  "Wirtz": {
-   "start_prob": 0.85,
-   "reason": "Likely starter (LIV v Spurs)",
-   "source": "grok/x"
-  },
-  "Szoboszlai": {
-   "start_prob": 0.9,
-   "reason": "Talisman, nailed (LIV)",
+  "Joao Pedro": {
+   "start_prob": 0.75,
+   "reason": "back in training after absence, 3 good days",
    "source": "grok/x"
   },
   "McBurnie": {
    "start_prob": 0.0,
-   "reason": "Out 5 weeks (leg injury vs Spurs, Hull)",
+   "reason": "out 3-4 weeks post-injury",
    "source": "grok/x"
   },
-  "Gabriel": {
-   "start_prob": 0.9,
-   "reason": "Nailed defender (ARS)",
+  "Giles": {
+   "start_prob": 0.0,
+   "reason": "absent vs City",
+   "source": "grok/x"
+  },
+  "Elanga": {
+   "start_prob": 0.8,
+   "reason": "returned to training after illness, in squad",
    "source": "grok/x"
   },
   "Van Hecke": {
-   "start_prob": 0.82,
-   "reason": "High start prob but check Friday (BHA)",
+   "start_prob": 0.5,
+   "reason": "injury concern flagged in FPL analysis",
+   "source": "grok/x"
+  },
+  "Zubimendi": {
+   "start_prob": 0.6,
+   "reason": "possible return vs United, was standby last game",
+   "source": "grok/x"
+  },
+  "Livramento": {
+   "start_prob": 0.3,
+   "reason": "absent, Newcastle drop return hint",
+   "source": "grok/x"
+  },
+  "Robertson": {
+   "start_prob": 1.0,
+   "reason": "nailed at Spurs after move from Liverpool",
+   "source": "grok/x"
+  },
+  "Haaland": {
+   "start_prob": 1.0,
+   "reason": "nailed-on starter vs Hull",
    "source": "grok/x"
   }
  },
  "headlines": [
   {
-   "title": "Haaland 97% to start vs Hull",
-   "detail": "Top captain with City projected 2.71 goals."
+   "title": "Calvert-Lewin & Joao Pedro improve",
+   "detail": "Both now ~75% for GW16 after training; minor knocks not serious per managers"
   },
   {
-   "title": "McBurnie out 5 weeks (Hull)",
-   "detail": "Leg injury vs Spurs rules him out for 8 games."
+   "title": "McBurnie ruled out 3-4 weeks",
+   "detail": "Sheffield Utd striker misses multiple gameweeks"
   },
   {
-   "title": "Gross on 4 yellows (Brighton)",
-   "detail": "Risks ban for GW17 if booked vs Ipswich."
+   "title": "Newcastle without Livramento",
+   "detail": "\u00a318m signing absent; return timeline unclear"
   },
   {
-   "title": "Gyokeres to start for Arsenal?",
-   "detail": "Check latest team news vs Man Utd."
+   "title": "Elanga back in Forest squad",
+   "detail": "Recovered from illness ahead of GW16"
   },
   {
-   "title": "Evanilson nailed for Bournemouth",
-   "detail": "Faces weak Coventry side at home."
+   "title": "Van Hecke a concern for Brighton",
+   "detail": "Injury risk impacts defensive FPL options"
   },
   {
-   "title": "Jackson rising in Villa attack",
-   "detail": "Up 17 places in season ratings."
-  },
-  {
-   "title": "Verbruggen best keeper pick",
-   "detail": "99% start, strong CS odds vs Ipswich."
-  },
-  {
-   "title": "Muniz value at Fulham",
-   "detail": "91% start, projects well over next 5 GWs."
+   "title": "Robertson starts new chapter at Spurs",
+   "detail": "Ex-Liverpool full-back faces former club this weekend"
   }
  ]
 }
