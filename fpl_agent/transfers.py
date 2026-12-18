@@ -326,12 +326,12 @@ def _xi_points(squad: list[Player], formation: tuple[int, int, int]) -> float:
     return round(tot, 1)
 
 
-def _spend_up(pool, formation, must_include, pts, budget, squad, xi):
+def _spend_up(pool, formation, must_include, pts, budget, costs, squad, xi):
     """Second pass of the wildcard draft: put cash the first solve left unspent
     to work — pricier starters where the XI's projection barely moves, and a
     better bench with what the XI could not use. See ``SPEND_STEPS``."""
     from .optimizer import MAX_BENCH_COST, optimize_ilp
-    left = budget - sum(p.cost for p in squad)
+    left = budget - sum(costs.get(p.id, p.cost) for p in squad)
     if left <= LEFTOVER_OK:
         return squad, xi
     floor = sum(pts[p.id] for p in xi) * (1 - SPEND_TOLERANCE)
@@ -341,7 +341,7 @@ def _spend_up(pool, formation, must_include, pts, budget, squad, xi):
         res = optimize_ilp(pool, formation, must_include, points=pts,
                            budget=budget, min_cost=budget - k,
                            bench_cap=MAX_BENCH_COST + left,
-                           bench_pts_weight=BENCH_PTS_WEIGHT)
+                           bench_pts_weight=BENCH_PTS_WEIGHT, costs=costs)
         if res is not None and sum(pts[p.id] for p in res[1]) >= floor:
             return res
     return squad, xi
@@ -362,19 +362,23 @@ def wildcard_draft(current: list[Player], players: list[Player], bank: int,
     selling = selling or {}
     must_include = must_include or set()
     budget = bank + sum(selling.get(p.id, p.cost) for p in current)
+    # The budget credits owned players at their selling price, so keeping one
+    # must be charged at that price as well.
+    costs = {p.id: selling.get(p.id, p.cost) for p in current}
     pts = {p.id: p.horizon_proj for p in players}
     pool = [p for p in players if fit_to_buy(p) or p.id in must_include]
-    res = optimize_ilp(pool, formation, must_include, points=pts, budget=budget)
+    res = optimize_ilp(pool, formation, must_include, points=pts, budget=budget,
+                       costs=costs)
     if res is None:
         return None
-    squad, xi = _spend_up(pool, formation, must_include, pts, budget, *res)
+    squad, xi = _spend_up(pool, formation, must_include, pts, budget, costs, *res)
     cur_ids, new_ids = {p.id for p in current}, {p.id for p in squad}
     order = {1: 0, 2: 1, 3: 2, 4: 3}
     xi_sorted = sorted(xi, key=lambda p: (order[p.pos], -p.horizon_proj))
     captain = pick_captain(xi)[0]
     return WildcardDraft(
         squad=squad, xi=xi_sorted, bench=_order_bench(squad, xi), captain=captain,
-        budget=budget, cost=sum(p.cost for p in squad),
+        budget=budget, cost=sum(costs.get(p.id, p.cost) for p in squad),
         xi_points=_xi_points(squad, formation),
         current_xi_points=_xi_points(current, formation),
         outs=sorted((p for p in current if p.id not in new_ids),

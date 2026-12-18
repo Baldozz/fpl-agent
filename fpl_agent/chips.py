@@ -190,20 +190,23 @@ def _pts(players: list[Player], gw: int) -> dict[int, float]:
     return {p.id: p.gw_proj.get(gw, 0.0) for p in players}
 
 
-def _value_freehit(current, players, gw, budget) -> float | None:
+def _value_freehit(current, players, gw, budget, costs=None) -> float | None:
     pts = _pts(players, gw)
-    res = optimize_ilp(players, None, None, points=pts, budget=budget)
+    res = optimize_ilp(players, None, None, points=pts, budget=budget,
+                       costs=costs)
     if res is None:
         return None
     return best_xi(res[0], pts)[1] - best_xi(current, pts)[1]
 
 
 def freehit_draft(current: list[Player], players: list[Player], gw: int,
-                  budget: int) -> FreeHitDraft | None:
+                  budget: int, costs: dict[int, int] | None = None
+                  ) -> FreeHitDraft | None:
     """The squad ``_value_freehit`` scores: the best legal 15 for ``gw`` alone,
     with its best XI, bench order and armband. None if the optimiser fails."""
     pts = _pts(players, gw)
-    res = optimize_ilp(players, None, None, points=pts, budget=budget)
+    res = optimize_ilp(players, None, None, points=pts, budget=budget,
+                       costs=costs)
     if res is None:
         return None
     squad = res[0]
@@ -219,13 +222,13 @@ def freehit_draft(current: list[Player], players: list[Player], gw: int,
         gw=gw, squad=squad,
         xi=sorted(xi, key=lambda p: (order[p.pos], -pts.get(p.id, 0.0))),
         bench=bench, captain=captain, vice=vice,
-        cost=sum(p.cost for p in squad), budget=budget,
+        cost=sum((costs or {}).get(p.id, p.cost) for p in squad), budget=budget,
         xi_points=round(total, 1),
         current_xi_points=round(best_xi(current, pts)[1], 1))
 
 
 def _value_wildcard(current, players, gw, budget, must_include,
-                    credit_end) -> dict[int, float] | None:
+                    credit_end, costs=None) -> dict[int, float] | None:
     """Gain per gameweek, gw..credit_end, from playing the wildcard in ``gw``:
     the best squad for gw..gw+WILDCARD_WINDOW-1, compared with the current one
     in every week it would then be in place."""
@@ -234,7 +237,7 @@ def _value_wildcard(current, players, gw, budget, must_include,
     per_gw = {g: _pts(players, g) for g in credit}
     total = {p.id: sum(per_gw[g][p.id] for g in window) for p in players}
     res = optimize_ilp(players, DEFAULT_FORMATION, must_include, points=total,
-                       budget=budget)
+                       budget=budget, costs=costs)
     if res is None:
         return None
     return {g: best_xi(res[0], per_gw[g])[1] - best_xi(current, per_gw[g])[1]
@@ -262,6 +265,8 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     """Per-chip value by gameweek, best week, and a one-chip-per-week plan."""
     selling = selling or {}
     budget = bank + sum(selling.get(p.id, p.cost) for p in current)
+    # Owned players are charged at the selling price the budget credits them at.
+    costs = {p.id: selling.get(p.id, p.cost) for p in current}
     # Squads built from scratch never buy a flagged player (model.fit_to_buy).
     players = [p for p in players
                if fit_to_buy(p) or p.id in (must_include or set())]
@@ -287,10 +292,10 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
 
             def value(gw, chip=chip):
                 if chip == "freehit":
-                    return _value_freehit(current, players, gw, budget)
+                    return _value_freehit(current, players, gw, budget, costs)
                 if chip == "wildcard":
                     return _value_wildcard(current, players, gw, budget,
-                                           must_include, credit_end)
+                                           must_include, credit_end, costs)
                 if chip == "bboost":
                     return _value_bboost(current, gw)
                 return _value_tc(current, gw)
@@ -324,7 +329,7 @@ def chip_calendar(current: list[Player], players: list[Player], bank: int,
     # recommendation is no use without the team to enter.
     fh = next((p for p in live if p.chip == "freehit"), None)
     if fh and (fh.planned_gw == upcoming_gw or upcoming_gw in fh.used):
-        fh.draft = freehit_draft(current, players, upcoming_gw, budget)
+        fh.draft = freehit_draft(current, players, upcoming_gw, budget, costs)
     return plans
 
 
