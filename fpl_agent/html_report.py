@@ -575,6 +575,7 @@ th.chip-c{font-size:10px;letter-spacing:.04em}
   border-radius:6px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;
   background:rgba(242,169,0,.18);color:#8a6a00}
 .chipgw.live{background:var(--magenta);color:#fff}
+.chipgw.next{background:transparent;color:var(--green);outline:1.5px dashed var(--green);outline-offset:-1.5px}
 @media(max-width:560px){.chip-c{display:none}}
 
 /* Insight strip */
@@ -1388,6 +1389,11 @@ def _chip_cells(row, gw: int) -> str:
             continue
         out += ('<td class="chip-c">' + "".join(
             f'<span class="chipgw{" live" if g == gw else ""}">{g}</span>'
+            if g <= gw else
+            # Activated for a gameweek that hasn't started: only known for
+            # the user's own team (FPL publishes chips after the deadline).
+            f'<span class="chipgw next" title="Activated for GW{g} — public '
+            f'after the deadline">{g}</span>'
             for g in gws) + '</td>')
     return out
 
@@ -1469,7 +1475,9 @@ def render_league_html(league, full_document: bool = True,
       has the strongest team, independent of points banked.
       <b>WC/FH/BB/TC</b> show the gameweek each manager played their Wildcard,
       Free Hit, Bench Boost or Triple Captain (one of each per half-season);
-      a highlighted number means it's active THIS gameweek.
+      a highlighted number means it's active THIS gameweek, a dashed one is
+      activated for the NEXT gameweek (known for your own team only — FPL
+      publishes everyone else's chips after the deadline).
       <b>Tap any row</b> to see that manager's full squad.</p>
     <div class="card" style="overflow-x:auto;padding:6px 8px">
       <table class="ltable"><thead><tr><th class="n">#</th><th></th><th>Team / Manager</th>

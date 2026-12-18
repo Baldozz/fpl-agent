@@ -89,13 +89,16 @@ def _strategy_and_planned(boot, d, fixtures):
                 "is_captain": p.id == cap_id, "is_vice": p.id == vice_id,
                 "news": p.news, "chance": p.chance,
                 "on_bench": str(p.id) not in start_keys})
+        active = next((c.label for c in (d.chip_plan or [])
+                       if c.action == "active"), None)
         meta = {
             "manager": d.manager,
             "formation": formation_rec.formation if formation_rec else "",
             "xi_points": formation_rec.points if formation_rec else None,
             "stats": [("Formation", formation_rec.formation if formation_rec else "—"),
                       ("In the bank", f"£{d.bank/10:.1f}m"),
-                      ("Captain", d.captain.name if d.captain else "—")],
+                      ("Captain", d.captain.name if d.captain else "—")]
+                     + ([("Chip", f"{active} (active)")] if active else []),
             "note": ("Agent's projection-optimal XI (form × fixtures). Your actual "
                      "entered team becomes public after the deadline.")}
     except Exception as e:
@@ -158,6 +161,15 @@ def _run_site(args, boot, cur, nxt, gw, season_started) -> int:
         lg = league.League(league_id=league_id or 0, name="League", gw=current_gw)
     else:
         league.attach_power(lg, players)   # squad-strength rating per rival
+        # The public chip log only shows a chip after its deadline. For the
+        # user's own row we know more: a chip activated for the upcoming GW
+        # (authenticated my-team) or noted in overrides.json.
+        me = next((r for r in lg.rows if r.entry_id == team_id), None)
+        if me is not None:
+            from .overrides import load_chips_used
+            for src in (live.chips_played(gw), load_chips_used()):
+                for chip, gws_ in src.items():
+                    me.chips[chip] = sorted(set(me.chips.get(chip, [])) | set(gws_))
 
     headlines = (news.relevant_headlines(
         all_headlines, {p.name for p in d.current},
