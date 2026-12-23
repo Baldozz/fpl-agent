@@ -1,7 +1,7 @@
 {
  "team_id": 8799067,
- "current_gw": 15,
- "fetched_at": "2026-12-18T15:55:10+00:00",
+ "current_gw": 16,
+ "fetched_at": "2026-12-23T11:01:51+00:00",
  "picks": [
   {
    "element": 109,
@@ -24,20 +24,20 @@
    "selling_price": 80
   },
   {
-   "element": 368,
-   "selling_price": 69
+   "element": 453,
+   "selling_price": 66
   },
   {
    "element": 124,
-   "selling_price": 61
+   "selling_price": 62
   },
   {
    "element": 15,
-   "selling_price": 67
+   "selling_price": 68
   },
   {
    "element": 411,
-   "selling_price": 156
+   "selling_price": 157
   },
   {
    "element": 249,
@@ -68,9 +68,9 @@
   "cost": 4,
   "status": "cost",
   "limit": 3,
-  "made": 0,
-  "bank": 0,
-  "value": 994
+  "made": 1,
+  "bank": 3,
+  "value": 998
  },
  "chips": [
   {
@@ -82,19 +82,19 @@
   },
   {
    "name": "3xc",
-   "status_for_entry": "unavailable",
+   "status_for_entry": "available",
    "played_by_entry": []
   },
   {
    "name": "wildcard",
-   "status_for_entry": "active",
+   "status_for_entry": "played",
    "played_by_entry": [
     16
    ]
   },
   {
    "name": "freehit",
-   "status_for_entry": "unavailable",
+   "status_for_entry": "available",
    "played_by_entry": []
   }
  ]
