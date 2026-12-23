@@ -259,7 +259,16 @@ becomes undecryptable when those change — it then silently falls back to the
 one. PingOne rotates refresh tokens on every use and revokes the family if a
 consumed token is replayed, so exchanging it kills the live session for the MCP
 too. `live._encrypted_store_readable()` therefore gates our auth on the
-encrypted store decrypting; never exchange the legacy plaintext token. The `.mcp.json`
+encrypted store decrypting; never exchange the legacy plaintext token.
+On this Mac both inputs drifted by themselves (hostname came from the network,
+`uuid.getnode()` is a random MAC on the internal `anpi1` interface), losing the
+login repeatedly. Fix (2026-12-23): the HostName is pinned with `scutil`, and
+`fpl_agent/fpl_mcp_stable.patch()` replaces the key material with the hardware
+UUID (IOPlatformUUID) + user + home. Everything that reads or writes the store
+must go through it: `.mcp.json` runs `scripts/fpl_mcp_stable.py`, `live.py`
+calls `patch()`, and the login is saved with
+`python3 scripts/fpl_mcp_stable.py setup` — plain `fpl-mcp-config setup` writes
+a store nothing here can read. The `.mcp.json`
 `command` is an absolute Python path for this machine — not portable to CI (the
 GitHub Action never needs it; it uses the direct API only).
 

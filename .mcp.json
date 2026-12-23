@@ -2,7 +2,7 @@
   "mcpServers": {
     "fantasy-pl": {
       "command": "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
-      "args": ["-m", "fpl_mcp"]
+      "args": ["/Users/fabiobaldini/fpl-agent/scripts/fpl_mcp_stable.py"]
     }
   }
 }

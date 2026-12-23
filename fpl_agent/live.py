@@ -214,8 +214,9 @@ def _load_snapshot(team_id: int, current_gw: int) -> dict | None:
 def _encrypted_store_readable() -> bool:
     """True only if fpl_mcp's ENCRYPTED credential store decrypts.
 
-    Its key is derived from machine identifiers (MAC/hostname/user), so the
-    store can silently become unreadable when those change. fpl_mcp then falls
+    fpl_mcp derives its key from machine identifiers (MAC/hostname/user), so
+    the store kept becoming unreadable; ``fpl_mcp_stable.patch`` swaps in the
+    hardware UUID, and every reader/writer of the store must apply it. fpl_mcp then falls
     back to the plaintext ``~/.fpl-mcp/config.json`` token, which is typically a
     long-since-rotated one. PingOne rotates refresh tokens on every use and can
     revoke the whole token family if a consumed one is replayed — so never
@@ -224,6 +225,8 @@ def _encrypted_store_readable() -> bool:
     try:
         import logging
         from fpl_mcp.fpl.credential_manager import CredentialManager
+        from .fpl_mcp_stable import patch
+        patch()  # hardware-UUID key, same as the MCP server and setup CLI
         logging.getLogger("fpl_mcp").setLevel(logging.CRITICAL)
         cm = CredentialManager()
         cm._decrypt_data(cm._encrypted_file.read_bytes())
@@ -241,13 +244,15 @@ def fetch_my_team(team_id: int) -> dict | None:
     global LAST_MY_TEAM
     if not _encrypted_store_readable():
         print("[my-team] skipped: fpl_mcp's encrypted credentials can't be read "
-              "(re-run the MCP update_fpl_credentials/setup). Using last-deadline "
+              "(run: python3 scripts/fpl_mcp_stable.py setup). Using last-deadline "
               "picks — pending transfers won't show.")
         return None
     try:
         import asyncio
         import logging
         from fpl_mcp.fpl.auth_manager import FPLAuthManager
+        from .fpl_mcp_stable import patch
+        patch()
         logging.getLogger("fpl_mcp").setLevel(logging.ERROR)
         auth = FPLAuthManager()
         if not auth.team_id or int(auth.team_id) != int(team_id):
