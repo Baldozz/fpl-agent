@@ -380,8 +380,10 @@ def _assign(plans: list[ChipPlan], prefer_early: bool = False) -> dict[str, int]
     within the "clear" margin of the best are treated as level — the
     projections cannot separate them — and the tie goes to the one that plays
     every chip, plays the Wildcard soonest (its gain is the only one that
-    keeps paying), and otherwise uses the earlier weeks, so nothing is left to
-    the last gameweek without a reason. Otherwise the highest total wins and
+    keeps paying), then holds the Free Hit for its LATEST level week (user's
+    call, GW17 2026: a Free Hit kept back can still answer injuries and
+    rotation, and playing it early undoes that week's transfers), and
+    otherwise uses the earlier weeks. Otherwise the highest total wins and
     only exact ties go to the earlier weeks."""
     by_chip = {p.chip: p for p in plans}
     names = list(by_chip)
@@ -404,8 +406,9 @@ def _assign(plans: list[ChipPlan], prefer_early: bool = False) -> dict[str, int]
                                            -sum(tp[1].values())))[1]
     level = [tp for tp in scored
              if tp[0] >= top - max(CLEAR_MARGIN, CLEAR_FRACTION * abs(top))]
-    return max(level, key=lambda tp: (len(tp[1]), -tp[1].get("wildcard", 99),
-                                      -sum(tp[1].values()), tp[0]))[1]
+    return max(level, key=lambda tp: (
+        len(tp[1]), -tp[1].get("wildcard", 99), tp[1].get("freehit", 0),
+        -sum(g for c, g in tp[1].items() if c != "freehit"), tp[0]))[1]
 
 
 def rival_chip_counts(league, exclude_entry: int, upcoming_gw: int) -> tuple[dict[str, int], int]:
