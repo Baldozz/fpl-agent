@@ -194,14 +194,35 @@ def _extract_message(data: dict) -> str:
     return "\n".join(parts)
 
 
-def _extract_json(text: str):
-    fence = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
-    if fence:
-        text = fence.group(1)
-    m = re.search(r"[\{\[].*[\}\]]", text, re.DOTALL)
-    if not m:
-        raise ValueError("no JSON found in Grok response")
-    return json.loads(m.group(0))
+def _extract_json(text: str) -> dict:
+    """The first JSON object in ``text`` with a "players" or "headlines" key.
+    Decodes from each '{' with ``raw_decode``, which stops at the end of that
+    object: the old greedy first-brace-to-last-bracket grab failed ("Extra
+    data") whenever text after the JSON held a bracket, e.g. citations like
+    [1] (GW17 2026, a paid call wasted)."""
+    fences = re.findall(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
+    dec = json.JSONDecoder()
+    for chunk in [*fences, text]:
+        for m in re.finditer(r"\{", chunk):
+            try:
+                obj, _ = dec.raw_decode(chunk, m.start())
+            except ValueError:
+                continue
+            if isinstance(obj, dict) and ("players" in obj or "headlines" in obj):
+                return obj
+    raise ValueError("no JSON object with players/headlines in Grok response")
+
+
+# Last reply that failed to parse (gitignored), so a paid failure can be read.
+_UNPARSED = os.path.join(_ROOT, "data", "grok_last_unparsed.json")
+
+
+def _save_unparsed(raw: str, err: str) -> None:
+    try:
+        with open(_UNPARSED, "w") as f:
+            json.dump({"error": err, "raw": raw}, f, indent=1)
+    except OSError:
+        pass
 
 
 def _parse_prob(v) -> float | None:
@@ -410,10 +431,13 @@ def _analyse(team_names: list[str], gw: int, deadline: str | None = None,
     headlines: [{"title", "detail"}]
     Returns ({}, []) on any failure.
     """
+    raw = ""
     try:
         raw = _call(_prompt(team_names, gw, deadline, roster), gw=gw)
         obj = _extract_json(raw)
     except (GrokUnavailable, ValueError, KeyError) as e:
+        if raw:
+            _save_unparsed(raw, str(e))
         print(f"[grok] unavailable, falling back to overrides + RSS: {e}")
         _note_failure(str(e))
         return {}, []
