@@ -1,0 +1,152 @@
+{
+ "gw": 17,
+ "fetched": 1798129201.29915,
+ "signals": {
+  "Garner": {
+   "name": "Garner",
+   "start_prob": 0.0,
+   "reason": "Suspended after fifth booking vs Nottm Forest. Confirmed by Premier League, 24 Dec 2026. (post:3, post:11)",
+   "source": "grok/x",
+   "club": "EVE"
+  },
+  "Jo\u00e3o Pedro": {
+   "name": "Jo\u00e3o Pedro",
+   "start_prob": 0.7,
+   "reason": "Back in squad after injury; manager to decide Saturday if starts at Coventry. From GW17 presser summaries, 24 Dec. (post:13, post:14)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "Lindel\u00f6f": {
+   "name": "Lindel\u00f6f",
+   "start_prob": 0.0,
+   "reason": "Nearing return from injury but Boxing Day vs Leeds comes too soon. Villa injury update, 24 Dec. (post:10, post:15, post:16)",
+   "source": "grok/x",
+   "club": "AVL"
+  },
+  "Gomes": {
+   "name": "Gomes",
+   "start_prob": 0.0,
+   "reason": "Suspended after fifth yellow card. Confirmed in Aston Villa injury update, 24 Dec. (post:15, post:16)",
+   "source": "grok/x",
+   "club": "AVL"
+  },
+  "Mateta": {
+   "name": "Mateta",
+   "start_prob": 0.0,
+   "reason": "Ruled out vs Arsenal with hamstring injury. From GW17 press conference summaries, 24 Dec. (post:7, post:13)",
+   "source": "grok/x",
+   "club": "CRY"
+  },
+  "Chilwell": {
+   "name": "Chilwell",
+   "start_prob": 0.0,
+   "reason": "Ruled out of Arsenal game with minor calf injury. Manager confirmation in predicted lineups update, 23 Dec. (post:7)",
+   "source": "grok/x",
+   "club": "CRY"
+  },
+  "Coyle": {
+   "name": "Coyle",
+   "start_prob": 0.0,
+   "reason": "In concussion protocol after head injury at Man City; ruled out. From predicted lineups thread, 23 Dec. (post:7)",
+   "source": "grok/x",
+   "club": "HUL"
+  },
+  "Gudmundsson": {
+   "name": "Gudmundsson",
+   "start_prob": 0.15,
+   "reason": "Still struggling with adductor problem; manager called him very doubtful. FPL predicted lineups update, 23 Dec. (post:7)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Stach": {
+   "name": "Stach",
+   "start_prob": 0.12,
+   "reason": "Took knock to ribs; manager called him very doubtful for GW17. From 23 Dec predicted lineups thread. (post:7)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Ampadu": {
+   "name": "Ampadu",
+   "start_prob": 0.0,
+   "reason": "Banned (suspended). Noted in GW17 predicted lineups with exact percentages, 23 Dec. (post:7)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Kelleher": {
+   "name": "Kelleher",
+   "start_prob": 0.0,
+   "reason": "Absent through suspension for Ipswich game; faith in goalkeeping unit. Brentford team news, 23 Dec. (post:9)",
+   "source": "grok/x",
+   "club": "BRE"
+  },
+  "Araujo": {
+   "name": "Araujo",
+   "start_prob": 0.0,
+   "reason": "Suspended for Hull game. Liverpool team news summary, 24 Dec. (post:12)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Van Dijk": {
+   "name": "Van Dijk",
+   "start_prob": 0.4,
+   "reason": "Being monitored, hasn't trained this week. From GW17 presser summaries, 24 Dec. (post:12, post:13)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Gravenberch": {
+   "name": "Gravenberch",
+   "start_prob": 0.3,
+   "reason": "Likely out for Boxing Day vs Hull. Liverpool team news, 24 Dec. (post:12)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Burn": {
+   "name": "Burn",
+   "start_prob": 0.36,
+   "reason": "Fitness a big question mark after ankle injury. Predicted lineups update, 23 Dec. (post:7)",
+   "source": "grok/x",
+   "club": "NEW"
+  },
+  "Rigg": {
+   "name": "Rigg",
+   "start_prob": 0.1,
+   "reason": "Still fatigued; manager said on Wednesday they have to wait. From 23 Dec predicted lineups. (post:7)",
+   "source": "grok/x",
+   "club": "SUN"
+  }
+ },
+ "headlines": [
+  {
+   "title": "Multiple Crystal Palace attackers ruled out",
+   "detail": "Mateta (hamstring) and Chilwell (calf) out for Arsenal game per manager. McNeil and Nketiah rise in predictions. 23-24 Dec posts."
+  },
+  {
+   "title": "Aston Villa missing key midfielders for Leeds",
+   "detail": "Gomes suspended; Lindelof too soon to return, plus Goretzka/Onana out. Barkley expected to step up. 24 Dec updates."
+  },
+  {
+   "title": "Liverpool defensive concerns for Hull trip",
+   "detail": "Araujo suspended, Van Dijk not trained this week and monitored, Gravenberch likely out. 24 Dec team news."
+  },
+  {
+   "title": "Leeds midfield crisis ahead of Villa",
+   "detail": "Ampadu banned, Gudmundsson and Stach very doubtful with injuries. Gruev and James tipped to feature. 23 Dec thread."
+  },
+  {
+   "title": "Jo\u00e3o Pedro fit but start undecided",
+   "detail": "Back after injury for Chelsea at Coventry; decision expected Saturday. 24 Dec presser summaries."
+  },
+  {
+   "title": "Brentford without suspended Kelleher",
+   "detail": "Keeper out for Ipswich; manager emphasises faith in backup unit. Reported 23 Dec."
+  },
+  {
+   "title": "Everton lose Garner to suspension",
+   "detail": "Fifth booking rules him out of Sunderland clash on Boxing Day. Confirmed 24 Dec."
+  },
+  {
+   "title": "Haaland available but rotation eyed",
+   "detail": "Man City star fit for Newcastle but manager considering rest over festive period. 24 Dec GW17 summary."
+  }
+ ]
+}
