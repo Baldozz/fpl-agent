@@ -1,0 +1,187 @@
+{
+ "gw": 19,
+ "fetched": 1798661753.069047,
+ "signals": {
+  "Palestra": {
+   "name": "Palestra",
+   "start_prob": 0.0,
+   "reason": "Picked up injury in training last week, out for a few weeks. Missed Sunday's game. (Football London/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "Jensen": {
+   "name": "Jensen",
+   "start_prob": 0.0,
+   "reason": "Picked up knock vs Ipswich on Boxing Day, will miss Wednesday's game. (Brentford FC/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "BRE"
+  },
+  "Kelleher": {
+   "name": "Kelleher",
+   "start_prob": 1.0,
+   "reason": "Back available after one-match suspension vs Ipswich. (Brentford FC/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "BRE"
+  },
+  "Martinez": {
+   "name": "Martinez",
+   "start_prob": 0.8,
+   "reason": "Rejoined team training after missing last five games through injury. (Man Utd training update/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "MUN"
+  },
+  "Cunha": {
+   "name": "Cunha",
+   "start_prob": 0.3,
+   "reason": "Absent from training, continues to manage illness and injury. (Man Utd training update/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "MUN"
+  },
+  "Mount": {
+   "name": "Mount",
+   "start_prob": 0.5,
+   "reason": "Minor issue, not part of open training session. (Man Utd training update/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "MUN"
+  },
+  "Dubravka": {
+   "name": "Dubravka",
+   "start_prob": 0.0,
+   "reason": "Injured (knee), on the injury list. (De Zerbi press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "TOT"
+  },
+  "Marmoush": {
+   "name": "Marmoush",
+   "start_prob": 0.8,
+   "reason": "Back in squad for next match after missing Saturday's to work on fitness. (De Zerbi press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "TOT"
+  },
+  "Maddison": {
+   "name": "Maddison",
+   "start_prob": 0.5,
+   "reason": "Progressing well; playing part of a game better than starting two or three in a row. (De Zerbi press conference, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "TOT"
+  },
+  "Schlager": {
+   "name": "Schlager",
+   "start_prob": 0.5,
+   "reason": "Took knee knock at Old Trafford, to be assessed before match. (Glasner press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "NFO"
+  },
+  "Mu\u00f1oz": {
+   "name": "Mu\u00f1oz",
+   "start_prob": 0.5,
+   "reason": "Knee knock from 2-0 defeat (and prior vs Everton), will be checked. (Glasner press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "NFO"
+  },
+  "Jair Cunha": {
+   "name": "Jair Cunha",
+   "start_prob": 0.5,
+   "reason": "Knee knock from 2-0 defeat, will be checked before match. (Glasner press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "NFO"
+  },
+  "Ampadu": {
+   "name": "Ampadu",
+   "start_prob": 1.0,
+   "reason": "Returns after serving one-match suspension vs Aston Villa. (Farke press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Stach": {
+   "name": "Stach",
+   "start_prob": 0.5,
+   "reason": "Faces late fitness check after missing Boxing Day; not major injury, hoped to make squad. (Farke press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Gudmundsson": {
+   "name": "Gudmundsson",
+   "start_prob": 0.5,
+   "reason": "Faces late fitness check after missing Boxing Day; not major injury, hoped to make squad. (Farke press conference/Ben Dinnery, 29 Dec 2026)",
+   "source": "grok/x",
+   "club": "LEE"
+  },
+  "Est\u00eav\u00e3o": {
+   "name": "Est\u00eav\u00e3o",
+   "start_prob": 0.0,
+   "reason": "Not in squad (not injured/suspended), left out for intense period. (John Terry comment on team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "CHE"
+  },
+  "Araujo": {
+   "name": "Araujo",
+   "start_prob": 1.0,
+   "reason": "Back from one-match suspension; in confirmed XI vs Aston Villa. (LFC Globe team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Wirtz": {
+   "name": "Wirtz",
+   "start_prob": 1.0,
+   "reason": "Returns after illness; in confirmed XI vs Aston Villa. (LFC Globe team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Barcola": {
+   "name": "Barcola",
+   "start_prob": 1.0,
+   "reason": "Back from injury; in confirmed XI vs Aston Villa. (LFC Globe team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Kerkez": {
+   "name": "Kerkez",
+   "start_prob": 0.0,
+   "reason": "Suspended (fifth yellow card); replaced by Tsimikas in confirmed XI. (LFC Globe team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  },
+  "Virgil": {
+   "name": "Virgil",
+   "start_prob": 0.0,
+   "reason": "Remains out with knee issue. (LFC Globe team news, 30 Dec 2026)",
+   "source": "grok/x",
+   "club": "LIV"
+  }
+ },
+ "headlines": [
+  {
+   "title": "Multiple knee concerns at Nottm Forest",
+   "detail": "Schlager, Mu\u00f1oz and Jair Cunha all picked up knocks and will be assessed ahead of Newcastle. (Glasner PC, 29 Dec)"
+  },
+  {
+   "title": "Mart\u00ednez back in Man Utd training",
+   "detail": "Rejoined session after 5 games out injured; Cunha still absent with illness/injury. (Training update, 29 Dec)"
+  },
+  {
+   "title": "Dubravka ruled out for Spurs",
+   "detail": "Goalkeeper has knee injury and is on the club injury list. (De Zerbi PC, 29 Dec)"
+  },
+  {
+   "title": "Ampadu returns for Leeds",
+   "detail": "Available after suspension; Stach & Gudmundsson face late fitness tests. (Farke PC, 29 Dec)"
+  },
+  {
+   "title": "Marmoush back in Tottenham squad",
+   "detail": "Available after individual fitness work; Maddison to be managed carefully. (De Zerbi PC, 29 Dec)"
+  },
+  {
+   "title": "Est\u00eav\u00e3o omitted by Chelsea",
+   "detail": "Not in squad for Ipswich (not injured/suspended); manager cited intense period. (Team news/John Terry, 30 Dec)"
+  },
+  {
+   "title": "Liverpool confirm XI changes",
+   "detail": "Wirtz, Barcola, Araujo return; Kerkez suspended, Virgil still out injured. (Confirmed team news, 30 Dec)"
+  },
+  {
+   "title": "Jensen to miss Brentford game",
+   "detail": "Knock sustained vs Ipswich on Boxing Day rules him out. Kelleher back from ban. (Brentford update, 29 Dec)"
+  }
+ ]
+}
