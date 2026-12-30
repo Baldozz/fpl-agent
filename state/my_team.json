@@ -1,7 +1,7 @@
 {
  "team_id": 8799067,
  "current_gw": 18,
- "fetched_at": "2026-12-30T23:17:14+00:00",
+ "fetched_at": "2026-12-30T23:47:27+00:00",
  "picks": [
   {
    "element": 109,
@@ -82,8 +82,10 @@
   },
   {
    "name": "3xc",
-   "status_for_entry": "available",
-   "played_by_entry": []
+   "status_for_entry": "active",
+   "played_by_entry": [
+    19
+   ]
   },
   {
    "name": "wildcard",
@@ -94,7 +96,7 @@
   },
   {
    "name": "freehit",
-   "status_for_entry": "available",
+   "status_for_entry": "unavailable",
    "played_by_entry": []
   }
  ]
