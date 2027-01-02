@@ -1,7 +1,7 @@
 {
  "team_id": 8799067,
- "current_gw": 18,
- "fetched_at": "2026-12-31T08:30:50+00:00",
+ "current_gw": 19,
+ "fetched_at": "2027-01-02T14:40:22+00:00",
  "picks": [
   {
    "element": 109,
@@ -21,7 +21,7 @@
   },
   {
    "element": 366,
-   "selling_price": 80
+   "selling_price": 81
   },
   {
    "element": 453,
@@ -67,36 +67,30 @@
  "transfers": {
   "cost": 4,
   "status": "cost",
-  "limit": 4,
+  "limit": 5,
   "made": 0,
   "bank": 3,
-  "value": 1003
+  "value": 1004
  },
  "chips": [
   {
-   "name": "bboost",
-   "status_for_entry": "played",
-   "played_by_entry": [
-    11
-   ]
-  },
-  {
-   "name": "3xc",
-   "status_for_entry": "active",
-   "played_by_entry": [
-    19
-   ]
-  },
-  {
    "name": "wildcard",
-   "status_for_entry": "played",
-   "played_by_entry": [
-    16
-   ]
+   "status_for_entry": "available",
+   "played_by_entry": []
   },
   {
    "name": "freehit",
-   "status_for_entry": "unavailable",
+   "status_for_entry": "available",
+   "played_by_entry": []
+  },
+  {
+   "name": "bboost",
+   "status_for_entry": "available",
+   "played_by_entry": []
+  },
+  {
+   "name": "3xc",
+   "status_for_entry": "available",
    "played_by_entry": []
   }
  ]
